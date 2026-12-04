@@ -809,4 +809,35 @@ window.WORK_PROMPTS = [
   desc:'為國際研討會口頭報告準備英文講稿、中文對照與術語表，方便搭配即時翻譯。',
   fields:[{key:'abstract',type:'textarea',label:'研究摘要或重點（中文或英文）',ph:'貼上你的摘要與三個主要發現'},{key:'minutes',type:'text',label:'報告時間（分鐘）',ph:'例：12'},{key:'audience',type:'text',label:'聽眾背景',ph:'例：跨領域教育研究者，非母語英語者居多'},{key:'terms',type:'text',label:'必須固定譯法的術語',ph:'例：學習歷程檔案 = learning portfolio'}],
   prompt:v=>`Please help me prepare a conference talk. Respond in English for the script, with Traditional Chinese notes where requested.\n\nMy research summary:\n${v.abstract}\n\nTalk length: ${v.minutes} minutes\nAudience: ${v.audience}\nTerms that must be translated consistently: ${v.terms}\n\nPlease provide:\n1. A spoken-style English script with short sentences, suitable for non-native listeners, timed to fit the length (about 120 words per minute).\n2. A Traditional Chinese line-by-line gist (繁體中文對照重點) for my own reference.\n3. A glossary table of key terms (English / 中文) that follows my required translations.\n4. Three likely audience questions with draft answers.\n\nRules: use only information I provided; do not invent data, citations, or results. If something is missing, list it as a question at the end. 提醒：講稿與譯文請請母語人士或指導教授確認後再使用。` },
+/* ===== daily 2026-12-04 ===== */
+{ id:'daily-20261204-question-ladder', ico:'🪜', title:'課堂提問階梯：同一主題由淺到深六個問題', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'針對一個教學主題，設計從記憶、理解到評鑑的提問階梯，並附預期回答與追問，方便課堂上現場使用。',
+  fields:[{key:'topic',type:'text',label:'教學主題',ph:'例：國二理化「浮力」'},{key:'level',type:'text',label:'年級與學生程度',ph:'例：國二、程度中等、愛搶答但不愛寫'},{key:'mins',type:'text',label:'可用討論時間（分鐘）',ph:'例：10'}],
+  prompt:v=>`你是熟悉台灣課綱的教學設計助理。請為以下主題設計「提問階梯」。\n\n主題：${v.topic}\n學生：${v.level}\n可用時間：${v.mins} 分鐘\n\n請輸出六個問題，依序為：記憶、理解、應用、分析、評鑑、創造。每題請附：\n1. 問題原文（用學生聽得懂的口語）\n2. 合理的預期回答（一到兩句）\n3. 學生答不出來時的一個追問或提示\n4. 建議的提問方式（全班搶答／兩人討論／individual 白板作答）\n\n最後依可用時間建議要問哪幾題、先後順序。若主題資訊不足以判斷難度，請先反問我，不要自行假設。`
+},
+{ id:'daily-20261204-spot-error', ico:'🔎', title:'找錯練習題：故意放入常見錯誤讓學生挑錯', cat:'assessment', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'產生含有指定類型錯誤的解題過程或短文，讓學生當小老師找出問題，並附給老師的錯誤對照表。',
+  fields:[{key:'unit',type:'text',label:'單元與概念',ph:'例：國一數學「一元一次方程式移項」'},{key:'errors',type:'textarea',label:'學生常犯的錯誤（可多條）',ph:'例：移項忘記變號；等號兩邊沒有同乘'},{key:'count',type:'text',label:'題數',ph:'例：4'}],
+  prompt:v=>`請為台灣學生設計「找錯練習」。\n\n單元：${v.unit}\n要放入的常見錯誤：${v.errors}\n題數：${v.count}\n\n每題請提供：\n【學生版】一段含有錯誤的解題過程或短文，以及「請圈出錯誤並改正」的指示。\n【教師版】錯誤位置、錯誤原因、正確寫法，以及這個錯誤背後可能的迷思。\n\n規則：每題只放一到兩個錯誤，錯誤要像真的學生會犯的，不要太刻意；所有計算與內容必須正確可驗證，若我給的錯誤描述有歧義請先問我。`
+},
+{ id:'daily-20261204-maker-story', ico:'🧵', title:'手作／小店品牌故事短文（真實素材版）', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把店主口述的製作過程與初衷整理成可放在官網或 IG 的品牌故事，只用你提供的事實，不編造獲獎或數字。',
+  fields:[{key:'shop',type:'text',label:'店名與商品',ph:'例：暖暖手作皂工坊，冷製手工皂'},{key:'facts',type:'textarea',label:'真實素材（開店原因、製作過程、堅持的事）',ph:'例：媽媽皮膚敏感而開始學做皂；每批熟成六週'},{key:'tone',type:'text',label:'語氣',ph:'例：溫暖、像朋友聊天'}],
+  prompt:v=>`請用繁體中文（台灣用語）為「${v.shop}」寫品牌故事。\n\n語氣：${v.tone}\n可使用的真實素材：\n${v.facts}\n\n請產出三種長度：\n1. 約 80 字（IG 簡介／名片）\n2. 約 200 字（官網關於我們）\n3. 約 400 字（完整版，有開頭場景與結尾邀請）\n\n規則：只能使用上面提供的素材，不得捏造獲獎、銷量、認證、功效或客戶評價；素材不足處請標示「【待補：…】」讓我補充；避免「最好」「第一」等絕對用語。`
+},
+{ id:'daily-20261204-cart-remind', ico:'🛒', title:'廣告文案：購物車未結帳提醒（LINE／Email／簡訊）', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'針對加了購物車卻沒結帳的顧客，設計三段式提醒訊息，語氣不催促、不製造假緊迫。',
+  fields:[{key:'biz',type:'text',label:'店家與商品類型',ph:'例：選物店，家居小物'},{key:'reason',type:'textarea',label:'猜測顧客沒結帳的原因',ph:'例：運費疑慮、不確定尺寸、想再比價'},{key:'offer',type:'text',label:'可提供的協助或條件（真實可兌現）',ph:'例：滿 1000 免運；七天鑑賞期'}],
+  prompt:v=>`請為「${v.biz}」寫購物車未結帳提醒，繁體中文、台灣口吻。\n\n顧客可能卡住的原因：${v.reason}\n我們可兌現的協助：${v.offer}\n\n請輸出三則依序發送的訊息（第 1 天、第 3 天、第 7 天），每則各有 LINE 版（含表情符號、60 字內）、Email 版（含主旨）、簡訊版（40 字內）。\n\n規則：第一則只提醒與解答疑慮；第二則針對上述原因給資訊；第三則才提到協助條件。不得製造假的庫存或倒數壓力，不得誇大，條件只能用我提供的；每則都要有明確的下一步（點連結、回覆詢問）與「不想收到可回覆取消」。`
+},
+{ id:'daily-20261204-repro-check', ico:'🧪', title:'研究方法可重現性檢核（中文）', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'貼上你的方法段落，檢查是否交代足夠細節讓他人能重現，列出缺漏項目與建議補寫位置。',
+  fields:[{key:'methods',type:'textarea',label:'方法段落或研究流程描述',ph:'貼上你的研究方法與分析流程'},{key:'design',type:'text',label:'研究類型',ph:'例：問卷調查、準實驗、質性訪談'}],
+  prompt:v=>`請擔任嚴謹的方法學審閱者，檢查以下研究的「可重現性」。\n\n研究類型：${v.design}\n方法描述：\n${v.methods}\n\n請用表格列出：項目（樣本與抽樣、測量工具、實施程序、資料處理、分析方法、軟體與版本、排除標準、缺失值處理）／文中是否已交代／缺漏的具體細節／建議補寫的方式。\n\n規則：只根據我貼的文字判斷，不得臆測我可能做了什麼；資訊不足時標示「無法判斷」並反問；不得捏造任何文獻、數據或工具名稱。統計方法適切性、倫理審查與受試者資料處理請與指導教授／統計專家／倫理審查單位確認。`
+},
+{ id:'daily-20261204-plain-summary', ico:'📖', title:'Plain Language Summary（白話研究摘要，中英對照）', cat:'acadwrite', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'把學術摘要改寫成給一般大眾或受訪者看的白話摘要，不誇大結論，並標示未能確定的部分。',
+  fields:[{key:'abstract',type:'textarea',label:'原始摘要或結論段落',ph:'貼上你的摘要'},{key:'audience',type:'text',label:'目標讀者',ph:'例：參與研究的家長、一般民眾'}],
+  prompt:v=>`Please write a plain language summary of the research below for this audience: ${v.audience}.\n\nOriginal text:\n${v.abstract}\n\nOutput two versions: (1) 繁體中文 about 250 characters, (2) English about 150 words. Each should answer: what was studied, why it matters, what was found, what it does NOT show.\n\nRules: use only information in the original text; do not invent numbers, citations, or claims; do not turn correlation into causation or overstate the findings; replace jargon with everyday words; if something is unclear, mark it as [missing: ...] or ask me. Please confirm the final wording with my advisor and co-authors before release.`
+}
 ];
