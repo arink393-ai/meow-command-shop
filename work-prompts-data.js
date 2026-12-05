@@ -839,5 +839,36 @@ window.WORK_PROMPTS = [
   desc:'把學術摘要改寫成給一般大眾或受訪者看的白話摘要，不誇大結論，並標示未能確定的部分。',
   fields:[{key:'abstract',type:'textarea',label:'原始摘要或結論段落',ph:'貼上你的摘要'},{key:'audience',type:'text',label:'目標讀者',ph:'例：參與研究的家長、一般民眾'}],
   prompt:v=>`Please write a plain language summary of the research below for this audience: ${v.audience}.\n\nOriginal text:\n${v.abstract}\n\nOutput two versions: (1) 繁體中文 about 250 characters, (2) English about 150 words. Each should answer: what was studied, why it matters, what was found, what it does NOT show.\n\nRules: use only information in the original text; do not invent numbers, citations, or claims; do not turn correlation into causation or overstate the findings; replace jargon with everyday words; if something is unclear, mark it as [missing: ...] or ask me. Please confirm the final wording with my advisor and co-authors before release.`
+},
+/* ===== daily 2026-12-05 ===== */
+{ id:'daily-20261205-exit-ticket', ico:'🎟️', title:'下課前三分鐘出口票（Exit Ticket）題組', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'依今天的學習目標設計三題快速出口票，下課前蒐集學生理解程度，並附老師快速判讀與明日調整建議。',
+  fields:[{key:'topic',type:'text',label:'今日單元與學習目標',ph:'例：國二數學 一元二次方程式的配方法'},{key:'level',type:'text',label:'學生程度與班級狀況',ph:'例：班上約三分之一學生計算不穩'}],
+  prompt:v=>`你是一位熟悉台灣課綱的教學設計助手。請為以下課堂設計「出口票」：\n\n單元與學習目標：${v.topic}\n學生程度與班級狀況：${v.level}\n\n請輸出：\n1. 三題出口票（第 1 題檢核基本概念、第 2 題檢核應用、第 3 題讓學生用一句話寫「我還不懂的地方」），三分鐘內可完成。\n2. 每題的參考答案與常見錯誤類型。\n3. 老師快速判讀表：答對比例大約多少時，隔天該「重講／小組補強／直接進入下一單元」。\n4. 明日開場五分鐘的調整建議。\n\n規則：題目必須只涵蓋我提供的學習目標，不要自行擴充超綱內容；若資訊不足請先反問我。`
+},
+{ id:'daily-20261205-parent-note', ico:'📝', title:'親師溝通：學習狀況溫和提醒訊息（附三種語氣）', cat:'parentcomm', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把學生近期學習或行為狀況，寫成不指責、有具體事實、附合作方向的家長訊息，提供三種語氣版本。',
+  fields:[{key:'facts',type:'textarea',label:'客觀觀察事實',ph:'例：最近三週有兩次作業未交，課堂上較少舉手'},{key:'strength',type:'text',label:'孩子的優點或進步',ph:'例：分組時很願意幫助同學'},{key:'ask',type:'text',label:'希望家長配合的一件事',ph:'例：每天晚上協助確認聯絡簿'}],
+  prompt:v=>`請協助我撰寫給家長的 LINE 訊息（繁體中文、台灣用語）。\n\n客觀觀察事實：${v.facts}\n孩子的優點或進步：${v.strength}\n希望家長配合的一件事：${v.ask}\n\n請產出三個版本：(A) 溫暖關懷、(B) 簡潔直接、(C) 正式禮貌。每版 150 字內，結構為：先肯定優點 → 陳述事實（不推測原因、不貼標籤）→ 提出一個具體合作請求 → 邀請家長分享看法。\n\n規則：不批評孩子或家庭、不做診斷性描述、不洩漏其他學生資訊；只用我提供的資訊，缺少的細節請標示 [待補] 而不是編造。`
+},
+{ id:'daily-20261205-year-end-thanks', ico:'🙏', title:'年末客戶感謝訊息（依互動程度分三層）', cat:'copy', type:'ai', price:0, perUse:8, models:['chatgpt','claude','gemini'],
+  desc:'小店或工作室年末寫給客戶的感謝訊息，依互動程度分層，語氣真誠不硬銷。',
+  fields:[{key:'biz',type:'text',label:'店家／品牌與主要商品',ph:'例：手作皂工作室，主打敏感肌皂'},{key:'highlight',type:'textarea',label:'今年真實的小成果或客戶回饋',ph:'例：回購客增加、收到 30 則手寫回饋'},{key:'next',type:'text',label:'明年預告或邀請',ph:'例：一月推出新香味，邀請試用'}],
+  prompt:v=>`請為以下品牌撰寫年末感謝訊息（繁體中文、台灣口吻，各 120 字內）：\n\n品牌與商品：${v.biz}\n今年真實成果與回饋：${v.highlight}\n明年預告或邀請：${v.next}\n\n分三層：(1) 常客／回購客 (2) 買過一次的客人 (3) 追蹤但尚未購買者。每層需有不同的感謝切入點，第三層不可施壓成交。\n\n規則：只引用我提供的成果，不捏造數據或客戶評論；不使用「全台最」「保證有效」等誇大用語；結尾給一個低壓力的下一步。`
+},
+{ id:'daily-20261205-lead-form-ad', ico:'📋', title:'廣告文案：表單／預約型廣告（降低填單猶豫）', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'為諮詢、試聽、預約體驗等「要填表單」的廣告寫文案，針對填單前常見疑慮逐一化解。',
+  fields:[{key:'offer',type:'text',label:'要預約的服務與誘因',ph:'例：免費 30 分鐘居家收納諮詢'},{key:'who',type:'text',label:'目標對象',ph:'例：雙北三十至四十歲小家庭'},{key:'worry',type:'textarea',label:'對象填單前的擔心',ph:'例：怕被推銷、怕個資外流、不確定要花多少時間'}],
+  prompt:v=>`請撰寫表單／預約型廣告文案（繁體中文，適用 Meta 與 Google 廣告）：\n\n服務與誘因：${v.offer}\n目標對象：${v.who}\n填單前的擔心：${v.worry}\n\n請輸出：5 組主標（20 字內）、3 組內文（各 80 字內，逐一回應上述擔心）、3 組按鈕文字（避免只寫「立即送出」）、表單欄位精簡建議（最多 4 欄）與個資使用說明一句話。\n\n規則：不誇大效果、不使用「保證」「100%」；優惠條件須清楚且只用我提供的內容；缺資訊以 [待補] 標示。`
+},
+{ id:'daily-20261205-limits-section', ico:'🧭', title:'研究限制與未來方向段落（中文，誠實不自我貶低）', cat:'acadwrite', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'把研究限制整理成清楚、不過度道歉也不隱瞞的段落，並連結到後續研究建議。',
+  fields:[{key:'design',type:'textarea',label:'研究設計摘要',ph:'例：單一學校、n=48、問卷加兩次訪談'},{key:'limits',type:'textarea',label:'你已知的限制',ph:'例：樣本小、自填問卷、無對照組'},{key:'lang',type:'text',label:'期刊或論文語境',ph:'例：教育類中文期刊／碩士論文第五章'}],
+  prompt:v=>`請以繁體中文撰寫「研究限制與未來研究建議」段落，語境：${v.lang}。\n\n研究設計：${v.design}\n已知限制：${v.limits}\n\n請輸出：(1) 限制段落（每項限制需說明：它影響哪類推論、已採取哪些緩解、仍無法排除什麼）；(2) 對應的未來研究建議，一項限制對一項建議；(3) 一份「我可能遺漏的限制」提問清單供我自我檢查。\n\n規則：只依據我提供的資訊，不得捏造文獻、作者、數據或引文，需要引用處標示 [需補文獻]；語氣誠實而不過度自貶。涉及統計方法或倫理審查的判斷，請與指導教授／統計專家／倫理審查單位確認。`
+},
+{ id:'daily-20261205-rq-sharpen', ico:'🎯', title:'研究問題磨利器（中文）：從模糊主題到可研究的問題', cat:'research', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'用提問方式協助你把模糊主題縮小成可操作的研究問題，並列出各選項需要的資料與可行性風險。',
+  fields:[{key:'topic',type:'textarea',label:'目前的模糊主題或興趣',ph:'例：想研究大學生使用 AI 與學習動機'},{key:'constraint',type:'text',label:'時間、資源與資料取得限制',ph:'例：半年內完成、只能做問卷、無經費'}],
+  prompt:v=>`請擔任研究方法助教，協助我把模糊主題變成可研究的問題。\n\n主題：${v.topic}\n限制條件：${v.constraint}\n\n步驟：先問我最多 5 個釐清問題（對象、變項、脈絡、目的、可取得資料），等我回答後再繼續；若我要你直接給方向，則提供 3 個不同取向的研究問題草案，每個列出：所需資料、可行分析方式的類型、主要可行性與倫理風險、可能的替代縮小方案。\n\n規則：不得捏造任何文獻、作者或統計結果，需要文獻佐證處標示 [需自行查證]；不替我決定最終題目。研究設計、統計方法與受試者相關事項，請與指導教授／統計專家／倫理審查單位確認。`
 }
 ];
