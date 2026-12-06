@@ -870,5 +870,36 @@ window.WORK_PROMPTS = [
   desc:'用提問方式協助你把模糊主題縮小成可操作的研究問題，並列出各選項需要的資料與可行性風險。',
   fields:[{key:'topic',type:'textarea',label:'目前的模糊主題或興趣',ph:'例：想研究大學生使用 AI 與學習動機'},{key:'constraint',type:'text',label:'時間、資源與資料取得限制',ph:'例：半年內完成、只能做問卷、無經費'}],
   prompt:v=>`請擔任研究方法助教，協助我把模糊主題變成可研究的問題。\n\n主題：${v.topic}\n限制條件：${v.constraint}\n\n步驟：先問我最多 5 個釐清問題（對象、變項、脈絡、目的、可取得資料），等我回答後再繼續；若我要你直接給方向，則提供 3 個不同取向的研究問題草案，每個列出：所需資料、可行分析方式的類型、主要可行性與倫理風險、可能的替代縮小方案。\n\n規則：不得捏造任何文獻、作者或統計結果，需要文獻佐證處標示 [需自行查證]；不替我決定最終題目。研究設計、統計方法與受試者相關事項，請與指導教授／統計專家／倫理審查單位確認。`
+},
+/* ===== daily 2026-12-06 ===== */
+{ id:'daily-20261206-concept-analogy', ico:'🧠', title:'抽象概念生活化比喻（三個比喻＋限制說明）', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'為難懂的概念產出三個貼近學生生活的比喻，並說明每個比喻在哪裡會失效，避免誤導。',
+  fields:[{key:'concept',type:'text',label:'要教的概念',ph:'例：國中理化「電流與電壓」'},{key:'grade',type:'text',label:'學生年級與生活經驗',ph:'例：國二，常騎 YouBike、愛喝手搖飲'}],
+  prompt:v=>`請擔任教學設計助手。要教的概念：${v.concept}。學生背景：${v.grade}。\n\n請提供 3 個生活化比喻，每個包含：(1) 比喻說明（80 字內）；(2) 概念與比喻的對應表（比喻中的元素 → 概念中的元素）；(3) 這個比喻「會失效的地方」與可能造成的迷思；(4) 一個用來檢查學生是否真的懂的追問。最後建議哪一個最適合先用，並說明原因。\n\n規則：語言符合學生年級，使用台灣常見的生活情境；不確定的科學或學科細節請標示「請教師再確認」，不要編造。`
+},
+{ id:'daily-20261206-quiz-from-text', ico:'❓', title:'依教材段落出多層次題目（記憶／理解／應用）', cat:'assessment', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'貼上課文段落，依三個認知層次各出題並附參考答案與評分重點，題目只根據你貼的內容。',
+  fields:[{key:'text',type:'textarea',label:'教材段落',ph:'貼上課文或講義內容'},{key:'level',type:'text',label:'年級與科目',ph:'例：高一國文'},{key:'count',type:'text',label:'每層次題數',ph:'例：2'}],
+  prompt:v=>`請根據下列教材段落，為${v.level}學生出題，記憶、理解、應用三個層次各 ${v.count} 題。\n\n教材：\n${v.text}\n\n每題請附：題目、參考答案、評分重點（2-3 點）。應用題需設計一個新情境，不可只是重述課文。\n\n規則：記憶與理解題的答案必須能在教材中找到，找不到就不要出；若教材資訊不足以出某層次題目，請直接說明而不是自行補充外部知識。`
+},
+{ id:'daily-20261206-product-compare', ico:'⚖️', title:'商品比較型文案（誠實比較自家與替代方案）', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'寫出誠實的比較文案，說明適合與不適合的人，提升信任感而不貶低同業。',
+  fields:[{key:'product',type:'textarea',label:'你的商品與特色',ph:'例：手工無添加鳳梨酥，保存 14 天，一盒 8 入 480 元'},{key:'alt',type:'text',label:'顧客常拿來比較的替代選擇',ph:'例：大型連鎖品牌、量販店禮盒'},{key:'audience',type:'text',label:'目標客群',ph:'例：想送長輩伴手禮的上班族'}],
+  prompt:v=>`請為下列商品撰寫「比較型」貼文文案（FB／IG 皆可）。\n商品：${v.product}\n比較對象：${v.alt}\n目標客群：${v.audience}\n\n輸出：(1) 一個不貶低同業的標題 3 個選項；(2) 比較表（3-4 個面向，對自家不利之處也要誠實寫）；(3)「適合你／不適合你」各 2 點；(4) 結尾 CTA。\n\n規則：不得使用「最好」「第一」「保證」等無法證明的字眼；不得編造數據或評價；只用我提供的資訊，缺資料處標示 [待補]。`
+},
+{ id:'daily-20261206-ad-hook-test', ico:'🪝', title:'廣告文案：同一賣點的五種開頭鉤子', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'同一個賣點，用提問、數字、情境、反直覺、見證五種開頭各寫一版，方便投放測試。',
+  fields:[{key:'point',type:'text',label:'核心賣點',ph:'例：十分鐘上桌的冷凍水餃，無防腐劑'},{key:'channel',type:'text',label:'投放版位與字數限制',ph:'例：FB 動態廣告，主文 100 字內'},{key:'tone',type:'text',label:'品牌語氣',ph:'例：親切、像鄰居推薦'}],
+  prompt:v=>`請針對賣點「${v.point}」，為「${v.channel}」撰寫五種不同開頭鉤子的廣告文案：提問式、數字式、情境式、反直覺式、使用者見證風格（見證必須標示為「示意，請換成真實評價」）。品牌語氣：${v.tone}。\n\n每版附一句「適合測試的假設」。規則：不誇大、不保證效果、不編造數據；涉及健康或功效宣稱請避免，並提醒我確認法規與平台廣告規範。`
+},
+{ id:'daily-20261206-method-justify', ico:'🧪', title:'研究方法選擇理由說明（中文）：為什麼用這個方法', cat:'research', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'協助你把「為何選此研究方法」寫成有邏輯的說明，並列出審查者可能追問的點。',
+  fields:[{key:'rq',type:'textarea',label:'研究問題',ph:'例：國中生使用 AI 輔助後數學焦慮是否改變'},{key:'method',type:'text',label:'你選的方法',ph:'例：準實驗設計、前後測、n=60'},{key:'alt',type:'text',label:'考慮過但沒選的方法',ph:'例：隨機對照、純質性訪談'}],
+  prompt:v=>`請協助撰寫「研究方法選擇理由」段落（繁體中文）。\n研究問題：${v.rq}\n採用方法：${v.method}\n考慮過的替代方法：${v.alt}\n\n請輸出：(1) 選擇理由段落（方法與研究問題的對應、可行性、限制）；(2) 與替代方法的取捨比較表；(3) 審查者或口試委員可能追問的 5 個問題。\n\n規則：不得捏造文獻、作者、DOI 或數據，需佐證處標示 [需自行查證文獻]；不確定處請反問我。方法適切性、統計與樣本數、受試者保護事項，請與指導教授／統計專家／倫理審查單位確認。`
+},
+{ id:'daily-20261206-cover-letter-journal', ico:'✉️', title:'Journal Cover Letter Drafter（投稿信草稿）', cat:'acadwrite', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'依你提供的貢獻與期刊範疇，起草簡潔誠實的英文投稿信，不誇大、不捏造審稿人或引用。',
+  fields:[{key:'title',type:'text',label:'論文題目',ph:'例：AI-assisted feedback and writing anxiety in EFL learners'},{key:'contrib',type:'textarea',label:'主要貢獻（你的真實發現）',ph:'例：兩學期準實驗，焦慮降低但寫作品質無顯著差異'},{key:'journal',type:'text',label:'目標期刊與其範疇',ph:'例：Computers & Education 類，關注教育科技實證研究'}],
+  prompt:v=>`Please draft a concise cover letter (under 250 words) for a journal submission.\nTitle: ${v.title}\nMain contributions (as stated by the author): ${v.contrib}\nTarget journal and scope: ${v.journal}\n\nRequirements: state fit with the journal scope honestly; do not overclaim novelty or significance; do not invent citations, reviewer names, data, or prior correspondence; include placeholders [Author], [Affiliation], [Declaration of originality, conflicts of interest, and AI-use disclosure per journal policy]. After the letter, list 3 points the author should verify before submitting. Reminder: confirm the journal's AI-use and submission policies and consult your supervisor or co-authors.`
 }
 ];
