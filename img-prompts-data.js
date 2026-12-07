@@ -1641,5 +1641,10 @@ Horror concept art, dark fantasy style, highly detailed skin textures, hyper-rea
 { id:'daily-20261206-tea-gift', ico:'🍵', title:'冬季茶禮盒手作風主視覺（暖光，留白放文案）', cat:'productphoto', source:'原創', tool:'ChatGPT Images／Gemini 生圖', desc:'茶葉或點心禮盒的冬季檔期商品圖，側光暖調，右側留白放品名與價格。', note:'僅示意風格，實際商品請以真實拍攝為準；中文字請後製加入。', prompt:`45 度俯拍一組 [茶葉禮盒] 放在 [深色胡桃木桌] 上，旁邊擺 [陶杯、乾燥橘皮、肉桂棒]，[暖黃] 側光，背景柔焦，質感真實的商業攝影。畫面右側 [30%] 保持乾淨留白供後製放文字，不要出現任何文字、商標或人物。比例 [4:5]。`
 },
 { id:'daily-20261206-classroom-rules', ico:'🏫', title:'班級公約海報底圖（手繪水彩風，標題留白）', cat:'posterdesign', source:'原創', tool:'ChatGPT Images／Gemini 生圖／Midjourney', desc:'教師製作班級公約或教室布置海報的水彩風底圖，無人物，中央大面積留白手寫公約。', note:'不含人物；公約文字請自行後製或手寫，避免 AI 生成錯字。', prompt:`繪製直式 [A3] 海報底圖，水彩手繪風，邊框以 [樹葉、星星、鉛筆與書本] 環繞，色調 [柔和綠與米黃]，中央 [60%] 為乾淨留白，上方預留標題區，無人物、無文字、無商標。`
+},
+/* ===== daily 2026-12-07 ===== */
+{ id:'daily-20261207-newyear-hamper', ico:'🧨', title:'新年年貨禮盒主視覺（紅金暖調，留白放文案）', cat:'productphoto', source:'原創', tool:'ChatGPT Images／Gemini 生圖', desc:'年節禮盒或乾貨商品的新年檔期主視覺，紅金配色，左側留白放標題與價格。', note:'僅示意風格，實際商品請以真實拍攝為準；中文字請後製加入。', prompt:`45 度俯拍一個 [紅色年貨禮盒] 放在 [深色木桌] 上，盒內有 [堅果、糖果、茶葉小罐]，旁邊點綴 [金色絲帶、橘子、紅包袋]，暖黃側光，背景柔焦，質感真實的商業攝影。畫面左側 [30%] 保持乾淨留白供後製放文字，不要出現任何文字、商標或人物。`
+},
+{ id:'daily-20261207-teacher-board', ico:'🪧', title:'教室布告欄主題底圖（扁平插畫，中央留白）', cat:'posterdesign', source:'原創', tool:'ChatGPT Images／Gemini 生圖／Midjourney', desc:'老師製作教室布告欄或每月主題公告的扁平插畫底圖，四周裝飾、中央大面積留白。', note:'不含人物；文字請手寫或後製加入，避免 AI 生成錯字。', prompt:`繪製橫式扁平插畫底圖，主題是 [一月：新的開始]，四周以 [雪花、書本、鉛筆、小樹] 裝飾，色調 [淺藍與米白]，簡潔幾何造型，中央 [60%] 為乾淨留白，不要出現文字、人物或商標。`
 }
 ];

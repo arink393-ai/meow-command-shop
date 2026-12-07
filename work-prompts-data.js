@@ -901,5 +901,36 @@ window.WORK_PROMPTS = [
   desc:'依你提供的貢獻與期刊範疇，起草簡潔誠實的英文投稿信，不誇大、不捏造審稿人或引用。',
   fields:[{key:'title',type:'text',label:'論文題目',ph:'例：AI-assisted feedback and writing anxiety in EFL learners'},{key:'contrib',type:'textarea',label:'主要貢獻（你的真實發現）',ph:'例：兩學期準實驗，焦慮降低但寫作品質無顯著差異'},{key:'journal',type:'text',label:'目標期刊與其範疇',ph:'例：Computers & Education 類，關注教育科技實證研究'}],
   prompt:v=>`Please draft a concise cover letter (under 250 words) for a journal submission.\nTitle: ${v.title}\nMain contributions (as stated by the author): ${v.contrib}\nTarget journal and scope: ${v.journal}\n\nRequirements: state fit with the journal scope honestly; do not overclaim novelty or significance; do not invent citations, reviewer names, data, or prior correspondence; include placeholders [Author], [Affiliation], [Declaration of originality, conflicts of interest, and AI-use disclosure per journal policy]. After the letter, list 3 points the author should verify before submitting. Reminder: confirm the journal's AI-use and submission policies and consult your supervisor or co-authors.`
+},
+/* ===== daily 2026-12-07 ===== */
+{ id:'daily-20261207-mistake-journal', ico:'📓', title:'學生錯誤反思日誌：從一題錯題找出思考盲點', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'學生貼上自己的錯題與作答過程，AI 以提問引導學生自己發現盲點，不直接給答案。',
+  fields:[{key:'subject',type:'text',label:'科目與單元',ph:'例：國二數學 二元一次方程式'},{key:'problem',type:'textarea',label:'題目與我的作答過程',ph:'貼上題目，以及你當時怎麼想、怎麼算'}],
+  prompt:v=>`請擔任耐心的學習教練，協助學生做錯題反思。科目與單元：${v.subject}\n\n題目與學生作答過程：\n${v.problem}\n\n規則：先不要直接給正確答案。(1) 用 3 個由淺入深的提問，引導學生自己找出哪一步出錯；(2) 學生回答後，再協助歸類錯誤類型（粗心、觀念不清、題意誤解、方法選錯）；(3) 最後請學生用自己的話寫一句「下次遇到這類題我會先……」。若學生的過程不完整，請先反問，不要猜測。`
+},
+{ id:'daily-20261207-station-rotation', ico:'🔄', title:'學習站輪替活動設計（三站，每站 12 分鐘）', cat:'lessonprep', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'把一個單元拆成三個學習站，附每站任務、材料、計時與換站提醒，適合 40 分鐘課堂。',
+  fields:[{key:'unit',type:'text',label:'單元與學習目標',ph:'例：國小五年級 分數加減，能通分並計算'},{key:'class',type:'text',label:'班級人數與教室條件',ph:'例：28 人、有 6 張大桌、可用平板 8 台'}],
+  prompt:v=>`請為下列單元設計「三站學習站輪替」活動。單元與目標：${v.unit}\n班級條件：${v.class}\n\n請輸出：(1) 分組方式；(2) 三站各自的任務（一站老師帶、一站同儕合作、一站獨立練習）、所需材料、預期成果；(3) 時間表（每站 12 分鐘，含換站 2 分鐘）；(4) 各站完成的檢核問題；(5) 動作較快與較慢學生的備案。材料請以學校常見物品為主。`
+},
+{ id:'daily-20261207-newyear-sale-copy', ico:'🧧', title:'廣告文案：新年檔期預告與暖身貼文三則', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'年前先暖身，產出預告、倒數與開賣三則貼文，語氣一致，不誇大。',
+  fields:[{key:'shop',type:'textarea',label:'店家與商品簡介',ph:'例：台中手工年節蛋糕工作室，限量 100 盒，一盒 520 元'},{key:'date',type:'text',label:'關鍵日期與規則',ph:'例：12/20 開放預訂、1/15 前宅配'}],
+  prompt:v=>`請為下列店家撰寫新年檔期的三則社群貼文（預告、倒數、開賣），語氣親切、貼近台灣用語。店家與商品：${v.shop}\n關鍵日期與規則：${v.date}\n\n每則 120 字內，附 2 個 hashtag。不得捏造優惠、數量、食材或功效；未提供的資訊請標示「待補」。結尾附一句行動呼籲，三則的行動呼籲請各不同。`
+},
+{ id:'daily-20261207-reviews-to-ad', ico:'💬', title:'廣告文案：從真實顧客評論萃取賣點與廣告句', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'貼上自家真實評論，整理出顧客最常提到的好處與疑慮，再改寫成廣告句，不編造評論。',
+  fields:[{key:'reviews',type:'textarea',label:'真實顧客評論（可貼 5～20 則）',ph:'貼上 Google 評論或 LINE 回饋原文'},{key:'goal',type:'text',label:'廣告用途與版位',ph:'例：FB 動態廣告主文 + 標題'}],
+  prompt:v=>`請閱讀以下真實顧客評論，並協助撰寫廣告。\n評論：\n${v.reviews}\n\n用途：${v.goal}\n\n步驟：(1) 歸納顧客最常提到的 3 個好處與 2 個疑慮，並標示出現次數；(2) 依此寫 3 組廣告標題＋主文；(3) 若要引用顧客原話，必須逐字摘錄、不得修改或虛構，並提醒我取得顧客同意。不得加入評論中沒有的功效或保證。`
+},
+{ id:'daily-20261207-irb-consent', ico:'📝', title:'研究參與同意書白話化檢查（中文）', cat:'research', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'檢查同意書草稿是否用詞過於艱澀、漏掉常見必要說明，並提出白話改寫建議。',
+  fields:[{key:'draft',type:'textarea',label:'同意書草稿',ph:'貼上目前的受試者說明與同意書內容'},{key:'who',type:'text',label:'受試者族群',ph:'例：國中生與其家長、年長者、一般成人'}],
+  prompt:v=>`請擔任研究倫理的文字審閱助手，檢查以下研究參與同意書草稿（繁體中文）。\n受試者族群：${v.who}\n草稿：\n${v.draft}\n\n請輸出：(1) 艱澀或模糊用語清單與白話改寫；(2) 一般同意書常見項目（研究目的、流程、風險、隱私保護、自願參與與可隨時退出、聯絡方式）中草稿缺漏者；(3) 針對該族群需額外考慮的事項。不得替我決定是否符合法規，資訊不足請反問。重要：請務必與指導教授及所屬機構的倫理審查單位（IRB）確認，本檢查不能取代正式審查。`
+},
+{ id:'daily-20261207-lit-review-para', ico:'🧩', title:'Synthesis Paragraph Builder（多篇文獻綜合段落）', cat:'acadwrite', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'依你提供的真實文獻摘要，寫出比較與綜合的段落，而非逐篇流水帳，不新增任何文獻。',
+  fields:[{key:'theme',type:'text',label:'段落主題',ph:'例：AI feedback and L2 writing motivation'},{key:'notes',type:'textarea',label:'文獻筆記（作者、年份、方法、發現）',ph:'每篇一行，只貼你已讀過且確認存在的資料'}],
+  prompt:v=>`Write one synthesis paragraph (about 200 words, academic English) on the theme: ${v.theme}.\n\nUse ONLY the sources I list below. Do not add any author, year, DOI, statistic or citation that is not in my notes. If the notes are insufficient to support a claim, say so and tell me what is missing instead of guessing.\n\nMy notes:\n${v.notes}\n\nCompare and contrast findings rather than listing studies one by one, point out agreements, contradictions and methodological differences, and end with one sentence on the gap. Then list which claim relies on which source so I can verify each against the original paper.`
 }
 ];
