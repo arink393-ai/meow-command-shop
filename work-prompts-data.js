@@ -932,5 +932,31 @@ window.WORK_PROMPTS = [
   desc:'依你提供的真實文獻摘要，寫出比較與綜合的段落，而非逐篇流水帳，不新增任何文獻。',
   fields:[{key:'theme',type:'text',label:'段落主題',ph:'例：AI feedback and L2 writing motivation'},{key:'notes',type:'textarea',label:'文獻筆記（作者、年份、方法、發現）',ph:'每篇一行，只貼你已讀過且確認存在的資料'}],
   prompt:v=>`Write one synthesis paragraph (about 200 words, academic English) on the theme: ${v.theme}.\n\nUse ONLY the sources I list below. Do not add any author, year, DOI, statistic or citation that is not in my notes. If the notes are insufficient to support a claim, say so and tell me what is missing instead of guessing.\n\nMy notes:\n${v.notes}\n\nCompare and contrast findings rather than listing studies one by one, point out agreements, contradictions and methodological differences, and end with one sentence on the gap. Then list which claim relies on which source so I can verify each against the original paper.`
+},
+/* ===== daily 2026-12-08 ===== */
+{ id:'daily-20261208-homework-load', ico:'⏱️', title:'作業分量檢核：估算學生實際完成時間', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'貼上你設計的作業內容，估算不同程度學生的完成時間，找出過量的部分並給精簡建議。',
+  fields:[{key:'grade',type:'text',label:'年級與科目',ph:'例：國二數學'},{key:'minutes',type:'text',label:'預期完成時間（分鐘）',ph:'例：30'},{key:'hw',type:'textarea',label:'作業內容',ph:'貼上題目或作業說明'}],
+  prompt:v=>`你是一位熟悉台灣中小學的教學顧問。以下是「${v.grade}」的作業，我希望學生在 ${v.minutes} 分鐘內完成。\n\n作業內容：\n${v.hw}\n\n請做三件事：\n1. 逐題或逐項估算「一般學生／需要協助的學生／進度較快的學生」各需要幾分鐘，用表格呈現，並說明估算依據。\n2. 比對預期時間，指出哪些部分可能過量或過於重複。\n3. 提出兩個精簡方案（保留核心學習目標），並說明各自取捨。\n\n注意：估算只是推測，請標明不確定之處，最後以我對學生的了解為準。`
+},
+{ id:'daily-20261208-custom-order', ico:'🧵', title:'客製訂單詢問回覆：報價、工期、修改次數一次說清楚', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'小店收到客製需求時，產出親切又條件清楚的回覆，避免日後糾紛。',
+  fields:[{key:'shop',type:'text',label:'商品與店家類型',ph:'例：手作皮革票卡夾'},{key:'ask',type:'textarea',label:'客人的詢問內容',ph:'貼上客人訊息'},{key:'rules',type:'textarea',label:'你的報價與規則',ph:'例：基本價 600、刻字+80、工期 10 天、可修改 1 次、客製不退換'}],
+  prompt:v=>`你是「${v.shop}」的小店店主，請用溫暖、不制式的繁體中文（台灣用語）回覆下面這位客人。\n\n客人訊息：\n${v.ask}\n\n我的報價與規則（只能使用這些資訊，不要自行新增價格或承諾）：\n${v.rules}\n\n請產出：\n1. LINE 版回覆（150 字內，先回應客人需求，再列報價、工期、修改次數與退換條件）。\n2. 一份「訂單確認清單」，列出下單前客人需要確認的項目。\n3. 若客人資訊不足，列出需要反問的問題，不要自行猜測。\n語氣不要催促下單，也不要誇大效果。`
+},
+{ id:'daily-20261208-platform-resize', ico:'📐', title:'廣告文案：同一賣點改寫成各平台字數版本', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'一個核心賣點，一次改寫成 Meta、Google 搜尋、LINE、簡訊等不同字數與語氣版本。',
+  fields:[{key:'product',type:'text',label:'商品或服務',ph:'例：社區兒童英文繪本共讀班'},{key:'usp',type:'textarea',label:'核心賣點（真實可驗證）',ph:'例：每班限 6 人、老師有帶讀證照、首堂可試聽'},{key:'cta',type:'text',label:'行動呼籲與期限',ph:'例：12/20 前預約試聽'}],
+  prompt:v=>`請為「${v.product}」撰寫廣告文案，核心賣點如下（只能使用這些，不得捏造數據、評價或保證）：\n${v.usp}\n行動呼籲：${v.cta}\n\n請依平台輸出（繁體中文台灣用語），並在每則後標示實際字數：\n- Meta 貼文：主文 125 字內＋標題 25 字內\n- Google 搜尋廣告：3 組標題（各 15 字內）與 2 組說明（各 45 字內）\n- LINE 推播：50 字內\n- 簡訊：70 字內，含明確 CTA\n\n各版本語氣應符合平台習慣；若字數超限請自行修正。最後指出哪一版最適合先測試，並說明理由。`
+},
+{ id:'daily-20261208-advisor-update', ico:'📮', title:'給指導教授的研究進度簡報信（中文）', cat:'thesis', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'把零散的進度整理成一封清楚的信：已完成、卡關處、需要討論的決定，方便教授快速回覆。',
+  fields:[{key:'topic',type:'text',label:'研究題目',ph:'例：偏鄉國中生 AI 輔助學習之態度研究'},{key:'done',type:'textarea',label:'這段期間完成的事',ph:'條列即可'},{key:'stuck',type:'textarea',label:'卡關與想請教的事',ph:'條列即可'}],
+  prompt:v=>`請協助我寫一封給指導教授的進度信（繁體中文，語氣禮貌簡潔，約 300 字）。\n\n研究題目：${v.topic}\n\n已完成：\n${v.done}\n\n卡關與想請教：\n${v.stuck}\n\n請依「已完成／目前問題／希望老師給的決定（最多三項，附我的建議選項）／下階段時程」安排。只使用我提供的資訊，不要編造進度、數據或文獻；資訊不足處請用【待補】標示並列出要我補充的問題。涉及倫理審查、統計方法或受試者資料的部分，請提醒我與指導教授、統計專家或倫理審查單位確認。`
+},
+{ id:'daily-20261208-reverse-outline', ico:'🗺️', title:'Reverse Outline Checker（段落反向大綱檢查）', cat:'acadwrite', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'把你已寫好的章節拆成一句話一段，檢查論證順序是否通順，不替你改寫內容。',
+  fields:[{key:'claim',type:'text',label:'本章核心論點',ph:'例：Peer feedback improves revision quality in EFL writing'},{key:'draft',type:'textarea',label:'已寫好的章節文字',ph:'貼上你自己撰寫的段落'}],
+  prompt:v=>`Build a reverse outline of the draft below. The intended central claim is: ${v.claim}\n\nDraft:\n${v.draft}\n\nFor each paragraph: (1) summarize its main point in one sentence, (2) state its function (background, evidence, counterargument, transition, etc.), (3) rate how directly it supports the central claim (strong / partial / off-topic).\nThen identify gaps, repeated points, and paragraphs that should be reordered. Do not rewrite my prose, and do not add any citation, statistic or source that is not in my draft; if a claim lacks support, flag it as "needs evidence" instead of inventing one. Output the results in a table, followed by three prioritized revision suggestions.`
 }
 ];

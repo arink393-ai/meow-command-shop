@@ -1646,5 +1646,10 @@ Horror concept art, dark fantasy style, highly detailed skin textures, hyper-rea
 { id:'daily-20261207-newyear-hamper', ico:'🧨', title:'新年年貨禮盒主視覺（紅金暖調，留白放文案）', cat:'productphoto', source:'原創', tool:'ChatGPT Images／Gemini 生圖', desc:'年節禮盒或乾貨商品的新年檔期主視覺，紅金配色，左側留白放標題與價格。', note:'僅示意風格，實際商品請以真實拍攝為準；中文字請後製加入。', prompt:`45 度俯拍一個 [紅色年貨禮盒] 放在 [深色木桌] 上，盒內有 [堅果、糖果、茶葉小罐]，旁邊點綴 [金色絲帶、橘子、紅包袋]，暖黃側光，背景柔焦，質感真實的商業攝影。畫面左側 [30%] 保持乾淨留白供後製放文字，不要出現任何文字、商標或人物。`
 },
 { id:'daily-20261207-teacher-board', ico:'🪧', title:'教室布告欄主題底圖（扁平插畫，中央留白）', cat:'posterdesign', source:'原創', tool:'ChatGPT Images／Gemini 生圖／Midjourney', desc:'老師製作教室布告欄或每月主題公告的扁平插畫底圖，四周裝飾、中央大面積留白。', note:'不含人物；文字請手寫或後製加入，避免 AI 生成錯字。', prompt:`繪製橫式扁平插畫底圖，主題是 [一月：新的開始]，四周以 [雪花、書本、鉛筆、小樹] 裝飾，色調 [淺藍與米白]，簡潔幾何造型，中央 [60%] 為乾淨留白，不要出現文字、人物或商標。`
+},
+/* ===== daily 2026-12-08 ===== */
+{ id:'daily-20261208-tangyuan', ico:'🍡', title:'冬至湯圓商品情境圖（暖色木桌，留白放文案）', cat:'productphoto', source:'原創', tool:'ChatGPT Images／Gemini 生圖', desc:'冬至應景食品廣告底圖，畫面右側留白可自行加字。', note:'請自行加上價格與文字，避免讓 AI 直接生成文字；商品外觀請以實品為準。', prompt:`A warm editorial food photograph of [手工湯圓／紅豆湯圓] in a ceramic bowl on a dark wooden table, soft steam rising, a small spoon, scattered [桂花／黑芝麻] garnish, gentle window light from the left, shallow depth of field, cozy winter solstice mood in Taiwan. Composition: bowl on the left third, large clean empty area on the right for text. No text, no logo, no people. Aspect ratio 4:5.`
+},
+{ id:'daily-20261208-weekly-plan', ico:'🗓️', title:'每週課表／待辦海報底圖（扁平插畫，中央留白）', cat:'posterdesign', source:'原創', tool:'ChatGPT Images／Gemini 生圖', desc:'適合班級、社團或個人用的週計畫底圖，邊框插畫、中央大面積留白。', note:'文字與表格請另行用文書軟體加入。', prompt:`A flat illustration poster background for a weekly planner, soft [粉彩藍／暖米色] palette, decorative border of small [文具／植物／雲朵] icons, a large clean blank rectangular area in the center for a schedule table, a small empty banner at the top for a title. Friendly, calm, suitable for a [教室／書桌] wall. No text, no letters, no people, no logos. Portrait A3 ratio.`
 }
 ];
