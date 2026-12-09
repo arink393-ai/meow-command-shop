@@ -958,5 +958,36 @@ window.WORK_PROMPTS = [
   desc:'把你已寫好的章節拆成一句話一段，檢查論證順序是否通順，不替你改寫內容。',
   fields:[{key:'claim',type:'text',label:'本章核心論點',ph:'例：Peer feedback improves revision quality in EFL writing'},{key:'draft',type:'textarea',label:'已寫好的章節文字',ph:'貼上你自己撰寫的段落'}],
   prompt:v=>`Build a reverse outline of the draft below. The intended central claim is: ${v.claim}\n\nDraft:\n${v.draft}\n\nFor each paragraph: (1) summarize its main point in one sentence, (2) state its function (background, evidence, counterargument, transition, etc.), (3) rate how directly it supports the central claim (strong / partial / off-topic).\nThen identify gaps, repeated points, and paragraphs that should be reordered. Do not rewrite my prose, and do not add any citation, statistic or source that is not in my draft; if a claim lacks support, flag it as "needs evidence" instead of inventing one. Output the results in a table, followed by three prioritized revision suggestions.`
+},
+/* ===== daily 2026-12-09 ===== */
+{ id:'daily-20261209-repair-talk', ico:'🤝', title:'班級衝突事件：修復式對話引導稿', cat:'teach', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'學生之間發生口角或小衝突後，產生中立的修復式對話流程與引導問句，不評斷誰對誰錯。',
+  fields:[{key:'event',type:'textarea',label:'事件經過（去識別化）',ph:'例：A 與 B 在分組時互相指責對方沒做事，後來在走廊推擠'},{key:'grade',type:'text',label:'年級／學生特質',ph:'例：國小五年級，A 較衝動、B 較沉默'},{key:'time',type:'text',label:'可用時間',ph:'例：午休 15 分鐘'}],
+  prompt:v=>`你是有經驗的班級經營顧問。請根據以下資訊，為老師設計一份「修復式對話」引導稿。\n事件經過（已去識別化）：${v.event}\n學生年級與特質：${v.grade}\n可用時間：${v.time}\n\n請輸出：\n1. 對話前準備（場地、座位、老師自己要先提醒自己的三件事）\n2. 分段流程與時間分配，每段附老師可直接念的引導句（發生了什麼事？當時你的感受？誰受到影響？現在需要什麼來修復？）\n3. 針對不同特質學生的應對提醒\n4. 結束時的具體約定句型（可觀察、可檢核的行為，不要空泛的「以後要乖」）\n5. 後續追蹤方式\n原則：不評斷對錯、不羞辱、不要求勉強道歉。若事件涉及霸凌、人身安全或身心狀況，請提醒我依校內通報流程處理並諮詢輔導老師，本稿僅供參考。`
+},
+{ id:'daily-20261209-backward-design', ico:'🧭', title:'逆向設計：從學習目標反推評量與活動', cat:'lessonprep', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'先定義學生學會什麼，再決定怎麼檢驗，最後才安排活動，避免「活動很熱鬧但沒學到」。',
+  fields:[{key:'unit',type:'text',label:'單元主題',ph:'例：國中七年級 一元一次方程式'},{key:'goal',type:'textarea',label:'期望學生帶走的核心能力',ph:'例：能把生活情境列成方程式並檢驗答案合理'},{key:'weeks',type:'text',label:'節數',ph:'例：6 節課'}],
+  prompt:v=>`請用逆向設計（Backward Design）三階段，協助我規劃單元。\n單元：${v.unit}\n核心能力：${v.goal}\n節數：${v.weeks}\n\n階段一：把核心能力拆成 3–5 條可觀察的學習目標（用「能夠＋動詞」句型）。\n階段二：為每條目標設計對應的評量證據（表現任務與簡短檢核題各一），並說明怎樣算達成。\n階段三：依節數安排教學活動，每節標明對應哪條目標與哪項評量，並指出學生最可能卡關的地方與補救做法。\n最後做一張對照表：目標／評量／活動。若有目標沒有評量對應，請明確標出，不要硬湊。`
+},
+{ id:'daily-20261209-menu-write', ico:'🍜', title:'小店菜單品項介紹（誠實有食慾版）', cat:'copy', type:'ai', price:0, perUse:8, models:['chatgpt','claude','gemini'],
+  desc:'把品項特色寫成簡短好讀的菜單文字，只用你提供的真實食材與做法，不誇大。',
+  fields:[{key:'shop',type:'text',label:'店型與風格',ph:'例：巷弄日式小食堂，安靜溫暖'},{key:'items',type:'textarea',label:'品項、食材、特色、價格',ph:'例：味噌豚骨拉麵 250／豬骨熬 8 小時／附溏心蛋'},{key:'limit',type:'text',label:'每項字數上限',ph:'例：30 字內'}],
+  prompt:v=>`你是熟悉台灣餐飲的菜單文案編輯。店型與風格：${v.shop}\n品項資料：\n${v.items}\n字數上限：${v.limit}\n\n請為每個品項各寫一句菜單介紹，並提供兩種語氣（簡潔款、溫暖款）。\n規則：只能使用我提供的食材與做法，不可自行添加「獨家」「最好吃」「第一名」等無法證明的說法；過敏原或葷素資訊若我沒提供，請在最後列出「建議店家補充」清單，不要猜。輸出為表格：品項／簡潔款／溫暖款。`
+},
+{ id:'daily-20261209-retarget-ad', ico:'🔁', title:'廣告文案：再行銷（看過未買）三階段文案', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'針對看過商品但沒下單的人，依第 1、3、7 天設計不同角度的廣告文案，不騷擾、不亂製造緊迫感。',
+  fields:[{key:'product',type:'text',label:'商品與價格',ph:'例：手工皂禮盒 NT$ 480'},{key:'worry',type:'textarea',label:'猶豫的常見原因',ph:'例：怕不適合敏感肌、不確定值不值'},{key:'proof',type:'textarea',label:'可用的真實佐證',ph:'例：7 天內可退換、已有 120 則真實評價'}],
+  prompt:v=>`你是台灣電商廣告文案撰稿人。商品：${v.product}\n猶豫原因：${v.worry}\n真實佐證：${v.proof}\n\n請為「看過商品但未下單」的受眾，撰寫三階段廣告：\n第 1 天：解答疑慮（回應猶豫原因）\n第 3 天：提供佐證與使用情境\n第 7 天：低壓力的最後提醒\n每階段給主標（15 字內）、內文（60 字內）、行動按鈕文字各兩個版本。\n限制：只能使用上述真實佐證，不可虛構庫存、倒數、評價或折扣；不使用恐嚇式話術。最後附一句各平台投放前請自行確認廣告規範的提醒。`
+},
+{ id:'daily-20261209-codebook', ico:'🗂️', title:'質性編碼本草稿（中文）：定義、範例與判斷界線', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'把初步編碼整理成可供多位編碼者使用的編碼本，並檢查代碼重疊與界線模糊處。',
+  fields:[{key:'rq',type:'text',label:'研究問題',ph:'例：新手教師如何描述第一年的支持來源？'},{key:'codes',type:'textarea',label:'目前的代碼與簡述',ph:'例：同儕支持＝同事給予的具體協助'},{key:'excerpt',type:'textarea',label:'去識別化的原始片段（可選）',ph:'例：「學姊會直接把教案借我參考…」'}],
+  prompt:v=>`請協助我整理質性研究的編碼本草稿。\n研究問題：${v.rq}\n目前代碼與簡述：\n${v.codes}\n原始片段（已去識別化）：\n${v.excerpt}\n\n請輸出表格：代碼名稱／操作型定義／納入條件／排除條件／易混淆代碼與區分方式／我提供片段中的示例。\n再列出：代碼重疊、定義模糊、可能需合併或拆分之處。\n規則：示例只能取自我提供的片段，不得捏造受訪者語句或文獻；資訊不足時請標示「待補」並反問我。此為輔助整理，編碼判斷、信度檢驗與受訪者資料處理請與指導教授及倫理審查單位確認。`
+},
+{ id:'daily-20261209-sample-size', ico:'🔢', title:'Sample Size Justification Explainer（樣本數說明草稿）', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'協助把樣本數估算的假設與理由寫清楚，並列出需要統計專家確認的項目，不自行編造效果量。',
+  fields:[{key:'design',type:'text',label:'研究設計與主要分析',ph:'例：two-group randomized trial, independent t-test'},{key:'params',type:'textarea',label:'你已有的參數與出處',ph:'例：alpha 0.05, power 0.80, effect size d=0.5 (based on 某篇已確認的前導研究)'},{key:'constraint',type:'text',label:'實務限制',ph:'例：只能招募到約 60 人，預期流失 10%'}],
+  prompt:v=>`You are a careful methods editor. Help me draft a sample size justification paragraph in English (with a short Traditional Chinese note after it).\nStudy design and primary analysis: ${v.design}\nParameters I already have, with sources: ${v.params}\nPractical constraints: ${v.constraint}\n\nTasks:\n1. Write a clear justification paragraph using only the parameters I provided.\n2. List every assumption that is missing or weakly supported, and ask me for it instead of guessing. Do not invent effect sizes, citations, or calculated results.\n3. Suggest a sensitivity-analysis table layout (what to vary) without filling in numbers you cannot compute.\n4. Note how attrition and my constraints may affect power.\n請在最後用繁體中文提醒：實際計算與假設請與指導教授或統計專家確認。`
 }
 ];
