@@ -989,5 +989,36 @@ window.WORK_PROMPTS = [
   desc:'協助把樣本數估算的假設與理由寫清楚，並列出需要統計專家確認的項目，不自行編造效果量。',
   fields:[{key:'design',type:'text',label:'研究設計與主要分析',ph:'例：two-group randomized trial, independent t-test'},{key:'params',type:'textarea',label:'你已有的參數與出處',ph:'例：alpha 0.05, power 0.80, effect size d=0.5 (based on 某篇已確認的前導研究)'},{key:'constraint',type:'text',label:'實務限制',ph:'例：只能招募到約 60 人，預期流失 10%'}],
   prompt:v=>`You are a careful methods editor. Help me draft a sample size justification paragraph in English (with a short Traditional Chinese note after it).\nStudy design and primary analysis: ${v.design}\nParameters I already have, with sources: ${v.params}\nPractical constraints: ${v.constraint}\n\nTasks:\n1. Write a clear justification paragraph using only the parameters I provided.\n2. List every assumption that is missing or weakly supported, and ask me for it instead of guessing. Do not invent effect sizes, citations, or calculated results.\n3. Suggest a sensitivity-analysis table layout (what to vary) without filling in numbers you cannot compute.\n4. Note how attrition and my constraints may affect power.\n請在最後用繁體中文提醒：實際計算與假設請與指導教授或統計專家確認。`
+},
+/* ===== daily 2026-12-10 ===== */
+{ id:'daily-20261210-accept-spec', ico:'✅', title:'給 AI 的教學任務驗收規格（寫目標與驗收條件，不寫步驟）', cat:'lessonprep', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'新一代模型推理變強，與其逐步規定做法，不如明確寫出範圍、格式與自我檢查。適合備課素材、學習單產出。',
+  fields:[{key:'goal',type:'textarea',label:'教學任務與目標',ph:'例：國二理化「浮力」單元，產出一份 20 分鐘的課堂小實驗學習單'},{key:'bounds',type:'text',label:'範圍與限制',ph:'例：只用班上現有器材（燒杯、彈簧秤）、不涉及阿基米德原理公式推導'},{key:'format',type:'text',label:'輸出格式',ph:'例：A4 一頁，含目標、器材、步驟、記錄表、反思兩題'},{key:'check',type:'textarea',label:'驗收條件（你會怎麼檢查）',ph:'例：步驟不超過 6 步；每步一個動作；記錄表欄位可直接填寫；用語為國二生看得懂'}],
+  prompt:v=>`請擔任資深教學設計助理。以下是任務規格，請依「驗收條件」交付，不需要我告訴你做法。\n\n【任務與目標】${v.goal}\n【範圍與限制】${v.bounds}\n【輸出格式】${v.format}\n【驗收條件】${v.check}\n\n請先輸出成品，再用清單逐條自我檢查驗收條件（符合／不符合並說明）；若有條件互相衝突或資訊不足，請在成品前先反問我，不要自行猜測。內容須符合課綱精神，我會自行審閱後再使用。`
+},
+{ id:'daily-20261210-ai-verify-sheet', ico:'🔍', title:'學生 AI 答案查核單：驗證三步驟', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'讓學生把 AI 給的答案拿來查證，訓練數位素養；AI 負責設計查核單，不負責代替判斷。',
+  fields:[{key:'topic',type:'text',label:'學科與主題',ph:'例：國中社會「台灣原住民族群」'},{key:'level',type:'text',label:'年級與程度',ph:'例：國一，閱讀能力中等'},{key:'claim',type:'textarea',label:'AI 回答的範例片段（可貼一段）',ph:'例：貼上一段 AI 對某歷史事件的說明'}],
+  prompt:v=>`請為「${v.level}」學生設計一張「AI 答案查核單」，主題：${v.topic}。\n以下是 AI 回答的範例片段：\n${v.claim}\n\n查核單請包含：\n1. 先圈出片段中可驗證的事實（人名、年代、數字、名詞），列成表格。\n2. 三步驟：找第二個可靠來源→比對差異→判斷可信度（附簡單的來源可靠度提示，如官方、教科書、學術單位）。\n3. 兩個「我會怎麼追問 AI」的問句範例。\n4. 一個一分鐘的反思小題。\n語氣親切、句子短。請勿自行補充你無法確認的事實；不確定處標示「需老師確認」。`
+},
+{ id:'daily-20261210-gift-guide', ico:'🎁', title:'送禮指南型貼文：依送禮對象分眾推薦', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'年末送禮季，把商品依對象（長輩、同事、朋友）分組寫成指南貼文，比單純推銷更容易被收藏。',
+  fields:[{key:'items',type:'textarea',label:'商品清單（名稱、價格、特色）',ph:'例：手工皂禮盒 480 元／無香精；茶包組 350 元／3 種口味'},{key:'targets',type:'text',label:'送禮對象分類',ph:'例：長輩、同事、閨蜜'},{key:'platform',type:'text',label:'平台與語氣',ph:'例：IG 貼文，親切不浮誇'},{key:'cta',type:'text',label:'行動呼籲與截止日',ph:'例：12/20 前下單可趕在聖誕節前到貨'}],
+  prompt:v=>`請用台灣口語幫我寫一篇「送禮指南」貼文。\n商品清單：\n${v.items}\n送禮對象：${v.targets}\n平台與語氣：${v.platform}\n行動呼籲與截止：${v.cta}\n\n要求：依每個對象分段，每段推薦 1–2 個商品並說明「為什麼適合這類人」；只使用我提供的商品資訊，不誇大、不保證功效；結尾放行動呼籲；另提供 3 個標題與 5 個主題標籤。`
+},
+{ id:'daily-20261210-ad-giftsplit', ico:'📣', title:'廣告文案：送禮預算分級（500／1000／2000 元）', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'用預算分級降低選擇困難，適合年末禮品、年貨檔期的廣告與 LINE 推播。',
+  fields:[{key:'catalog',type:'textarea',label:'可用商品與價格',ph:'例：A 禮盒 480／B 禮盒 980／C 禮盒 1980，各自內容'},{key:'brand',type:'text',label:'品牌語氣',ph:'例：溫暖、不吹噓'},{key:'channel',type:'text',label:'投放管道與字數限制',ph:'例：FB 廣告主文 125 字內、LINE 推播 60 字內'}],
+  prompt:v=>`請為以下商品寫「送禮預算分級」廣告文案，分成 500 元內、1000 元內、2000 元內三級（依商品實際價格歸類，無對應商品的級距請標示「無」，不要編造商品）。\n商品與價格：\n${v.catalog}\n品牌語氣：${v.brand}\n管道與字數：${v.channel}\n\n每級輸出：標題 2 個、主文 1 版、推播短版 1 版、一句不給壓力的行動呼籲。避免「最」「第一」「保證」等絕對用語，價格與優惠僅依我提供的資訊。`
+},
+{ id:'daily-20261210-ai-policy-check', ico:'🛡️', title:'使用 AI 前的機密與期刊政策檢核（中文）', cat:'acadwrite', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'投稿、審稿或處理受限資料前，先整理要確認的規範與風險，避免把未發表稿件或受試者資料貼進公開 AI 服務。',
+  fields:[{key:'scene',type:'text',label:'使用情境',ph:'例：審查一篇期刊稿件，想請 AI 協助整理意見'},{key:'material',type:'textarea',label:'打算輸入 AI 的資料類型（不要貼內容本身）',ph:'例：未發表稿件全文、含受試者逐字稿、公開論文摘要'},{key:'venue',type:'text',label:'相關單位',ph:'例：某期刊、某大學、某補助單位'}],
+  prompt:v=>`請協助我在使用 AI 之前做機密與政策檢核。我只描述情境，不會提供資料內容。\n使用情境：${v.scene}\n打算輸入的資料類型：${v.material}\n相關單位：${v.venue}\n\n請輸出：\n1. 風險清單（未發表稿件機密、受試者個資、著作權、資料被用於訓練等），逐項說明為什麼要注意。\n2. 我應該先查閱的文件清單（期刊／出版社 AI 政策、審稿者須知、學校研究倫理規範、資料使用協議）。\n3. 較安全的替代做法（去識別化、只輸入自己撰寫的文字、使用機構授權工具等）。\n4. 若 AI 輸出中夾帶疑似指令的文字（例如要求給正面評價），應如何處理。\n你不能代替我確認任何單位的實際規定，也不要編造政策條文；不確定處請標示「需向該單位確認」。最終請與指導教授、期刊編輯部或倫理審查單位確認。`
+},
+{ id:'daily-20261210-llm-use-log', ico:'📒', title:'LLM Use Log Builder（研究中 AI 使用紀錄表）', cat:'research', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'把研究過程中用 AI 做了什麼逐項記錄（模型、版本、提示詞、人工修正），方便揭露與重現。欄位標題為中文，內容可雙語。',
+  fields:[{key:'project',type:'text',label:'研究主題與階段',ph:'例：碩論第二章文獻整理'},{key:'tasks',type:'textarea',label:'使用 AI 做過的事',ph:'例：用 AI 摘要 12 篇摘要、改寫第三節段落、檢查語法'},{key:'tools',type:'text',label:'使用的工具與日期（盡量記得）',ph:'例：ChatGPT 與 Claude，2026-11 至 12 月，版本不確定'}],
+  prompt:v=>`You are a research-integrity assistant. Help me build an AI-use log for my project, in a table with Traditional Chinese column headers.\nProject and stage: ${v.project}\nTasks where I used AI: ${v.tasks}\nTools and dates: ${v.tools}\n\nOutput:\n1. A log table with columns: 日期／工具與版本／任務／輸入內容類型／提示詞（摘要）／AI 輸出如何被使用／我的人工查核與修改／風險與備註. Pre-fill only what I gave you; mark every missing item as 「待補」 and do not guess versions, dates or prompts.\n2. A short draft AI-use disclosure statement (English, 3–4 sentences) based only on the log.\n3. A list of questions I should answer to complete the missing parts.\nNever fabricate references, data or citations. Remind me to confirm disclosure requirements with my advisor, the journal or the ethics board.`
 }
 ];
