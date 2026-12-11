@@ -20,9 +20,9 @@ jobs:
           set -e
           code=$(curl -s -o body.txt -w '%{http_code}' --retry 3 --retry-delay 10 -m 30 \
             -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
-            "$URL/rest/v1/meow_shop_accounts?select=email&limit=1")
+            "$URL/rest/v1/meow_shop_accounts?select=email&limit=1") || code=000
           echo "REST status: $code"; head -c 200 body.txt; echo
-          curl -s -o /dev/null -w "Auth health: %{http_code}\n" -m 30 -H "apikey: $KEY" "$URL/auth/v1/health"
+          curl -s -o /dev/null -w "Auth health: %{http_code}\n" -m 30 -H "apikey: $KEY" "$URL/auth/v1/health" || true
           if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
             echo "::error::Supabase 沒有正常回應（可能專案已被暫停，請到 dashboard 按 Restore project）"
             exit 1
