@@ -1,0 +1,29 @@
+name: Supabase keep-alive
+
+# 免費版 Supabase 專案 7 天沒有連線會被暫停。
+# 每天打一次資料庫，避免專案被暫停（喵喵指令舖與共用此專案的其他 App 都靠它登入）。
+on:
+  schedule:
+    - cron: "17 2 * * *"   # 每天 02:17 UTC = 台灣時間 10:17
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Supabase (REST + Auth)
+        env:
+          URL: https://qsztcfntdwoqijhrhnoe.supabase.co
+          # publishable key 設計上就是公開的（index.html 內也有），受 RLS 保護
+          KEY: sb_publishable_yLjwsc-doZww-t3yOWRucg_DNAtr8f0
+        run: |
+          set -e
+          code=$(curl -s -o body.txt -w '%{http_code}' --retry 3 --retry-delay 10 -m 30 \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            "$URL/rest/v1/meow_shop_accounts?select=email&limit=1")
+          echo "REST status: $code"; head -c 200 body.txt; echo
+          curl -s -o /dev/null -w "Auth health: %{http_code}\n" -m 30 -H "apikey: $KEY" "$URL/auth/v1/health"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            echo "::error::Supabase 沒有正常回應（可能專案已被暫停，請到 dashboard 按 Restore project）"
+            exit 1
+          fi
