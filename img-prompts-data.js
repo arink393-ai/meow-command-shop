@@ -1661,4 +1661,9 @@ Horror concept art, dark fantasy style, highly detailed skin textures, hyper-rea
 },
 { id:'daily-20261210-club-recruit', ico:'📚', title:'讀書會／社團招生海報底圖（扁平插畫，中央留白）', cat:'posterdesign', source:'原創', tool:'ChatGPT Images／Gemini 生圖', desc:'扁平風插畫底圖，周圍放書本與文具元素，中央大面積留白，方便後製加入招生文字。', note:'文字請在設計軟體另外加，避免 AI 生成亂碼字；風格與配色可依社團主色調整。', prompt:`Flat vector illustration poster background for a [讀書會／攝影社／桌遊社] recruitment poster, surrounding border decorated with [書本、咖啡杯、筆記本、盆栽] in a limited palette of [米白、藍綠、橘黃], friendly modern style, large clean empty central area for title text, no text, no letters, no logos, no people, A3 vertical ratio.`
 }
+/* ===== daily 2026-12-12 ===== */
+,{ id:'daily-20261212-cny-couplet', ico:'🧧', title:'春聯風新年問候卡底圖（紅底金邊，中央留白）', cat:'posterdesign', source:'原創', tool:'ChatGPT Images／Gemini 生圖', desc:'傳統春聯質感的新年卡底圖，中央大面積留白，文字另外後製加入。', note:'文字請自行在設計軟體加入，避免 AI 生成錯字；請勿放入真實店家商標。', prompt:`Chinese New Year greeting card background, deep red paper texture with thin [金色／墨黑] border and subtle [梅花／雲紋] corner ornaments, large clean empty central area for text, flat modern print style, warm festive feeling, no text, no letters, no logos, no people, vertical ratio 4:5.`
+}
+,{ id:'daily-20261212-winter-soup-pot', ico:'🍲', title:'冬夜火鍋小店商品情境圖（蒸氣、暖光、留白）', cat:'productphoto', source:'原創', tool:'ChatGPT Images／Gemini 生圖', desc:'適合小店宣傳冷凍湯底或火鍋料的情境圖，暖光與蒸氣營造冬夜氛圍，上方留白放文案。', note:'商品包裝上的文字請後製加入；若要展示實際商品，請上傳自家商品照再請 AI 微調場景。', prompt:`Cozy winter night food photography, a [鑄鐵鍋／陶鍋] of [麻辣鍋／昆布湯底] with rising steam on a dark wooden table, surrounded by [蔬菜、豆腐、肉片] in small plates, warm tungsten light, shallow depth of field, empty space at the top for text, realistic, no text, no logos, no people, 4:5 vertical.`
+}
 ];

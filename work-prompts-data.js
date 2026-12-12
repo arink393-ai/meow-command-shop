@@ -1021,4 +1021,35 @@ window.WORK_PROMPTS = [
   fields:[{key:'project',type:'text',label:'研究主題與階段',ph:'例：碩論第二章文獻整理'},{key:'tasks',type:'textarea',label:'使用 AI 做過的事',ph:'例：用 AI 摘要 12 篇摘要、改寫第三節段落、檢查語法'},{key:'tools',type:'text',label:'使用的工具與日期（盡量記得）',ph:'例：ChatGPT 與 Claude，2026-11 至 12 月，版本不確定'}],
   prompt:v=>`You are a research-integrity assistant. Help me build an AI-use log for my project, in a table with Traditional Chinese column headers.\nProject and stage: ${v.project}\nTasks where I used AI: ${v.tasks}\nTools and dates: ${v.tools}\n\nOutput:\n1. A log table with columns: 日期／工具與版本／任務／輸入內容類型／提示詞（摘要）／AI 輸出如何被使用／我的人工查核與修改／風險與備註. Pre-fill only what I gave you; mark every missing item as 「待補」 and do not guess versions, dates or prompts.\n2. A short draft AI-use disclosure statement (English, 3–4 sentences) based only on the log.\n3. A list of questions I should answer to complete the missing parts.\nNever fabricate references, data or citations. Remind me to confirm disclosure requirements with my advisor, the journal or the ethics board.`
 }
+/* ===== daily 2026-12-12 ===== */
+,{ id:'daily-20261212-diff-task', ico:'🧩', title:'同一份作業分三層難度（基礎／標準／挑戰）', cat:'lessonprep', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'把一份既有作業改成三個難度層次，目標相同、鷹架不同，讓全班都能做同一主題。',
+  fields:[{key:'subject',type:'text',label:'年級與科目',ph:'例：國小五年級 數學'},{key:'goal',type:'text',label:'學習目標',ph:'例：能用分數的加減解決生活問題'},{key:'task',type:'textarea',label:'原本的作業內容',ph:'貼上原作業題目或說明'}],
+  prompt:v=>`你是熟悉台灣課綱的教學設計助理。請把下面的作業改成三個層次版本，三版的學習目標必須相同，只調整鷹架與複雜度。\n年級與科目：${v.subject}\n學習目標：${v.goal}\n原作業：\n${v.task}\n\n請輸出：\n1. 基礎版：加入步驟提示、例題或句型框架，題數較少。\n2. 標準版：貼近原作業。\n3. 挑戰版：加入開放情境或需要說明理由的延伸題。\n4. 三版共用的評分重點（3 點以內）。\n5. 教師提醒：如何避免學生被貼標籤，讓學生可以自己選版本。\n請勿加入超出學習目標的內容。`
+}
+,{ id:'daily-20261212-oral-rubric', ico:'🎤', title:'口頭報告評分表（含學生自評欄）', cat:'assessment', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'依報告主題與年級產出簡短評分表，指標用學生看得懂的語言，並附自評與互評欄。',
+  fields:[{key:'grade',type:'text',label:'年級',ph:'例：國中八年級'},{key:'topic',type:'text',label:'報告主題與時間',ph:'例：社區環境調查，每組 5 分鐘'},{key:'focus',type:'text',label:'想重點評量的能力',ph:'例：內容正確、表達清楚、時間控制'}],
+  prompt:v=>`請為${v.grade}學生設計口頭報告評分表。\n報告主題與時間：${v.topic}\n重點評量能力：${v.focus}\n\n要求：\n1. 4 到 5 個指標，每個指標分三級（需加油／達成／很棒），每一級用一句學生看得懂的描述。\n2. 另附學生自評欄（兩個問題）與同儕回饋欄（一個優點、一個建議）。\n3. 表格用文字排版，方便貼到文件。\n4. 指標描述要可觀察，避免「很好」「不錯」這類模糊用語。`
+}
+,{ id:'daily-20261212-cny-order', ico:'🧧', title:'春節前最後出貨日與訂單公告', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'小店在春節前公告收單截止、出貨日與休息時間，語氣親切並避免客人誤會。',
+  fields:[{key:'shop',type:'text',label:'店名與商品',ph:'例：小禾手作 烘焙禮盒'},{key:'dates',type:'textarea',label:'重要日期',ph:'例：1/20 截止收單、1/22 最後出貨、1/23–2/2 休息'},{key:'rules',type:'textarea',label:'注意事項',ph:'例：超商取貨可能延遲、客製商品需提早'}],
+  prompt:v=>`請為「${v.shop}」寫春節前的訂單公告，繁體中文台灣用語，語氣親切簡潔。\n重要日期：\n${v.dates}\n注意事項：\n${v.rules}\n\n請提供：\n1. LINE 公告版（150 字內，日期用條列）。\n2. Instagram／Threads 貼文版（附 3 個主題標籤）。\n3. 一則客人詢問「來得及嗎」的標準回覆。\n不要承諾物流無法保證的送達時間，日期只能使用我提供的內容。`
+}
+,{ id:'daily-20261212-seasonal-ad', ico:'📣', title:'廣告文案：冬季低買氣期的理由型貼文', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'生意較淡的時段，用真實的使用情境與小理由推動購買，不靠誇大折扣。',
+  fields:[{key:'product',type:'text',label:'商品與價格',ph:'例：羊毛襪 3 雙組 399 元'},{key:'audience',type:'text',label:'目標客群',ph:'例：怕冷的上班族女性'},{key:'facts',type:'textarea',label:'可證實的賣點',ph:'例：羊毛含量 60%、台灣製'}],
+  prompt:v=>`請為下列商品寫 5 則冬季低買氣期的廣告貼文，每則用不同的購買理由（自用、送人、換季整理、通勤、居家），繁體中文台灣用語。\n商品與價格：${v.product}\n目標客群：${v.audience}\n可證實的賣點：\n${v.facts}\n\n每則 80 字內，附一個行動呼籲。只使用我提供的賣點，不寫「最好」「保證」等無法證實的說法，也不捏造評價或銷量。`
+}
+,{ id:'daily-20261212-cite-verify', ico:'🔎', title:'Citation Verification Checklist（引用查核清單，中文）', cat:'acadwrite', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'把你文中的引用句與來源資訊交給 AI，產出逐條人工查核清單，AI 不替你確認文獻是否存在。',
+  fields:[{key:'claims',type:'textarea',label:'含引用的句子',ph:'貼上 3–10 句正文與對應引用（作者、年份）'},{key:'refs',type:'textarea',label:'參考文獻清單',ph:'貼上你手邊已有的書目資料'}],
+  prompt:v=>`你是學術寫作助理。以下是我論文中的引用句與參考文獻清單，請協助我建立「人工查核清單」。\n引用句：\n${v.claims}\n\n參考文獻：\n${v.refs}\n\n請輸出表格：每句一列，欄位為「句子／引用的作者與年份／參考文獻中是否有對應條目／此句宣稱的類型（數據、結論、定義、方法）／我應回原文確認的重點」。\n嚴格規則：不得捏造或補全任何作者、年份、DOI、頁碼；你無法上網驗證文獻是否存在，請明說，並標示「需我自行查證」。資訊不足時列出缺漏，不要猜測。最後提醒我以原始文獻為準，並與指導教授確認引用規範。`
+}
+,{ id:'daily-20261212-peer-read', ico:'👥', title:'論文草稿同儕互讀指引（中文）', cat:'thesis', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'為讀書會設計互讀問題單，讓同學針對你想要的面向給回饋，而不是泛泛而談。',
+  fields:[{key:'stage',type:'text',label:'草稿章節與階段',ph:'例：第二章文獻回顧初稿'},{key:'worry',type:'textarea',label:'我最擔心的地方',ph:'例：主題架構是否清楚、論證是否跳躍'},{key:'level',type:'text',label:'讀者背景',ph:'例：同組碩一同學，不熟悉我的領域'}],
+  prompt:v=>`請為論文草稿同儕互讀設計一份回饋問題單。\n草稿章節與階段：${v.stage}\n我最擔心的地方：${v.worry}\n讀者背景：${v.level}\n\n請輸出：\n1. 給讀者的閱讀任務說明（100 字內）。\n2. 8 個具體問題，其中至少 4 個對應我擔心的地方，其餘涵蓋結構與清晰度。\n3. 回饋格式建議：先說讀懂了什麼，再指出卡住的位置，最後給一個建議。\n4. 我收到回饋後的整理表格範本。\n問題要可回答、不需要讀者具備專業知識；不要替我評價內容是否正確，並提醒重要修改仍需與指導教授討論。`
+}
 ];
