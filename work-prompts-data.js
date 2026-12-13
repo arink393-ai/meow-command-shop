@@ -1051,5 +1051,36 @@ window.WORK_PROMPTS = [
   desc:'為讀書會設計互讀問題單，讓同學針對你想要的面向給回饋，而不是泛泛而談。',
   fields:[{key:'stage',type:'text',label:'草稿章節與階段',ph:'例：第二章文獻回顧初稿'},{key:'worry',type:'textarea',label:'我最擔心的地方',ph:'例：主題架構是否清楚、論證是否跳躍'},{key:'level',type:'text',label:'讀者背景',ph:'例：同組碩一同學，不熟悉我的領域'}],
   prompt:v=>`請為論文草稿同儕互讀設計一份回饋問題單。\n草稿章節與階段：${v.stage}\n我最擔心的地方：${v.worry}\n讀者背景：${v.level}\n\n請輸出：\n1. 給讀者的閱讀任務說明（100 字內）。\n2. 8 個具體問題，其中至少 4 個對應我擔心的地方，其餘涵蓋結構與清晰度。\n3. 回饋格式建議：先說讀懂了什麼，再指出卡住的位置，最後給一個建議。\n4. 我收到回饋後的整理表格範本。\n問題要可回答、不需要讀者具備專業知識；不要替我評價內容是否正確，並提醒重要修改仍需與指導教授討論。`
+},
+/* ===== daily 2026-12-13 ===== */
+{ id:'daily-20261213-exit-ticket', ico:'🎫', title:'下課前三分鐘出場券（三題內檢核理解）', cat:'teach', type:'ai', price:0, perUse:8, models:['chatgpt','claude','gemini'],
+  desc:'依今天教的內容設計三題以內的出場券，下課前快速掌握學生有沒有懂，並附明天開場的處理建議。',
+  fields:[{key:'topic',type:'text',label:'今天教的內容',ph:'例：分數的加減（異分母）'},{key:'grade',type:'text',label:'年級／程度',ph:'例：國小五年級'},{key:'goal',type:'textarea',label:'今天的學習目標',ph:'例：能通分後正確計算並約分'}],
+  prompt:v=>`請擔任教學設計助手，幫我設計「出場券」。\n今天教的內容：${v.topic}\n年級／程度：${v.grade}\n今天的學習目標：${v.goal}\n\n請輸出：\n1. 三題以內的出場券題目（1 題基礎、1 題應用、1 題找迷思），每題 1 分鐘內可答完。\n2. 每題的參考答案與常見錯誤答案（標示可能的迷思）。\n3. 收回後的快速分類方式：答對／部分對／需要補救，各自隔天開場 5 分鐘怎麼處理。\n題目請用台灣常見的生活情境，不要出需要額外教具的題目。`
+},
+{ id:'daily-20261213-reading-q', ico:'📖', title:'共讀文本的分層提問（找答案／推論／評論）', cat:'lessonprep', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'給一段文本，產出由淺到深的三層提問，並標明每題在檢核什麼能力與參考答案方向。',
+  fields:[{key:'text',type:'textarea',label:'文本內容（可貼段落）',ph:'例：貼上一段 300 字的課文或文章'},{key:'grade',type:'text',label:'年級',ph:'例：國中一年級'},{key:'n',type:'text',label:'每層題數',ph:'例：3'}],
+  prompt:v=>`請依下列文本設計分層提問。\n文本：\n${v.text}\n\n年級：${v.grade}\n每層題數：${v.n}\n\n請分三層輸出：\n第一層「找答案」：答案能直接在文本中找到。\n第二層「推論」：需要把線索串起來才能回答。\n第三層「評論與連結」：需要連結自身經驗或表達立場。\n每題請附：檢核的能力、參考答案方向、學生可能卡住的地方與一句提示。題目只能根據上述文本，不要編造文本裡沒有的內容。`
+},
+{ id:'daily-20261213-exchange-gift', ico:'🎁', title:'年末交換禮物活動公告（公司／社團／班級）', cat:'copy', type:'ai', price:0, perUse:8, models:['chatgpt','claude','gemini'],
+  desc:'寫一則清楚又有氣氛的交換禮物公告，規則、預算、日期一次說清楚，並附提醒訊息。',
+  fields:[{key:'group',type:'text',label:'團體與對象',ph:'例：行銷部 12 位同事'},{key:'rules',type:'textarea',label:'規則與預算',ph:'例：預算 300 元、12/24 午休抽籤交換、禮物需包裝'},{key:'tone',type:'text',label:'語氣',ph:'例：輕鬆但不失禮'}],
+  prompt:v=>`請幫我寫年末交換禮物活動公告。\n團體與對象：${v.group}\n規則與預算：${v.rules}\n語氣：${v.tone}\n\n請輸出：\n1. 主公告（150 字內，含日期、預算、流程，條列清楚）。\n2. 活動前一天的提醒訊息（50 字內）。\n3. 三句「禮物建議」小提醒（避免尷尬或過於私人的禮物，兼顧飲食禁忌）。\n不要加入規則以外的獎懲，不要編造我沒提供的日期或地點。`
+},
+{ id:'daily-20261213-ad-objection', ico:'🛡️', title:'廣告文案：針對最大顧慮寫「破除疑慮」版', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'先找出顧客不敢下單的最大顧慮，再寫三則直接回應顧慮的廣告文案，不誇大、不亂保證。',
+  fields:[{key:'product',type:'text',label:'商品或服務',ph:'例：手作無添加蛋捲禮盒'},{key:'worry',type:'textarea',label:'顧客常見顧慮',ph:'例：怕太甜、怕運送壓碎、不知道保存多久'},{key:'proof',type:'textarea',label:'你能提供的事實或證明',ph:'例：糖量減 30%、防撞包裝、常溫保存 30 天'}],
+  prompt:v=>`請擔任廣告文案編輯，針對顧客顧慮寫廣告文案。\n商品或服務：${v.product}\n顧客常見顧慮：${v.worry}\n我能提供的事實或證明：${v.proof}\n\n請輸出：\n1. 把顧慮依「最阻礙下單」排序，並說明理由。\n2. 針對前三個顧慮各寫一則貼文式廣告（80 字內），開頭直接點出顧慮，後面用我提供的事實回應。\n3. 每則附一句行動呼籲。\n只能使用我提供的事實，不要編造數據、評價或效果保證；若事實不足以回應某個顧慮，請告訴我需要補什麼資料。`
+},
+{ id:'daily-20261213-method-limits', ico:'🧪', title:'研究倫理與資料保護自檢清單（中文）', cat:'research', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'依研究設計列出可能的倫理與個資風險，整理成送審前的自檢問題清單，不代替正式審查。',
+  fields:[{key:'design',type:'textarea',label:'研究設計簡述',ph:'例：訪談 15 位國中教師，錄音後轉逐字稿'},{key:'data',type:'text',label:'蒐集的資料類型',ph:'例：錄音檔、姓名、任教學校、教學經驗'},{key:'storage',type:'text',label:'資料保存與分享計畫',ph:'例：存於個人加密硬碟，論文只呈現代號'}],
+  prompt:v=>`請擔任研究倫理自檢助手，根據下列資訊整理送審前的自檢清單。\n研究設計：${v.design}\n蒐集的資料類型：${v.data}\n資料保存與分享計畫：${v.storage}\n\n請輸出：\n1. 可能的倫理風險（知情同意、隱私、弱勢參與者、資料外洩、再識別風險）與各自的嚴重程度。\n2. 每項風險對應的自檢問題（我該回答什麼才算準備好）。\n3. 資訊不足、需要我補充的項目。\n請不要判斷我的研究是否一定通過審查，也不要編造法規條文；這份清單僅供準備用，請與指導教授及所屬單位的倫理審查委員會確認。`
+},
+{ id:'daily-20261213-reviewer-tone', ico:'✉️', title:'Reviewer Comment Triage（審查意見分類與回覆優先序）', cat:'acadwrite', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'貼上審查意見，AI 協助分成必須修改／可解釋／需討論三類並排出處理順序；回覆內容仍由你自己決定。',
+  fields:[{key:'comments',type:'textarea',label:'審查意見原文',ph:'例：貼上 Reviewer 1 的 5 點意見'},{key:'venue',type:'text',label:'期刊或領域',ph:'例：教育心理學期刊，大修'},{key:'constraint',type:'text',label:'你的限制',ph:'例：無法重新蒐集資料，只能補分析'}],
+  prompt:v=>`Please act as a revision planning assistant. Below are reviewer comments I received.\nVenue / field: ${v.venue}\nMy constraints: ${v.constraint}\n\nReviewer comments:\n${v.comments}\n\nTasks:\n1. Split the comments into numbered points.\n2. Classify each point as (A) must revise, (B) can respectfully explain or partly decline, (C) needs discussion with co-authors or advisor.\n3. Suggest a work order and rough effort for each point given my constraints.\n4. List any ambiguity where I should ask the editor for clarification.\nDo not invent new data, citations, or analysis results. Do not write the reply for me; only plan. Please answer in Traditional Chinese, keep reviewer quotes in English. 提醒：重要決定請與共同作者或指導教授確認。`
 }
 ];
