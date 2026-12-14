@@ -1082,5 +1082,64 @@ window.WORK_PROMPTS = [
   desc:'貼上審查意見，AI 協助分成必須修改／可解釋／需討論三類並排出處理順序；回覆內容仍由你自己決定。',
   fields:[{key:'comments',type:'textarea',label:'審查意見原文',ph:'例：貼上 Reviewer 1 的 5 點意見'},{key:'venue',type:'text',label:'期刊或領域',ph:'例：教育心理學期刊，大修'},{key:'constraint',type:'text',label:'你的限制',ph:'例：無法重新蒐集資料，只能補分析'}],
   prompt:v=>`Please act as a revision planning assistant. Below are reviewer comments I received.\nVenue / field: ${v.venue}\nMy constraints: ${v.constraint}\n\nReviewer comments:\n${v.comments}\n\nTasks:\n1. Split the comments into numbered points.\n2. Classify each point as (A) must revise, (B) can respectfully explain or partly decline, (C) needs discussion with co-authors or advisor.\n3. Suggest a work order and rough effort for each point given my constraints.\n4. List any ambiguity where I should ask the editor for clarification.\nDo not invent new data, citations, or analysis results. Do not write the reply for me; only plan. Please answer in Traditional Chinese, keep reviewer quotes in English. 提醒：重要決定請與共同作者或指導教授確認。`
+},
+/* ===== daily 2026-12-14 ===== */
+{ id:'daily-20261214-transcript-sheet', ico:'🎬', title:'影片逐字稿轉學習單（看完影片就能做）', cat:'teach', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'貼上教學影片的逐字稿或字幕，產出配合影片進度的學習單：看前預測、看中填答、看後思考。',
+  fields:[
+    {key:'topic',type:'text',label:'影片主題',ph:'例：光合作用的過程（8 分鐘）'},
+    {key:'grade',type:'text',label:'年級與程度',ph:'例：國小五年級、程度中等'},
+    {key:'transcript',type:'textarea',label:'逐字稿或字幕（可含時間點）',ph:'貼上影片文字內容'},
+    {key:'minutes',type:'text',label:'學習單預計完成時間',ph:'例：影片 8 分鐘＋作答 7 分鐘'}
+  ],
+  prompt:v=>`你是熟悉台灣課堂的教學設計助理。請依下列影片逐字稿，設計一份配合影片的學習單。\n影片主題：${v.topic}\n學生年級與程度：${v.grade}\n預計完成時間：${v.minutes}\n\n逐字稿：\n${v.transcript}\n\n請輸出：\n1. 看前預測區（2 題，不需要影片內容也能回答）。\n2. 看中填答區（4 到 6 題，標明對應的大約時間點，只能問逐字稿裡真的出現的內容）。\n3. 看後思考區（2 題，一題理解、一題連結生活經驗）。\n4. 教師用參考答案，每題標出依據是逐字稿的哪一段。\n限制：題目與答案只能根據逐字稿，逐字稿沒提到的不要補充；若內容不足以出滿題數就少出並說明。語氣使用台灣學生習慣的繁體中文。`
+},
+{ id:'daily-20261214-observe-notes', ico:'🔍', title:'觀課紀錄整理：優點、提問、可嘗試的一件事', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把公開授課或同儕觀課的零散筆記，整理成適合議課使用的回饋：具體事實、好奇提問、一個可嘗試的建議。',
+  fields:[
+    {key:'focus',type:'text',label:'這次觀課焦點',ph:'例：學生討論參與度'},
+    {key:'notes',type:'textarea',label:'觀課筆記（含時間點更好）',ph:'直接貼零散筆記，不用整理'},
+    {key:'teacher',type:'text',label:'授課教師的期待（選填）',ph:'例：想知道小組討論時間分配是否合適'}
+  ],
+  prompt:v=>`請協助我整理一份觀課議課用的回饋。\n本次觀課焦點：${v.focus}\n授課教師的期待：${v.teacher}\n\n我的原始筆記：\n${v.notes}\n\n請分成四個部分，並用台灣教師社群習慣的溫和、專業語氣：\n1. 我看到的事實（只寫筆記中有的行為與學生反應，不加推測與評價）。\n2. 做得好、值得保留的 2 到 3 件事，各附對應的筆記依據。\n3. 想請教授課教師的 3 個開放式提問（好奇而非質疑）。\n4. 一個下次可以嘗試的小調整，並說明理由；只提一個。\n筆記沒有提到的部分不要編造；如果筆記不足以支撐某一部分，請直接說明缺少什麼資訊。`
+},
+{ id:'daily-20261214-gbp-post', ico:'📍', title:'Google 商家動態貼文：一個主題寫出三則短文', cat:'copy', type:'ai', price:0, perUse:8, models:['chatgpt','claude','gemini'],
+  desc:'給實體小店使用：把一則活動或新品，寫成適合 Google 商家檔案動態的簡短貼文，重點是地點、時間與行動。',
+  fields:[
+    {key:'shop',type:'text',label:'店名與類型',ph:'例：小森手作烘焙（台中西區）'},
+    {key:'event',type:'textarea',label:'要發的活動／新品／公告',ph:'例：12/20 起推出冬季草莓塔，限量每日 20 個'},
+    {key:'info',type:'text',label:'營業時間與地址重點',ph:'例：週二至日 10:00–18:00，捷運站 3 號出口步行 5 分鐘'},
+    {key:'cta',type:'text',label:'希望顧客做的動作',ph:'例：來電預訂或直接到店'}
+  ],
+  prompt:v=>`你是熟悉在地小店經營的文案助理。請為 Google 商家檔案「最新動態」寫三則短貼文。\n店家：${v.shop}\n內容：${v.event}\n營業與位置資訊：${v.info}\n希望顧客的動作：${v.cta}\n\n要求：\n1. 三則切入角度不同（資訊型、情境型、提醒型），每則 80 到 120 字，繁體中文台灣用語。\n2. 第一句就說清楚「什麼、哪裡、何時」，最後一句放行動呼籲。\n3. 只使用我提供的資訊，不要編造優惠、價格、評價或庫存數量。\n4. 不使用「最好」「第一」等無法證明的字眼，也不要過度使用驚嘆號與表情符號。\n5. 最後附一行檢查：哪些資訊需要我發佈前再確認。`
+},
+{ id:'daily-20261214-ad-refresh', ico:'♻️', title:'廣告文案疲乏更新：舊文案換三個新角度', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'同一檔廣告跑久了點擊下滑時，保留賣點與事實，只換切入角度與開頭，產出可重新測試的新版本。',
+  fields:[
+    {key:'old',type:'textarea',label:'目前的廣告文案',ph:'貼上跑了一陣子的文案'},
+    {key:'data',type:'text',label:'近期成效變化（選填）',ph:'例：點擊率從 2.1% 降到 1.2%'},
+    {key:'facts',type:'textarea',label:'不能改動的事實與條件',ph:'例：價格 NT$690、12/31 截止、限宅配'},
+    {key:'audience',type:'text',label:'目標受眾',ph:'例：30–45 歲上班族媽媽'}
+  ],
+  prompt:v=>`你是廣告文案編輯。以下這則廣告已經跑了一段時間，想換新角度重新測試。\n\n目前文案：\n${v.old}\n\n近期成效：${v.data}\n目標受眾：${v.audience}\n不可更動的事實與條件：\n${v.facts}\n\n請：\n1. 先用三點判斷舊文案可能讓人看膩的原因（只根據文案本身判斷，不要宣稱知道平台演算法細節）。\n2. 寫三個新版本，各用不同角度（例如：情境、數字、顧客疑慮），每版附標題與內文，事實條件必須原樣保留。\n3. 為每一版寫一句「這版想測試什麼」。\n4. 不使用誇大保證或無法證明的字眼。\n提醒：廣告成效受多種因素影響，請小額測試後再決定是否加碼。`
+},
+{ id:'daily-20261214-prereg', ico:'📝', title:'Pre-registration Draft Checker（預先註冊草稿檢查）', cat:'research', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'把你的研究計畫貼上，檢查預先註冊所需的假設、變項、分析計畫是否明確，並列出仍含糊之處。',
+  fields:[
+    {key:'plan',type:'textarea',label:'研究計畫摘要（假設、設計、樣本、測量）',ph:'貼上你的計畫文字'},
+    {key:'analysis',type:'textarea',label:'目前想用的分析方式',ph:'例：兩組獨立樣本 t 檢定，alpha = .05'},
+    {key:'field',type:'text',label:'領域與慣用平台（選填）',ph:'例：教育心理，打算用 OSF'}
+  ],
+  prompt:v=>`You are a careful research methods reviewer. Check whether the following study plan is specific enough for a pre-registration.\nField / platform: ${v.field}\n\nStudy plan:\n${v.plan}\n\nPlanned analysis:\n${v.analysis}\n\nPlease:\n1. Go through these items and mark each as Clear / Vague / Missing: hypotheses, primary and secondary outcomes, variable definitions, sample size and stopping rule, inclusion and exclusion criteria, analysis plan, handling of missing data and outliers, and multiple comparisons.\n2. For every Vague or Missing item, ask me one concrete question instead of guessing an answer.\n3. Point out any place where the analysis could be chosen after seeing the data.\nDo not invent hypotheses, numbers, or citations. Do not make final decisions about statistical methods or ethics approval for me. Please answer in Traditional Chinese, keep item names in English. 提醒：統計方法與倫理審查請與指導教授、統計專家與倫理審查單位確認。`
+},
+{ id:'daily-20261214-conf-fit', ico:'🎤', title:'Conference Abstract Fit Check（研討會摘要與徵稿主題對照）', cat:'acadwrite', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'投稿研討會前，比對你的摘要與徵稿主題、字數及格式要求，找出不一致與可補強之處。',
+  fields:[
+    {key:'cfp',type:'textarea',label:'徵稿說明（主題、字數、格式）',ph:'貼上研討會 Call for Papers 的相關段落'},
+    {key:'abstract',type:'textarea',label:'你的摘要草稿',ph:'貼上摘要全文'},
+    {key:'track',type:'text',label:'打算投的場次或主題',ph:'例：Track 2: Teacher Education'}
+  ],
+  prompt:v=>`You are an experienced conference program committee member. Compare my abstract against the call for papers.\nTarget track: ${v.track}\n\nCall for papers:\n${v.cfp}\n\nMy abstract:\n${v.abstract}\n\nPlease:\n1. Check word count and format requirements, and list any mismatch.\n2. Judge how well the abstract fits the track, with evidence quoted from both texts.\n3. List up to 3 places where a reviewer may ask "so what?" or find the contribution unclear.\n4. Suggest edits as short before/after examples, without changing my findings or adding claims, data, or references that are not in my text.\nIf the call for papers is missing information, tell me what to check on the official site instead of assuming. Please answer in Traditional Chinese, keep quoted English as is. 提醒：最終投稿請依官方最新說明，並與共同作者或指導教授確認。`
 }
+
 ];
