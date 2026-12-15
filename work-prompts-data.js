@@ -1140,6 +1140,70 @@ window.WORK_PROMPTS = [
     {key:'track',type:'text',label:'打算投的場次或主題',ph:'例：Track 2: Teacher Education'}
   ],
   prompt:v=>`You are an experienced conference program committee member. Compare my abstract against the call for papers.\nTarget track: ${v.track}\n\nCall for papers:\n${v.cfp}\n\nMy abstract:\n${v.abstract}\n\nPlease:\n1. Check word count and format requirements, and list any mismatch.\n2. Judge how well the abstract fits the track, with evidence quoted from both texts.\n3. List up to 3 places where a reviewer may ask "so what?" or find the contribution unclear.\n4. Suggest edits as short before/after examples, without changing my findings or adding claims, data, or references that are not in my text.\nIf the call for papers is missing information, tell me what to check on the official site instead of assuming. Please answer in Traditional Chinese, keep quoted English as is. 提醒：最終投稿請依官方最新說明，並與共同作者或指導教授確認。`
-}
+},
+/* ===== daily 2026-12-15 ===== */
+{ id:'daily-20261215-notebook-kb', ico:'📓', title:'教材知識庫提問設計（只依上傳資料回答）', cat:'teach', type:'ai', price:0, perUse:10, models:['gemini','claude','chatgpt'],
+  desc:'把教材放進筆記本／專案型 AI 後，先設定「只依資料回答、查不到就說不知道」的規則，並產出學生可以問的提問範例。',
+  fields:[{key:'subject',type:'text',label:'科目與單元',ph:'例：國中自然 光合作用'},{key:'materials',type:'textarea',label:'已上傳的資料清單',ph:'例：課本第3章 PDF、實驗講義、老師簡報'},{key:'level',type:'text',label:'學生程度與人數',ph:'例：國二、28 人、閱讀理解中等'}],
+  prompt:v=>`你是教學助理設計顧問。我會把教材放進支援「資料來源限定」的 AI 工具（例如筆記本或專案功能）。
+科目與單元：${v.subject}
+已上傳資料：${v.materials}
+學生：${v.level}
 
+請產出：
+1. 一段可貼到該工具「自訂指令」的規則：只依已上傳資料回答；資料中找不到時直接說「資料裡沒有提到」，不要用常識補；回答時標明出自哪份資料；用適合該程度學生的詞彙。
+2. 學生可以直接問的 8 個提問範例，由簡單到進階（含 2 題「請它出題考我」）。
+3. 老師檢核清單：如何抽查 AI 回答是否真的來自資料（3 個步驟）。
+最後提醒：AI 仍可能誤讀資料，請老師先自己試問幾題再開放給學生。` },
+{ id:'daily-20261215-discuss-topic', ico:'🗣️', title:'課堂辯論／討論議題設計（兩方立場都有證據）', cat:'teach', type:'ai', price:0, perUse:9, models:['claude','chatgpt','gemini'],
+  desc:'把單元主題轉成適合學生討論的兩難議題，附雙方論點線索、討論規則與評量重點。',
+  fields:[{key:'topic',type:'text',label:'單元主題',ph:'例：校園是否開放使用手機'},{key:'grade',type:'text',label:'年級',ph:'例：國三'},{key:'mins',type:'text',label:'可用時間（分鐘）',ph:'例：30'}],
+  prompt:v=>`請為「${v.grade}」學生設計一場約 ${v.mins} 分鐘的課堂討論，單元主題：${v.topic}。
+請提供：
+1. 三個候選議題（要有真正的兩難，不是一邊明顯正確），並推薦一個，說明理由。
+2. 正方與反方各三個可查證的論點方向（只給方向與可搜尋的關鍵字，不要編造統計數字或引用）。
+3. 討論流程（分時段）、發言規則、避免人身攻擊的班規三條。
+4. 評量重點四項（例：是否引用證據、是否回應對方）。
+5. 給立場較弱或較害羞學生的支援句型三個。
+語氣中立，不替學生預設結論。` },
+{ id:'daily-20261215-brand-faq-video', ico:'🎬', title:'客戶常問問題轉 30 秒口播腳本', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把客人最常問的問題改成短影音口播，先答案、再補細節，適合小店與接案者。',
+  fields:[{key:'biz',type:'text',label:'店家／服務',ph:'例：手沖咖啡豆工作室'},{key:'faqs',type:'textarea',label:'客人常問的 3 個問題',ph:'例：1.豆子怎麼選 2.多久寄到 3.可以研磨嗎'},{key:'tone',type:'text',label:'說話風格',ph:'例：親切、像朋友聊天'}],
+  prompt:v=>`你是短影音腳本編輯。店家／服務：${v.biz}。說話風格：${v.tone}。
+客人常問的問題：
+${v.faqs}
+
+請為每個問題寫一支約 30 秒（約 100～130 字）的口播腳本：
+- 第一句直接回答，不鋪陳。
+- 中間補一個具體細節或小提醒。
+- 結尾一句自然的行動呼籲（不強迫）。
+- 附上畫面建議（一行）與字幕重點（一行）。
+只寫我提供的資訊能支持的內容，不確定的細節用【請店家補充】標示，不要自行編造數字、時效或保證。` },
+{ id:'daily-20261215-limit-claims', ico:'🧭', title:'結論用語力度檢查（中文）：有沒有說過頭', cat:'acadwrite', type:'ai', price:0, perUse:10, models:['claude','chatgpt','gemini'],
+  desc:'檢查討論與結論段落是否把相關說成因果、把小樣本說成普遍，並給出較精準的改寫建議。',
+  fields:[{key:'design',type:'text',label:'研究設計與樣本',ph:'例：橫斷面問卷、大學生 n=212、便利取樣'},{key:'text',type:'textarea',label:'要檢查的結論段落',ph:'貼上你的討論或結論段落'}],
+  prompt:v=>`你是嚴謹的學術寫作審閱者。研究設計與樣本：${v.design}
+以下是作者的結論段落：
+${v.text}
+
+請逐句檢查用語力度，並以表格輸出：原句｜問題類型（因果過度推論／過度概化／絕對化用語／與設計不符）｜較精準的改寫建議｜改寫理由。
+規則：
+- 只依我提供的設計與樣本判斷；資訊不足時標示「需作者補充」並反問，不要猜。
+- 不捏造文獻、作者、DOI、數據或引文。
+- 保留作者原本論點，不替作者增加新發現。
+提醒：統計與研究設計的判斷請與指導教授或統計專家確認。` },
+{ id:'daily-20261215-coi-checklist', ico:'🔍', title:'Authorship & Disclosure Checklist（作者貢獻與利益揭露檢核）', cat:'research', type:'ai', price:0, perUse:9, models:['claude','chatgpt','gemini'],
+  desc:'投稿前整理作者貢獻（CRediT 分類概念）、利益衝突、資金與資料可得性聲明的缺漏。',
+  fields:[{key:'authors',type:'textarea',label:'作者與各自做了什麼',ph:'例：A 設計研究與寫作；B 收集資料；C 統計分析'},{key:'funding',type:'text',label:'經費與利益關係',ph:'例：國科會計畫 XXX；無其他利益關係'},{key:'journal',type:'text',label:'目標期刊與其聲明要求（若已知）',ph:'例：需有 COI、資料可得性聲明'}],
+  prompt:v=>`You are a research-integrity assistant. Help me prepare statements for submission. Reply in Traditional Chinese; draft statements in English.
+Authors and contributions: ${v.authors}
+Funding and interests: ${v.funding}
+Target journal requirements: ${v.journal}
+
+Tasks:
+1. Map each author's work to CRediT-style contribution roles; flag authors with unclear contribution.
+2. Draft contribution, funding, conflict-of-interest and data-availability statements using only what I provided.
+3. List missing information as questions to ask me. Do not guess or invent grant numbers, affiliations, or policies.
+4. Remind me that authorship order and criteria must follow the target journal's policy.
+請與全體作者及期刊官方投稿須知確認後再送出。` }
 ];
