@@ -1205,5 +1205,81 @@ Tasks:
 2. Draft contribution, funding, conflict-of-interest and data-availability statements using only what I provided.
 3. List missing information as questions to ask me. Do not guess or invent grant numbers, affiliations, or policies.
 4. Remind me that authorship order and criteria must follow the target journal's policy.
-請與全體作者及期刊官方投稿須知確認後再送出。` }
+請與全體作者及期刊官方投稿須知確認後再送出。` },
+/* ===== daily 2026-12-16 ===== */
+{ id:'daily-20261216-ican', ico:'🎯', title:'學習目標改寫成學生看得懂的「我能…」句', cat:'lessonprep', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把教案裡的專業學習目標，改成學生自己能檢核的白話句子，並附一個可當場確認的小任務。',
+  fields:[{key:'goal',type:'textarea',label:'原本的學習目標',ph:'例：能運用比例關係解決生活情境中的問題'},{key:'grade',type:'text',label:'年級',ph:'例：國小五年級'},{key:'minutes',type:'text',label:'這堂課時間',ph:'例：40 分鐘'}],
+  prompt:v=>`請擔任熟悉台灣課綱的教學設計助理。
+原本的學習目標：${v.goal}
+學生年級：${v.grade}
+課堂時間：${v.minutes}
+
+請完成：
+1. 把目標改寫成 3 句以學生為主詞的「我能…」句，用詞貼近該年級，每句不超過 25 字。
+2. 每一句配一個「我做到了嗎？」的小任務，要能在${v.minutes}內當場完成並由學生自我檢核。
+3. 標出哪一句最可能被學生誤解，並說明原因與一個預防方式。
+4. 不要新增原目標以外的內容；若原目標太籠統，請先列出需要我補充的問題。` },
+{ id:'daily-20261216-voice-feedback', ico:'🎙️', title:'30 秒口頭回饋稿：作業回饋改成能直接念的話', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把你對一份作業的觀察，整理成學生聽得進去的 30 秒口頭回饋（可錄音傳給學生）。',
+  fields:[{key:'work',type:'textarea',label:'作業重點與你的觀察',ph:'例：段落分明但例子太少，結尾很有力'},{key:'name',type:'text',label:'學生稱呼',ph:'例：小宇'},{key:'next',type:'text',label:'希望下次改進的一件事',ph:'例：每段補一個具體例子'}],
+  prompt:v=>`請把以下觀察寫成可以直接念出來的 30 秒口頭回饋稿（約 120 到 150 字，繁體中文台灣口語）。
+學生稱呼：${v.name}
+作業觀察：${v.work}
+下次改進重點：${v.next}
+
+結構：先具體肯定一個做得好的地方，再只講一件下次改進的事並給可操作的做法，最後用一句鼓勵收尾。
+限制：不使用「很棒、加油」這類空泛詞；不比較其他學生；不添加我沒提供的事實。` },
+{ id:'daily-20261216-newyear-recap', ico:'📅', title:'小店年度回顧貼文：只用真實數字與故事', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'整理一年來的真實成果與感謝，產出 IG／FB 年度回顧貼文，避免浮誇。',
+  fields:[{key:'shop',type:'text',label:'店名與類型',ph:'例：小森烘焙工作室（手作餅乾）'},{key:'facts',type:'textarea',label:'今年真實事件與數字',ph:'例：出貨 1,200 單、新增 3 款口味、搬到新工作室'},{key:'wish',type:'text',label:'明年想做的一件事',ph:'例：開放預約式小班體驗'}],
+  prompt:v=>`請為「${v.shop}」寫一篇年度回顧社群貼文，繁體中文台灣語氣，真誠、不浮誇。
+今年的真實素材：${v.facts}
+明年想做的事：${v.wish}
+
+請產出：
+1. 主版貼文（200 字內）：開場一句、三個重點回顧、感謝、明年預告。
+2. 短版（60 字內）給限時動態。
+3. 三個可選的標題。
+規則：只使用我提供的數字與事件，不要自行補充或誇大；沒有提供的資訊請不要寫。` },
+{ id:'daily-20261216-trial-ad', ico:'🧪', title:'廣告文案：用「小份量試用組」降低首購門檻', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'針對猶豫的新客，設計試用組的廣告文案，講清楚內容、價格與後續升級方式。',
+  fields:[{key:'product',type:'text',label:'商品與試用組內容',ph:'例：洗髮精 50ml x 2 入試用組'},{key:'price',type:'text',label:'試用組價格與限制',ph:'例：NT$199，每人限購一組'},{key:'doubt',type:'text',label:'新客最大的猶豫',ph:'例：怕不適合自己的髮質'}],
+  prompt:v=>`請寫新客試用組廣告文案（繁體中文，台灣用語）。
+商品與內容：${v.product}
+價格與限制：${v.price}
+新客猶豫：${v.doubt}
+
+請產出：
+1. 三則 FB／IG 貼文（各 80 字內），每則用不同切入角度，但都要回應「${v.doubt}」。
+2. 一則 LINE 訊息版（50 字內）。
+3. 試用後的追蹤訊息：三天後詢問使用感受，並自然帶出正式商品，不施壓。
+規則：不使用「最、第一、保證有效」等絕對用語；功效類描述只能寫我提供的內容，不自行編造。` },
+{ id:'daily-20261216-table-shell', ico:'📊', title:'Results Table Shell Planner（結果表格骨架規劃）', cat:'acadwrite', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'在資料分析前，先規劃論文結果章節的表格與圖的骨架，幫助想清楚要報告什麼。',
+  fields:[{key:'rq',type:'textarea',label:'研究問題與假設',ph:'例：H1: 實驗組的後測成績高於對照組'},{key:'vars',type:'textarea',label:'變項與測量方式',ph:'例：自變項＝教學法；依變項＝後測成績（0–100）；共變項＝前測'},{key:'analysis',type:'text',label:'預計分析方法',ph:'例：ANCOVA'}],
+  prompt:v=>`You are an academic writing assistant. Plan empty table and figure shells for a Results section, before any data are analyzed.
+Research questions and hypotheses: ${v.rq}
+Variables and measures: ${v.vars}
+Planned analysis: ${v.analysis}
+
+Please:
+1. List the tables and figures a reader would expect (descriptives, main test, assumptions, effect sizes), with a title and column headers for each. Use placeholders such as [M], [SD], [p], not made-up numbers.
+2. For each table, write one template sentence for the text with blanks to fill after analysis.
+3. List any information I have not provided (for example sample size, alpha level) as questions instead of guessing.
+4. Do not invent data, citations, or results.
+請用繁體中文說明各表格的用途。最後提醒：分析方法與報告格式請與指導教授或統計專家確認。` },
+{ id:'daily-20261216-lab-log', ico:'🗒️', title:'研究週誌整理（中文）：把零碎筆記變成進度與下週待辦', cat:'research', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把一週零碎的研究筆記整理成進度、卡關與下週待辦，方便向自己或指導教授回報。',
+  fields:[{key:'notes',type:'textarea',label:'本週零碎筆記',ph:'例：週二訪談 2 位、逐字稿完成 1 份、問卷預試發現第 5 題不清楚'},{key:'goal',type:'text',label:'本月研究目標',ph:'例：12 月底前完成 8 場訪談'}],
+  prompt:v=>`請整理我的研究週誌（繁體中文）。
+本週筆記：${v.notes}
+本月目標：${v.goal}
+
+請輸出：
+1. 本週完成事項（只列筆記中明確出現的）。
+2. 卡關或不確定之處，並指出需要誰協助（例如指導教授、統計專家）。
+3. 與本月目標的差距評估，用文字描述即可。
+4. 下週三到五項可執行待辦，按優先順序排列。
+規則：不得自行補充我沒寫的進度或數據；資訊不足處請列為問題問我。涉及受試者資料或倫理事項時，請提醒我與指導教授及倫理審查單位確認。` }
 ];
