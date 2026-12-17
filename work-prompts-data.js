@@ -1282,4 +1282,56 @@ Please:
 3. 與本月目標的差距評估，用文字描述即可。
 4. 下週三到五項可執行待辦，按優先順序排列。
 規則：不得自行補充我沒寫的進度或數據；資訊不足處請列為問題問我。涉及受試者資料或倫理事項時，請提醒我與指導教授及倫理審查單位確認。` }
+,
+/* ===== daily 2026-12-17 ===== */
+{ id:'daily-20261217-holiday-notice', ico:'📣', title:'寒假作業與開學通知（家長版，清楚不囉嗦）', cat:'parentcomm', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把寒假作業、注意事項與開學日整理成家長看得懂、能直接貼到群組的通知。',
+  fields:[{key:'grade',type:'text',label:'年級／班級',ph:'例：國小五年級乙班'},{key:'hw',type:'textarea',label:'寒假作業內容',ph:'例：數學習作 P.50-60、閱讀心得兩篇、運動紀錄表'},{key:'dates',type:'text',label:'重要日期',ph:'例：1/30 返校領成績單、2/16 開學'}],
+  prompt:v=>`請幫我寫一則給家長的寒假通知（繁體中文，台灣用語），對象：${v.grade}。
+寒假作業內容：${v.hw}
+重要日期：${v.dates}
+要求：
+1. 開頭一句問候，語氣溫和，不說教。
+2. 用條列整理「作業項目、繳交時間、注意事項」，每項一行。
+3. 結尾提醒：有困難可私訊老師，不責備。
+4. 總長度 200 字內，可直接貼到 LINE 群組。
+規則：只使用我提供的資訊，沒有提供的日期或規定請以【待補】標示，不要自行編造。` },
+{ id:'daily-20261217-wrapped-post', ico:'🎁', title:'「年度 Wrapped」風格貼文：用數字說品牌故事', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'仿年度回顧懶人包的格式，把店家一年的真實數字寫成輪播貼文逐頁文案。',
+  fields:[{key:'brand',type:'text',label:'店家／品牌',ph:'例：小橘手作烘焙'},{key:'stats',type:'textarea',label:'真實數字與事件',ph:'例：出貨 1,280 單、最熱賣是鳳梨酥、5 月搬新工作室'},{key:'tone',type:'text',label:'語氣',ph:'例：溫暖、帶點幽默'}],
+  prompt:v=>`請為「${v.brand}」寫一組年度回顧輪播貼文（Instagram／Threads），共 6 頁，繁體中文台灣用語，語氣：${v.tone}。
+可用的真實資料：
+${v.stats}
+格式：第 1 頁封面標語；第 2-5 頁各一個數字或事件，標題一行加說明兩行；第 6 頁感謝與邀請互動。最後附貼文說明文字與 5 個 hashtag。
+規則：只能使用我提供的數字，不得編造銷量、排名或「No.1」等無法證實的說法；資料不足就在該頁標【待補】。` },
+{ id:'daily-20261217-ad-bundle', ico:'🛍️', title:'廣告文案：組合價「省多少」誠實算給你看', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'為組合優惠寫三版廣告，用清楚的價差與適用對象取代誇大詞。',
+  fields:[{key:'items',type:'textarea',label:'組合內容與單品價',ph:'例：手工皂 A 280、B 320、禮盒 80'},{key:'bundle',type:'text',label:'組合價',ph:'例：580 元'},{key:'target',type:'text',label:'目標客群',ph:'例：想送同事小禮的上班族'}],
+  prompt:v=>`請為以下組合優惠寫三版廣告文案（繁體中文，台灣用語）。
+組合內容與單品價：${v.items}
+組合價：${v.bundle}
+目標客群：${v.target}
+三版角度：①價差清楚版（自行計算並列出算式）②送禮情境版 ③省事一次買齊版。每版含標題（20 字內）、內文（80 字內）、行動呼籲。
+規則：計算要正確並列出算式；不得使用「最便宜」「全台第一」等無法證實的字眼；若我提供的價格不足以計算，請先反問我。` },
+{ id:'daily-20261217-limits-section', ico:'🧭', title:'研究限制章節草稿（中文）：誠實寫限制、不自曝其短', cat:'acadwrite', type:'ai', price:0, perUse:11, models:['claude','chatgpt','gemini'],
+  desc:'依你的研究設計列出合理的研究限制與對應說明，避免含糊或過度道歉。',
+  fields:[{key:'design',type:'textarea',label:'研究設計與樣本',ph:'例：便利抽樣 120 位大學生，橫斷面問卷，自陳量表'},{key:'claims',type:'textarea',label:'主要結論',ph:'例：社群使用時間與焦慮分數呈中度正相關'},{key:'extra',type:'text',label:'已知困難（選填）',ph:'例：回收率偏低、單一校區'}],
+  prompt:v=>`請依下列資訊協助我撰寫「研究限制」章節草稿（繁體中文，學術語氣）。
+研究設計與樣本：${v.design}
+主要結論：${v.claims}
+已知困難：${v.extra}
+請輸出：
+1. 3-5 項限制，每項包含「限制是什麼、可能如何影響結論、我可以怎麼說明或後續如何改善」。
+2. 一段可直接放進論文的限制段落（約 250 字）。
+3. 一份提醒：哪些推論因這些限制而不該說（例如因果）。
+規則：不得捏造文獻、數據或引文；若需引用方法學文獻佐證，請只提示「建議查找的主題」，不要編造作者或出處；資訊不足請反問。統計與方法判斷請與指導教授或統計專家確認。` },
+{ id:'daily-20261217-reading-matrix', ico:'🗂️', title:'Literature Matrix Builder（文獻比較矩陣整理）', cat:'research', type:'ai', price:0, perUse:11, models:['claude','chatgpt','gemini'],
+  desc:'把你已讀過的幾篇文獻筆記整理成比較矩陣，找出共識、矛盾與研究缺口。',
+  fields:[{key:'topic',type:'text',label:'研究主題',ph:'例：數位學習與學習動機'},{key:'notes',type:'textarea',label:'各篇文獻筆記（自己整理的）',ph:'例：A 2021：樣本、方法、主要發現…'},{key:'cols',type:'text',label:'想比較的欄位',ph:'例：樣本、方法、測量工具、主要發現、限制'}],
+  prompt:v=>`You are a research assistant. Topic: ${v.topic}
+Below are my own reading notes (I wrote them; do not add other sources):
+${v.notes}
+Build a comparison matrix (markdown table) with these columns: ${v.cols}.
+Then provide: (1) points of agreement across studies, (2) contradictions or differences in method that may explain them, (3) 2-3 possible research gaps, clearly labeled as my hypotheses to verify.
+Strict rules: use ONLY the information in my notes. Do not invent authors, years, DOIs, numbers or citations. If a cell is missing, write "未提供" and list what I should look up. Ask me questions if notes are ambiguous. 請以繁體中文撰寫說明與標題，並提醒我研究缺口需與指導教授討論確認。` }
 ];
