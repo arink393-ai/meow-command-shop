@@ -1681,5 +1681,10 @@ Horror concept art, dark fantasy style, highly detailed skin textures, hyper-rea
 },
 /* ===== daily 2026-12-17 ===== */
 { id:'daily-20261217-research-poster-bg', ico:'🔬', title:'學術海報底圖（淺色幾何分區，留白放內容）', cat:'posterdesign', source:'原創', tool:'ChatGPT Images／Gemini 生圖', desc:'為研討會學術海報產生乾淨的分區底圖，標題、方法、結果區塊留白後製。', note:'文字、圖表與數據請自行在設計軟體加入，勿讓 AI 生成內容文字。', prompt:`Clean academic conference poster background, portrait A1 layout, soft [淺藍／米白] palette, subtle geometric header band at top, three balanced empty content panels with thin rounded outlines, small abstract [主題如：資料網路／細胞／教室] line icon accents in corners, generous empty space for text and charts, flat vector style, no text, no letters, no logos, no people`
+},
+/* ===== daily 2026-12-18 ===== */
+{ id:'daily-20261218-soap-flatlay', ico:'🧼', title:'手工皂冬季商品圖（柔光木桌，留白放文案）', cat:'productphoto', source:'原創', tool:'ChatGPT Images／Gemini 生圖／Midjourney', desc:'手作小店的皂品廣告底圖，暖色柔光、留白可放品名與價格。', note:'請勿生成品牌商標或文字，品名與價格請自行加上。', prompt:`Product photo of [3 handmade soap bars, cream and soft orange] with dried [柚子皮／乾燥花] and a small linen towel on a [淺色木桌], soft window light from the left, warm winter mood, shallow depth of field, top-down angle, large clean empty area on the right for text, natural wood and kraft paper textures, no text, no logo, no people`
+},
+{ id:'daily-20261218-open-sign', ico:'🏮', title:'小店冬夜營業中看板底圖（暖燈、中央留白）', cat:'posterdesign', source:'原創', tool:'ChatGPT Images／Gemini 生圖／Midjourney', desc:'小店貼文或門口看板的底圖，夜色與暖燈氛圍，中央留白放營業時間。', note:'文字請自行在設計軟體加入。', prompt:`Flat illustration style poster background, a cozy [咖啡店／小吃店] storefront at winter night, warm yellow lantern lights, soft dark blue sky with small snow dots, simple shapes, limited palette of [深藍、暖黃、米白], large empty rounded rectangle in the center for opening hours text, vertical 4:5 layout, no text, no letters, no logos, no people`
 }
 ];

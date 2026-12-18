@@ -1333,5 +1333,47 @@ Below are my own reading notes (I wrote them; do not add other sources):
 ${v.notes}
 Build a comparison matrix (markdown table) with these columns: ${v.cols}.
 Then provide: (1) points of agreement across studies, (2) contradictions or differences in method that may explain them, (3) 2-3 possible research gaps, clearly labeled as my hypotheses to verify.
-Strict rules: use ONLY the information in my notes. Do not invent authors, years, DOIs, numbers or citations. If a cell is missing, write "未提供" and list what I should look up. Ask me questions if notes are ambiguous. 請以繁體中文撰寫說明與標題，並提醒我研究缺口需與指導教授討論確認。` }
+Strict rules: use ONLY the information in my notes. Do not invent authors, years, DOIs, numbers or citations. If a cell is missing, write "未提供" and list what I should look up. Ask me questions if notes are ambiguous. 請以繁體中文撰寫說明與標題，並提醒我研究缺口需與指導教授討論確認。` },
+/* ===== daily 2026-12-18 ===== */
+{ id:'daily-20261218-mcq-audit', ico:'🔍', title:'選擇題命題檢查：答案位置、選項長度與暗示', cat:'assessment', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'貼上自己出的選擇題，檢查有沒有「最長的就是答案」「全部皆是」等暗示，並提出修改建議。',
+  fields:[{key:'subject',type:'text',label:'科目與年級',ph:'例：國中二年級自然科'},{key:'items',type:'textarea',label:'題目與選項（標出正確答案）',ph:'例：1. …(A)…(B)…(C)…(D)… 答案：C'}],
+  prompt:v=>`你是熟悉試題編製的資深教師。以下是「${v.subject}」的選擇題，請逐題檢查：
+${v.items}
+
+請用表格列出每題的問題：(1) 正確答案是否明顯較長或較詳細；(2) 選項是否有文法或語意暗示；(3) 誘答選項是否真的對應常見迷思，還是一眼就知道錯；(4) 是否使用「以上皆是／皆非」；(5) 題幹是否含糊或有雙重否定。
+最後統計正確答案在 A/B/C/D 的分布是否失衡，並針對有問題的題目各給一個修改版本。不要更改題目考的知識點，也不要自行新增我沒提供的事實；資訊不足就問我。` },
+{ id:'daily-20261218-wait-probe', ico:'⏱️', title:'課堂提問「等待時間」與追問腳本', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'為一個核心問題準備提問後的等待策略與三層追問，讓安靜的學生也有機會開口。',
+  fields:[{key:'topic',type:'text',label:'單元主題',ph:'例：三年級分數的大小比較'},{key:'q',type:'text',label:'核心問題',ph:'例：1/3 和 1/4 哪個比較大？為什麼？'},{key:'cls',type:'text',label:'班級狀況',ph:'例：28 人，少數學生習慣搶答'}],
+  prompt:v=>`請為「${v.topic}」的核心問題「${v.q}」設計課堂提問腳本。班級狀況：${v.cls}。
+內容包含：(1) 提問後建議的等待秒數與老師在等待時可以做的事；(2) 讓全班都先思考的方式（如先寫一句、和鄰座說）；(3) 三層追問（確認理解、說出理由、換個情境）；(4) 學生答錯或沉默時各兩句可直接念的回應；(5) 避免搶答的小規則。語氣自然口語，使用台灣教室慣用說法，簡潔分點。` },
+{ id:'daily-20261218-restock-notice', ico:'📦', title:'缺貨與補貨通知：誠實說明、不讓客人失望', cat:'copy', type:'ai', price:0, perUse:8, models:['chatgpt','claude','gemini'],
+  desc:'熱銷品缺貨時，寫出誠實的缺貨說明、預計補貨時間與替代選項。',
+  fields:[{key:'item',type:'text',label:'缺貨商品',ph:'例：手工柚子皂'},{key:'when',type:'text',label:'預計補貨時間（不確定請寫不確定）',ph:'例：預計 1/10 前後，視原料到貨'},{key:'alt',type:'text',label:'可提供的替代方案',ph:'例：檸檬皂、可預購、到貨通知'},{key:'tone',type:'text',label:'品牌語氣',ph:'例：親切、像朋友聊天'}],
+  prompt:v=>`請為小店寫缺貨與補貨通知。缺貨商品：${v.item}；補貨時間：${v.when}；替代方案：${v.alt}；語氣：${v.tone}。
+請產出三個版本：(1) 商品頁／官方帳號貼文；(2) 一對一訊息回覆客人；(3) 20 字內的限動／短標語。規則：只寫我提供的資訊，補貨時間不確定就如實說不確定，不可編造數量、期限或「最後一批」等製造焦慮的說法；先道歉一句、再講原因、再給選擇。` },
+{ id:'daily-20261218-countdown24', ico:'⏳', title:'廣告文案：活動結束前 24 小時倒數三則', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'限時活動最後一天的三段式提醒（早、午、晚），真實截止、不施壓。',
+  fields:[{key:'offer',type:'text',label:'活動內容與優惠',ph:'例：全館滿 800 折 100'},{key:'deadline',type:'text',label:'真實截止時間',ph:'例：12/31 23:59'},{key:'channel',type:'text',label:'發佈平台',ph:'例：IG 貼文＋LINE 官方帳號'}],
+  prompt:v=>`請為活動「${v.offer}」寫截止前 24 小時的三則提醒文案（早上、下午、晚上各一則），平台：${v.channel}，截止時間：${v.deadline}。
+要求：每則切入點不同（提醒、使用情境、最後行動指引）；只使用我提供的優惠與時間，不可虛構庫存或「搶購一空」；不使用恐嚇式字眼；結尾附清楚的下一步（怎麼下單或領取）。每則 60 字內，並附一個建議的 hashtag。` },
+{ id:'daily-20261218-plain-summary', ico:'🗣️', title:'Plain-Language Summary Writer（研究白話摘要，中英對照）', cat:'acadwrite', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'把自己的研究摘要改寫成一般大眾看得懂的白話版，不誇大、不改變結論。',
+  fields:[{key:'abs',type:'textarea',label:'你的研究摘要（原文）',ph:'貼上自己撰寫的摘要'},{key:'aud',type:'text',label:'目標讀者',ph:'例：高中生與家長、地方政府承辦人'},{key:'len',type:'text',label:'字數上限',ph:'例：200 字'}],
+  prompt:v=>`You are a science communication editor. Rewrite the following abstract as a plain-language summary for: ${v.aud}. Length limit: ${v.len}.
+Abstract:
+${v.abs}
+
+Rules: use only facts in the abstract; do not add numbers, citations, authors or DOIs; do not overstate findings (keep words like "suggests", "may" where the original is tentative); explain any term a layperson would not know in a short phrase. If information is missing, list what is missing instead of guessing. Output: (1) the plain-language summary in English, (2) a 繁體中文 version, (3) a table marking which original claims each sentence corresponds to, so I can verify nothing was changed. 最後提醒我：對外發布前請與指導教授或共同作者確認。` },
+{ id:'daily-20261218-interview-pilot', ico:'🎙️', title:'訪談大綱試訪修正紀錄（中文）', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'試訪後整理哪些題目聽不懂、太誘導或沒有產出資料，並提出修正建議。',
+  fields:[{key:'rq',type:'text',label:'研究問題',ph:'例：偏鄉教師如何看待遠距備課'},{key:'guide',type:'textarea',label:'目前的訪談大綱',ph:'貼上題目'},{key:'notes',type:'textarea',label:'試訪觀察筆記',ph:'例：Q3 受訪者反問「你指的是哪種？」'}],
+  prompt:v=>`你是質性研究方法的助教。研究問題：${v.rq}
+目前訪談大綱：
+${v.guide}
+試訪觀察筆記：
+${v.notes}
+
+請做成表格：題號／觀察到的問題（聽不懂、誘導、雙重問題、資料太淺）／修正建議／修正後題目。再檢查整份大綱是否每題都能對應研究問題，並指出遺漏。規則：只根據我提供的筆記判斷，不要虛構受訪者反應或文獻；資訊不足請反問我。涉及受訪者資料與同意程序的部分，請與指導教授及倫理審查單位確認。` }
 ];
