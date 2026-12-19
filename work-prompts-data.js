@@ -1375,5 +1375,67 @@ ${v.guide}
 試訪觀察筆記：
 ${v.notes}
 
-請做成表格：題號／觀察到的問題（聽不懂、誘導、雙重問題、資料太淺）／修正建議／修正後題目。再檢查整份大綱是否每題都能對應研究問題，並指出遺漏。規則：只根據我提供的筆記判斷，不要虛構受訪者反應或文獻；資訊不足請反問我。涉及受訪者資料與同意程序的部分，請與指導教授及倫理審查單位確認。` }
+請做成表格：題號／觀察到的問題（聽不懂、誘導、雙重問題、資料太淺）／修正建議／修正後題目。再檢查整份大綱是否每題都能對應研究問題，並指出遺漏。規則：只根據我提供的筆記判斷，不要虛構受訪者反應或文獻；資訊不足請反問我。涉及受訪者資料與同意程序的部分，請與指導教授及倫理審查單位確認。` },
+/* ===== daily 2026-12-19 ===== */
+{ id:'daily-20261219-process-evidence', ico:'🧾', title:'作業防代寫改造：加入「過程證據」任務', cat:'assessment', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'把原本的作業加上草稿、思考紀錄與口頭說明等過程證據，降低直接貼 AI 答案的空間。',
+  fields:[{key:'task',type:'textarea',label:'原本的作業說明',ph:'例：寫一篇 500 字的環境議題評論'},{key:'grade',type:'text',label:'年級與科目',ph:'例：國二 國文'},{key:'days',type:'text',label:'可用天數',ph:'例：7 天'}],
+  prompt:v=>`你是熟悉學習評量的教學設計顧問。以下是原本的作業（${v.grade}）：
+${v.task}
+學生可用時間：${v.days}
+
+請在不增加過多批改負擔的前提下，改造成「看得到思考過程」的版本：
+1. 拆成 3 個小階段，每階段要繳交什麼過程證據（例如：構想草稿、修改前後對照、一段 1 分鐘口頭說明、自我檢核）。
+2. 每個階段的檢核重點與簡短評分方式（老師 2 分鐘內能看完）。
+3. 一段給學生的說明，清楚寫出「可以用 AI 做什麼、不可以做什麼」，語氣不要帶懷疑。
+4. 若學生確實使用 AI，請設計一個簡單的「AI 使用紀錄」欄位。
+注意：不要要求使用 AI 偵測工具判定學生；不要假設學生作弊。請以繁體中文（台灣用語）輸出。` },
+{ id:'daily-20261219-udl-multi', ico:'🧩', title:'同一份教材轉成三種呈現方式（文字／圖像／操作）', cat:'lessonprep', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'讓同一個概念能用不同管道學習，方便照顧不同學習需求的學生。',
+  fields:[{key:'concept',type:'text',label:'要教的概念',ph:'例：分數的等值'},{key:'grade',type:'text',label:'年級',ph:'例：國小五年級'},{key:'mat',type:'textarea',label:'現有教材重點',ph:'貼上課本段落或你的教學重點'}],
+  prompt:v=>`你是擅長通用學習設計（UDL）的教學設計師。請把「${v.concept}」（${v.grade}）的教材重點改成三種呈現方式：
+教材重點：
+${v.mat}
+
+(A) 文字版：用 150 字內白話說明＋2 個生活例子。
+(B) 圖像版：描述一張可以手繪在黑板上的示意圖（列出圖中元素與箭頭關係），並附 3 個看圖回答的問題。
+(C) 操作版：只用教室常見材料（紙、筆、積木、瓶蓋等）設計一個 10 分鐘的動手活動，含步驟與觀察問題。
+最後給一個「學生可自選方式」的小選單，以及一個三種方式共用的 2 題檢核。請避免專有名詞過多，使用繁體中文。` },
+{ id:'daily-20261219-story-5', ico:'📲', title:'限時動態五張連續腳本（小店日常版）', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把一件小店日常拆成五張限時動態，有起承轉合與互動貼圖建議。',
+  fields:[{key:'shop',type:'text',label:'店家與類型',ph:'例：巷口手作餅乾店'},{key:'event',type:'textarea',label:'今天要說的事',ph:'例：今天試做新口味，下午四點出爐'},{key:'goal',type:'text',label:'希望觀眾做什麼',ph:'例：私訊預留'}],
+  prompt:v=>`你是社群小編。店家：${v.shop}。今天要說的事：${v.event}。希望觀眾：${v.goal}。
+請設計 5 張 IG／Threads 限時動態連續腳本，每張列出：畫面拍什麼（用手機就能拍）、螢幕文字（15 字內）、口語旁白或貼文字幕、可用的互動貼圖（投票、問答、倒數等）。
+結構：第 1 張勾起好奇、第 2、3 張說過程、第 4 張亮點或成品、第 5 張明確的行動呼籲。
+限制：只能使用我提供的事實，不要編造數量、折扣、獲獎或顧客評價；語氣親切自然，使用繁體中文台灣用語。` },
+{ id:'daily-20261219-edm-subject', ico:'✉️', title:'電子報主旨與預覽文字十組（不標題殺人）', cat:'copy', type:'ai', price:0, perUse:8, models:['chatgpt','claude','gemini'],
+  desc:'針對一封電子報產出主旨與預覽文字組合，附風格標示與避雷檢查。',
+  fields:[{key:'content',type:'textarea',label:'這封信的內容重點',ph:'例：年末感謝、新年營業時間、舊客限定小禮'},{key:'who',type:'text',label:'收件對象',ph:'例：過去一年買過兩次以上的客人'},{key:'brand',type:'text',label:'品牌語氣',ph:'例：溫暖、不催促'}],
+  prompt:v=>`你是電子報編輯。內容重點：${v.content}。收件對象：${v.who}。品牌語氣：${v.brand}。
+請產出 10 組「主旨（25 字內）＋預覽文字（40 字內）」，分成五種角度各 2 組：好處型、好奇型、時間型、關係型、具體數字型（數字只能用我提供的）。
+每組標明角度，並檢查：不得誇大、不得假裝緊急、不得用全形驚嘆號堆疊。最後挑出 2 組建議做 A/B 測試，並說明差異。使用繁體中文。` },
+{ id:'daily-20261219-local-ad', ico:'📍', title:'廣告文案：在地商圈限定版（步行距離、時段、地標）', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'針對附近居民與上班族寫廣告，用地標與時段拉近距離。',
+  fields:[{key:'shop',type:'text',label:'店家與主打商品',ph:'例：小巷咖啡店的手沖與可麗露'},{key:'area',type:'text',label:'商圈與附近地標',ph:'例：永康街，離捷運東門站 5 分鐘'},{key:'time',type:'text',label:'主打時段或族群',ph:'例：午休上班族、下午茶'}],
+  prompt:v=>`你是在地商家的廣告文案寫手。店家與商品：${v.shop}。商圈與地標：${v.area}。主打時段或族群：${v.time}。
+請寫 3 種版本：(1) 臉書／IG 貼文（80～120 字）(2) Google 廣告標題 3 個（各 15 字內）與說明 2 句（各 45 字內）(3) 店門口小黑板一句話。
+重點：用步行距離與地標讓人有畫面，並點出該時段的需求；只能使用上面提供的資訊，不要編造營業時間、價格或優惠；結尾明確指引（地點與如何到達）。使用繁體中文台灣用語。` },
+{ id:'daily-20261219-deid-transcript', ico:'🔒', title:'訪談逐字稿去識別化檢查清單（中文）', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'先在本機遮蔽直接識別資料，再用 AI 檢查是否還有間接識別線索（建議只貼已遮蔽版本）。',
+  fields:[{key:'ctx',type:'text',label:'研究情境與受訪者類型',ph:'例：偏鄉小學教師，共 8 位'},{key:'rule',type:'textarea',label:'目前的去識別規則',ph:'例：姓名改代號 T1、學校名改為「A 校」'},{key:'excerpt',type:'textarea',label:'已遮蔽的逐字稿片段',ph:'貼上已把姓名、電話、學校名稱遮蔽後的片段'}],
+  prompt:v=>`你是研究倫理與資料保護的協助者。研究情境：${v.ctx}。目前的去識別規則：
+${v.rule}
+以下為已初步遮蔽的逐字稿片段：
+${v.excerpt}
+
+請列表檢查：位置（引用原文）／可能的間接識別線索（職稱、年資、地點特徵、罕見事件、人際關係）／風險高低／建議的改寫方式（例如概括化而非刪除）。
+規則：只根據我貼的內容判斷，不要猜測受訪者真實身分，也不要試圖還原被遮蔽的資訊；資訊不足請標示並反問我。最後提醒我：去識別化方式與資料保存請與指導教授及倫理審查單位確認，不要把未遮蔽的原始資料貼到任何線上工具。` },
+{ id:'daily-20261219-methods-tense', ico:'🔬', title:'Methods Section Tense & Clarity Check（英文方法段落檢查）', cat:'acadwrite', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'檢查英文 Methods 的時態一致、被動語態、可重現細節是否足夠，不改變研究內容。',
+  fields:[{key:'field',type:'text',label:'研究領域',ph:'例：教育心理學'},{key:'methods',type:'textarea',label:'Methods 段落（英文）',ph:'貼上你自己寫的段落'},{key:'journal',type:'text',label:'目標期刊或格式',ph:'例：APA 7th'}],
+  prompt:v=>`You are an academic English editor for ${v.field}. Target style: ${v.journal}.
+Here is my own Methods paragraph:
+${v.methods}
+
+Please: (1) check tense consistency (past tense for what was done) and mark each inconsistency with the original sentence and a suggested fix; (2) flag overly long passive constructions and offer clearer alternatives where it does not change meaning; (3) list details a reader would need to replicate the study but that are missing (e.g., sample size, instruments, procedure order, exclusion criteria) as questions to me. Rules: do not invent methods, numbers, citations, or procedures; if information is missing, ask me instead of guessing; do not rewrite the whole paragraph unless I ask. End with a short note in 繁體中文 reminding me to check the final text against my actual procedure and my advisor's or journal's requirements.` }
 ];
