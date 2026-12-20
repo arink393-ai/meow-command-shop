@@ -1437,5 +1437,57 @@ ${v.excerpt}
 Here is my own Methods paragraph:
 ${v.methods}
 
-Please: (1) check tense consistency (past tense for what was done) and mark each inconsistency with the original sentence and a suggested fix; (2) flag overly long passive constructions and offer clearer alternatives where it does not change meaning; (3) list details a reader would need to replicate the study but that are missing (e.g., sample size, instruments, procedure order, exclusion criteria) as questions to me. Rules: do not invent methods, numbers, citations, or procedures; if information is missing, ask me instead of guessing; do not rewrite the whole paragraph unless I ask. End with a short note in 繁體中文 reminding me to check the final text against my actual procedure and my advisor's or journal's requirements.` }
+Please: (1) check tense consistency (past tense for what was done) and mark each inconsistency with the original sentence and a suggested fix; (2) flag overly long passive constructions and offer clearer alternatives where it does not change meaning; (3) list details a reader would need to replicate the study but that are missing (e.g., sample size, instruments, procedure order, exclusion criteria) as questions to me. Rules: do not invent methods, numbers, citations, or procedures; if information is missing, ask me instead of guessing; do not rewrite the whole paragraph unless I ask. End with a short note in 繁體中文 reminding me to check the final text against my actual procedure and my advisor's or journal's requirements.` },
+/* ===== daily 2026-12-20 ===== */
+{ id:'daily-20261220-ai-motive', ico:'🧭', title:'AI 輔助作業後的學習動機小檢核（學生版問卷）', cat:'teach', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'學生用過 AI 工具後，設計一份 5 題短問卷，了解他們是更想學、還是更想偷懶。',
+  fields:[{key:'grade',type:'text',label:'年級／科目',ph:'例：國二國文'},{key:'task',type:'textarea',label:'這次允許使用 AI 的作業',ph:'例：用 AI 產生作文大綱後自己改寫'},{key:'goal',type:'text',label:'你想了解什麼',ph:'例：學生有沒有因為 AI 而更有信心'}],
+  prompt:v=>`你是熟悉台灣課堂的教學設計顧問。學生年級與科目：${v.grade}。
+這次允許使用 AI 的作業：${v.task}
+我想了解：${v.goal}
+
+請設計一份匿名、3 分鐘內可填完的學習動機小檢核：
+1. 5 題題目（4 題五點量表、1 題開放短答），用學生看得懂、不帶評價的語氣，避免誘導式問法。
+2. 每題旁註明它在探測什麼（例如：自信、投入、依賴、理解）。
+3. 提供「結果怎麼讀」：哪些答案分布代表需要調整任務設計，並各給一個具體的課堂調整建議。
+4. 提醒我如何向學生說明：問卷不計分、不追究個人使用方式。
+不要宣稱任何研究結論；以上是教學現場的參考工具，不是正式研究量表。` },
+{ id:'daily-20261220-term-reflect', ico:'🪞', title:'學期末學習回顧引導（學生版，三段式）', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'產出一份讓學生看得懂、寫得出來的學期回顧引導單：做到什麼、卡在哪、下學期想試什麼。',
+  fields:[{key:'subject',type:'text',label:'科目與年級',ph:'例：國小五年級自然'},{key:'units',type:'textarea',label:'這學期主要單元',ph:'例：水溶液、電路、天氣'},{key:'len',type:'text',label:'預計書寫時間',ph:'例：15 分鐘'}],
+  prompt:v=>`請為 ${v.subject} 設計一份學期末學習回顧引導單，學生預計書寫時間：${v.len}。
+本學期單元：${v.units}
+
+要求：
+1. 分三段：「我做到了什麼」「我曾經卡住的地方與怎麼解」「下學期我想試的一件事」。
+2. 每段提供 2～3 個句子開頭（如：「我最有把握的是…因為…」），讓不太會寫的學生也能下筆。
+3. 附一個把單元名稱列出來的勾選表，讓學生標出最有信心與最沒把握的單元。
+4. 語氣親切、不說教，不出現成績排名或比較他人的字眼。
+5. 最後給老師一段「如何閱讀與回應」的建議（三點以內）。` },
+{ id:'daily-20261220-faq-ai', ico:'🛍️', title:'商品頁 FAQ 改寫：讓客人與 AI 助理都讀得懂', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把散落的客服回覆整理成清楚的商品 FAQ，一問一答、資訊明確，不誇大。',
+  fields:[{key:'product',type:'text',label:'商品名稱與特色',ph:'例：無香精手工皂，冷製法'},{key:'qa',type:'textarea',label:'客人常問的問題與你的回答（雜亂也可以）',ph:'例：能不能退？七天內未拆封可退…'},{key:'tone',type:'text',label:'品牌語氣',ph:'例：溫柔、直白'}],
+  prompt:v=>`請把以下內容整理成商品頁 FAQ。商品：${v.product}。品牌語氣：${v.tone}。
+原始素材：
+${v.qa}
+
+規則：
+1. 一問一答，問題用客人會實際打的說法，答案第一句直接給結論，再補細節。
+2. 每則答案要獨立也看得懂（不使用「如上所述」），商品名稱要寫完整。
+3. 只使用我提供的資訊；沒提供的（成分比例、保證效果、認證）請列在最後「待我補充」清單，不要自行編造。
+4. 不用「最好」「保證」「100%」等誇大字眼。涉及退換貨或保存期限，請標註「以店家公告為準」。
+5. 輸出 8～10 則 FAQ，並另外附一版 40 字內的摘要，可放在頁面頂端。` },
+{ id:'daily-20261220-data-retention', ico:'🗄️', title:'研究資料保存與刪除計畫草稿（中文）', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'協助整理研究資料的保存位置、保存期限、存取權限與銷毀方式，並提醒不要把可識別資料貼進 AI。',
+  fields:[{key:'study',type:'text',label:'研究類型與對象',ph:'例：國中生問卷與教師訪談'},{key:'data',type:'textarea',label:'會產生哪些資料',ph:'例：紙本同意書、錄音檔、逐字稿、問卷 Excel'},{key:'rule',type:'text',label:'學校或計畫的保存要求（若有）',ph:'例：IRB 核定函要求保存三年'}],
+  prompt:v=>`你是研究倫理與資料管理的協助者。研究類型與對象：${v.study}。
+預計產生的資料：
+${v.data}
+已知的保存規定：${v.rule}
+
+請幫我起草「研究資料保存與刪除計畫」的結構與初稿：
+1. 以表格列出每種資料：內容、是否可識別個人、存放位置、誰可存取、保存期限、期滿處理方式。
+2. 列出需要補充的問題（例如：雲端服務位置、備份方式、受試者撤回時怎麼處理）。
+3. 指出哪些資料在送進任何 AI 工具之前必須先去識別化。
+規則：不得捏造法規條文或機構規定；不確定的部分標示「待確認」並說明該問誰。結尾提醒：請與指導教授及倫理審查單位確認，並以核定的計畫書與個資規範為準。僅供參考。` }
 ];
