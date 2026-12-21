@@ -1489,5 +1489,51 @@ ${v.data}
 1. 以表格列出每種資料：內容、是否可識別個人、存放位置、誰可存取、保存期限、期滿處理方式。
 2. 列出需要補充的問題（例如：雲端服務位置、備份方式、受試者撤回時怎麼處理）。
 3. 指出哪些資料在送進任何 AI 工具之前必須先去識別化。
-規則：不得捏造法規條文或機構規定；不確定的部分標示「待確認」並說明該問誰。結尾提醒：請與指導教授及倫理審查單位確認，並以核定的計畫書與個資規範為準。僅供參考。` }
+規則：不得捏造法規條文或機構規定；不確定的部分標示「待確認」並說明該問誰。結尾提醒：請與指導教授及倫理審查單位確認，並以核定的計畫書與個資規範為準。僅供參考。` },
+/* ===== daily 2026-12-21 ===== */
+{ id:'daily-20261221-quiz-feedback', ico:'📝', title:'小考錯題歸因：把錯誤分成四類並給下一步', cat:'assessment', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'貼上全班常錯題與錯誤答案樣本，協助歸類成粗心、概念、題意誤解、方法錯誤，並提出下堂課的補救動作。',
+  fields:[{key:'subject',type:'text',label:'科目與單元',ph:'例：國二數學 乘法公式'},{key:'wrong',type:'textarea',label:'常錯題與學生錯誤答案（去識別）',ph:'例：(x+3)^2 寫成 x^2+9，約 12 人'},{key:'time',type:'text',label:'可用的補救時間',ph:'例：下週一前 10 分鐘'}],
+  prompt:v=>`你是熟悉台灣課綱的教學診斷助理。科目與單元：${v.subject}。
+以下是常錯題與錯誤答案樣本（已去識別）：
+${v.wrong}
+補救時間：${v.time}
+
+請：
+1. 把每種錯誤歸為「粗心／概念迷思／題意誤解／方法錯誤」之一，說明判斷依據，不確定時寫「需向學生確認」。
+2. 為每類各給一個可在補救時間內完成的小活動。
+3. 設計 2 題檢核題，確認補救有效。
+規則：不要推測個別學生的能力或貼標籤；資訊不足就列出需要追問學生的問題。` },
+{ id:'daily-20261221-station-rotation', ico:'🔄', title:'小組輪替站點活動設計（三站，每站八分鐘）', cat:'lessonprep', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'把一個學習目標拆成三個輪替站點，含任務單、教師巡視重點與計時提醒。',
+  fields:[{key:'goal',type:'text',label:'學習目標',ph:'例：能比較兩種文體的特徵'},{key:'class',type:'text',label:'年級與人數',ph:'例：國一 28 人，分 6 組'},{key:'mat',type:'textarea',label:'可用器材與限制',ph:'例：平板 6 台、黑板、無網路'}],
+  prompt:v=>`請為「${v.goal}」設計三站輪替活動。對象：${v.class}。可用器材與限制：${v.mat}。
+每站 8 分鐘，含：站點任務、學生產出、完成標準、教師巡視時要看的一件事。
+另外提供：換站口令、提早完成的延伸任務、全班收尾的 3 分鐘提問。
+所有任務必須在上述器材內可行，不要假設沒有列出的設備。` },
+{ id:'daily-20261221-yearend-sale-copy', ico:'🎄', title:'歲末小店公告：感謝加優惠，不製造焦慮', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'寫一則先感謝、再說優惠的年末貼文，優惠內容與期限完全由你提供，不誇大。',
+  fields:[{key:'shop',type:'text',label:'店家與商品',ph:'例：手作果醬小店'},{key:'deal',type:'text',label:'優惠內容與期限',ph:'例：滿 600 元送小罐，12/31 止'},{key:'story',type:'textarea',label:'今年一件真實的事',ph:'例：今年第一次擺市集，認識很多熟客'}],
+  prompt:v=>`你是台灣小店文案編輯。店家與商品：${v.shop}。優惠：${v.deal}。今年真實故事：${v.story}。
+請寫 3 版貼文（短 80 字、中 150 字、長 250 字），結構：感謝→故事→優惠→怎麼購買。
+規則：只能使用我提供的優惠與事實，不可新增折扣、庫存或數字；不用「最後機會」「錯過可惜」等施壓字眼；語氣溫暖口語、台灣用語。每版附 3 個標籤。` },
+{ id:'daily-20261221-advisor-email', ico:'✉️', title:'Advisor Meeting Prep Email（給指導教授的會議前信件）', cat:'acadwrite', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'把本週進度、卡關點與想討論的問題整理成簡短英文信，讓指導教授會前就能掌握。',
+  fields:[{key:'progress',type:'textarea',label:'本週進度（條列）',ph:'例：完成 20 份問卷編碼、補了 5 篇文獻'},{key:'block',type:'textarea',label:'卡關點與想討論的問題',ph:'例：不確定是否該增加第二個依變項'},{key:'ask',type:'text',label:'希望老師回覆的事項與時間',ph:'例：希望週四前確認方向'}],
+  prompt:v=>`Help me draft a concise, polite email (under 200 words) to my academic advisor before our meeting.
+Progress this week:
+${v.progress}
+Blockers and questions:
+${v.block}
+What I need from the advisor and by when: ${v.ask}
+Structure: one-line purpose, progress bullets, numbered questions, specific request. Use only the facts I gave; do not invent results, citations, or data. If something is unclear, list it under "Questions for me" instead of guessing. Provide a Traditional Chinese gloss of each section after the email.` },
+{ id:'daily-20261221-sig-claim', ico:'📊', title:'統計結果文字檢查（中文）：顯著不等於重要', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'檢查你寫的統計結果描述是否把相關說成因果、把顯著說成重要，並提出較謹慎的寫法。',
+  fields:[{key:'design',type:'text',label:'研究設計與樣本',ph:'例：橫斷式問卷，n=212 大學生'},{key:'result',type:'textarea',label:'統計結果（你已算好的數字）',ph:'例：r=.23, p=.001'},{key:'text',type:'textarea',label:'你目前寫的結果描述',ph:'例：使用社群時間會導致成績下降'}],
+  prompt:v=>`你是統計寫作的檢查助理。研究設計與樣本：${v.design}。
+統計結果：${v.result}
+我目前的描述：${v.text}
+
+請逐句檢查：是否把相關說成因果、是否忽略效果量與信賴區間、是否過度推論到未抽樣母群。對每個問題給出較謹慎的改寫版本。
+規則：不得自行計算或更改我的數字，不得捏造文獻；資料不足時標示「需補充」。結尾提醒：統計方法與解讀請與指導教授或統計專家確認。僅供參考。` }
 ];
