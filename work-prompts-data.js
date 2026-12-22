@@ -1536,4 +1536,48 @@ Structure: one-line purpose, progress bullets, numbered questions, specific requ
 
 請逐句檢查：是否把相關說成因果、是否忽略效果量與信賴區間、是否過度推論到未抽樣母群。對每個問題給出較謹慎的改寫版本。
 規則：不得自行計算或更改我的數字，不得捏造文獻；資料不足時標示「需補充」。結尾提醒：統計方法與解讀請與指導教授或統計專家確認。僅供參考。` }
+/* ===== daily 2026-12-22 ===== */
+,{ id:'daily-20261222-semester-plan', ico:'🗓️', title:'新學期第一週：課程規則與期待說明稿', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把課程規範、評分方式與課堂期待整理成學生聽得懂的開學說明稿，語氣清楚不嚴厲。',
+  fields:[{key:'subject',type:'text',label:'科目與年級',ph:'例：國中二年級自然'},{key:'rules',type:'textarea',label:'想說明的規則與評分方式',ph:'例：作業每週五繳交、小考佔 30%、遲交扣分方式'},{key:'tone',type:'text',label:'希望的語氣',ph:'例：溫和但清楚、帶一點幽默'}],
+  prompt:v=>`你是資深教師的備課助理。科目與年級：${v.subject}。
+我要說明的規則與評分方式：${v.rules}
+語氣：${v.tone}
+
+請寫一份 3 分鐘可念完的開學說明稿，包含：一句歡迎、三到五條課堂期待（每條附一個具體例子）、評分方式白話版、遇到困難時學生可以怎麼求助。最後附一份「給家長的一頁摘要」。
+規則：只使用我提供的規則，不自行新增處罰或承諾；資訊不足處標示「需補充」並反問我。` }
+,{ id:'daily-20261222-oneminute-quiz', ico:'⏱️', title:'一分鐘抽問卡：十張快問快答', cat:'assessment', type:'ai', price:0, perUse:8, models:['chatgpt','claude','gemini'],
+  desc:'針對單元重點產生十張可抽問的短問題卡，附參考答案與追問，適合課堂複習。',
+  fields:[{key:'unit',type:'text',label:'單元主題',ph:'例：七年級數學 一元一次方程式'},{key:'points',type:'textarea',label:'本單元重點或常見迷思',ph:'例：移項變號、等號兩邊同時運算'},{key:'level',type:'text',label:'學生程度',ph:'例：中等，約三分之一需要補強'}],
+  prompt:v=>`請為單元「${v.unit}」設計十張一分鐘抽問卡。
+單元重點與迷思：${v.points}
+學生程度：${v.level}
+
+每張卡包含：問題（一句話可答完）、參考答案、答錯時的一個追問。難度由易到難，其中至少三張針對迷思概念。
+規則：問題必須能由上述重點回答，不得出超出範圍的內容；若有不確定的答案請標示「請教師確認」。` }
+,{ id:'daily-20261222-share-card', ico:'📝', title:'顧客見證改寫成社群圖卡文字（需經本人同意）', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把顧客給的真實回饋整理成圖卡短句，不誇大、不改變原意，並提醒取得同意。',
+  fields:[{key:'feedback',type:'textarea',label:'顧客原始回饋',ph:'例：用了兩週覺得早上比較好起床，包裝也很可愛'},{key:'product',type:'text',label:'商品或服務',ph:'例：手作香氛蠟燭'},{key:'brand',type:'text',label:'品牌語氣',ph:'例：溫暖、生活感'}],
+  prompt:v=>`商品或服務：${v.product}。品牌語氣：${v.brand}。
+顧客原始回饋：${v.feedback}
+
+請整理成三種社群圖卡文字：(1) 一句話引言版 (2) 三行條列版 (3) 問答版。保留顧客原意，不新增功效或數字，不使用「最」「第一」「保證」等字眼。
+最後提醒我：刊登前需取得顧客同意，並可選擇匿名；若原始回饋含醫療或功效宣稱，請標示並建議刪除。` }
+,{ id:'daily-20261222-ad-budget', ico:'💰', title:'廣告文案：依預算區間改寫三種規模版本', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'同一檔活動依小預算、中預算、大預算改寫投放文案，說明各版本的取捨。',
+  fields:[{key:'offer',type:'textarea',label:'活動與賣點',ph:'例：冬季暖手茶組合，第二件 85 折，到 1/10'},{key:'audience',type:'text',label:'目標受眾',ph:'例：25–40 歲台北上班族女性'},{key:'channels',type:'text',label:'可用平台',ph:'例：IG、LINE、Google 搜尋'}],
+  prompt:v=>`活動與賣點：${v.offer}
+目標受眾：${v.audience}
+可用平台：${v.channels}
+
+請寫三個版本：小預算（單一平台、單一訊息）、中預算（兩平台、兩種角度）、大預算（多平台、A/B 測試素材）。每版附文案、建議測試的一個變數、以及取捨說明。
+規則：不誇大、不保證成效；不得捏造數據或顧客見證；價格與日期只使用我提供的。` }
+,{ id:'daily-20261222-peer-sim', ico:'🧪', title:'研究計畫模擬口試：由三種角色提問（中文）', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'模擬方法專家、領域專家與外行讀者三種角色，針對研究計畫提出提問，協助事前準備。',
+  fields:[{key:'plan',type:'textarea',label:'研究計畫摘要',ph:'例：以 120 位大學生為對象，探討睡眠與專注力的關聯，採問卷加實驗'},{key:'stage',type:'text',label:'報告情境',ph:'例：碩士論文計畫口試'},{key:'worry',type:'text',label:'最擔心的部分',ph:'例：樣本代表性與測量工具'}],
+  prompt:v=>`報告情境：${v.stage}。最擔心的部分：${v.worry}
+研究計畫摘要：${v.plan}
+
+請分別扮演「方法專家」「領域專家」「外行讀者」，各提出四個可能的提問，並為每題標示：此問題在檢查什麼、我可以準備的回應方向（只寫思考方向，不替我編造文獻或數據）。
+規則：不得捏造文獻、作者、DOI、數據或引文；資訊不足時請反問我。涉及倫理審查、統計方法或受試者資料的部分，請與指導教授、統計專家或倫理審查單位確認。` }
 ];
