@@ -1579,5 +1579,58 @@ Structure: one-line purpose, progress bullets, numbered questions, specific requ
 研究計畫摘要：${v.plan}
 
 請分別扮演「方法專家」「領域專家」「外行讀者」，各提出四個可能的提問，並為每題標示：此問題在檢查什麼、我可以準備的回應方向（只寫思考方向，不替我編造文獻或數據）。
-規則：不得捏造文獻、作者、DOI、數據或引文；資訊不足時請反問我。涉及倫理審查、統計方法或受試者資料的部分，請與指導教授、統計專家或倫理審查單位確認。` }
+規則：不得捏造文獻、作者、DOI、數據或引文；資訊不足時請反問我。涉及倫理審查、統計方法或受試者資料的部分，請與指導教授、統計專家或倫理審查單位確認。` },
+/* ===== daily 2026-12-23 ===== */
+{ id:'daily-20261223-winter-camp', ico:'⛺', title:'寒假營隊／輔導課家長說明單（日程、安全、聯絡）', cat:'parentcomm', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把寒假營隊或輔導課的零碎資訊，整理成家長一看就懂的說明單。',
+  fields:[{key:'name',type:'text',label:'活動名稱',ph:'例：寒假數學加強班'},{key:'info',type:'textarea',label:'日期、時間、地點、費用、攜帶物品',ph:'例：1/20–1/24 9:00–12:00，教室 301…'},{key:'safe',type:'textarea',label:'安全與接送規定',ph:'例：請家長於校門口接送，病假須通知'}],
+  prompt:v=>`請以繁體中文（台灣用語），為「${v.name}」寫一份給家長的說明單。
+活動資訊：${v.info}
+安全與接送規定：${v.safe}
+
+格式：1) 一句話活動目的；2) 日程表（條列）；3) 攜帶物品清單；4) 安全與接送須知；5) 請假與聯絡方式（缺少的資訊請標示【待補】，不要自行猜測）。語氣親切簡潔，總長不超過 400 字，最後附上可讓家長回條確認的一行。` },
+{ id:'daily-20261223-ai-checkpoints', ico:'🧭', title:'學生使用 AI 的三個檢查點（作業說明用語）', cat:'teach', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'替作業寫出清楚的 AI 使用規則：可做什麼、須揭露什麼、何時要自己完成。',
+  fields:[{key:'task',type:'text',label:'作業名稱與目標',ph:'例：國二自然科學探究報告'},{key:'allow',type:'textarea',label:'你允許 AI 協助的環節',ph:'例：查名詞解釋、檢查語句通順'},{key:'must',type:'textarea',label:'必須由學生自己完成的環節',ph:'例：實驗設計、結論'}],
+  prompt:v=>`請以繁體中文（台灣用語），為作業「${v.task}」撰寫給學生的「AI 使用說明」。
+允許 AI 協助：${v.allow}
+必須自己完成：${v.must}
+
+請整理成三個檢查點：①開始前（我可以問 AI 什麼）②進行中（哪些內容不能直接採用）③繳交時（如何揭露使用過程，附一句可填寫的揭露範本）。語氣是引導而非威嚇，使用國中生能理解的字詞，並附 3 個學生可能的疑問與簡短回答。` },
+{ id:'daily-20261223-product-story', ico:'📖', title:'商品故事短文：從一個小細節寫出品牌溫度', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'用一個真實的製作細節，寫出三種長度的商品故事，避免空泛形容詞。',
+  fields:[{key:'prod',type:'text',label:'商品名稱',ph:'例：手作柚子茶'},{key:'detail',type:'textarea',label:'真實的製作細節或小故事',ph:'例：每年冬天跟外婆一起剝柚皮，要曬三天'},{key:'who',type:'text',label:'目標客人',ph:'例：想送長輩伴手禮的上班族'}],
+  prompt:v=>`請以繁體中文（台灣用語）為「${v.prod}」寫商品故事。
+真實細節（只能依此發揮，不可新增我沒提供的事實）：${v.detail}
+目標客人：${v.who}
+
+請輸出：A) 30 字內一句版 B) 100 字短文版 C) 250 字完整版。規則：避免「頂級、極致、最好」等空泛或誇大詞，不做功效保證；如細節不足，請在結尾列出 3 個我可以補充的問題。` },
+{ id:'daily-20261223-ad-nopromo', ico:'🎯', title:'廣告文案：不降價也能成交的三種價值切角', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'年末不想打折時，改從省時、安心、送禮體面三個角度寫廣告短文案。',
+  fields:[{key:'prod',type:'text',label:'商品或服務',ph:'例：手沖咖啡濾掛禮盒'},{key:'fact',type:'textarea',label:'可證實的賣點（只寫真實的）',ph:'例：獨立包裝、可常溫保存三個月、可附手寫卡'},{key:'ch',type:'text',label:'投放平台',ph:'例：Instagram 貼文'}],
+  prompt:v=>`請以繁體中文（台灣用語）為「${v.prod}」寫不靠折扣的廣告文案，平台：${v.ch}。
+可使用的真實賣點：${v.fact}
+
+請分別以「省時」「安心」「送禮體面」三個切角，各寫兩則（標題 15 字內＋內文 60 字內＋行動呼籲）。規則：只能使用我提供的賣點，不得捏造評價、數據或限時限量；避免誇大保證，並在最後標出每則文案各自對應的賣點依據。` },
+{ id:'daily-20261223-rq-narrow', ico:'🔍', title:'研究問題收斂器（中文）：從大題目縮到可執行的問題', cat:'research', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'把過寬的研究題目，逐步縮成可操作、可回答的研究問題與可行性檢查。',
+  fields:[{key:'topic',type:'text',label:'目前的研究主題',ph:'例：社群媒體對青少年的影響'},{key:'limit',type:'textarea',label:'可用資源與限制',ph:'例：一學期、可接觸一所高中、無經費'},{key:'field',type:'text',label:'學科領域與方法偏好',ph:'例：教育心理學、問卷法'}],
+  prompt:v=>`你是研究方法的指導助理。請用繁體中文協助我收斂研究問題。
+主題：${v.topic}
+資源與限制：${v.limit}
+領域與方法偏好：${v.field}
+
+步驟：1) 先指出此主題過寬之處；2) 以對象、變項、情境、時間四個維度提出三個收斂後的研究問題；3) 為每個問題做可行性檢查（資料取得、時程、倫理）；4) 列出我下一步應向指導教授確認的三件事。
+規則：不得捏造文獻、作者、DOI、數據或引文；資訊不足時請先反問我。涉及受試者與倫理審查的部分，請與指導教授及倫理審查單位確認。` },
+{ id:'daily-20261223-abstract-edit', ico:'✂️', title:'Abstract Tightening Coach（摘要精簡教練）', cat:'acadwrite', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'針對你自己寫的英文摘要，找出冗詞與缺漏，只給修改建議與理由，不改動研究內容。',
+  fields:[{key:'abs',type:'textarea',label:'你的英文摘要草稿',ph:'貼上你自己寫的摘要'},{key:'limit',type:'text',label:'字數上限',ph:'例：250 words'},{key:'venue',type:'text',label:'投稿期刊或研討會（選填）',ph:'例：教育科技類期刊'}],
+  prompt:v=>`You are an academic writing coach. Review my own abstract draft and help me tighten it. Do not add new findings.
+Word limit: ${v.limit}
+Target venue: ${v.venue}
+Draft:
+${v.abs}
+
+Tasks: (1) Mark which of Background / Aim / Method / Result / Conclusion are missing or vague; (2) list wordy phrases with shorter alternatives; (3) give one revised version within the limit, keeping all facts exactly as in my draft; (4) list anything I must confirm with data (e.g. missing numbers) as [MISSING], never invent it.
+Rules: Do not fabricate references, authors, DOIs, data or citations; if information is insufficient, ask me. Explanations in Traditional Chinese. Remind me to check the venue's AI-use policy and with my advisor before submission.` }
 ];
