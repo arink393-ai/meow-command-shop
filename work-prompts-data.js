@@ -1632,5 +1632,56 @@ Draft:
 ${v.abs}
 
 Tasks: (1) Mark which of Background / Aim / Method / Result / Conclusion are missing or vague; (2) list wordy phrases with shorter alternatives; (3) give one revised version within the limit, keeping all facts exactly as in my draft; (4) list anything I must confirm with data (e.g. missing numbers) as [MISSING], never invent it.
-Rules: Do not fabricate references, authors, DOIs, data or citations; if information is insufficient, ask me. Explanations in Traditional Chinese. Remind me to check the venue's AI-use policy and with my advisor before submission.` }
+Rules: Do not fabricate references, authors, DOIs, data or citations; if information is insufficient, ask me. Explanations in Traditional Chinese. Remind me to check the venue's AI-use policy and with my advisor before submission.` },
+/* ===== daily 2026-12-24 ===== */
+{ id:'daily-20261224-xmas-class', ico:'🎄', title:'聖誕週低壓力課堂活動設計（不放棄學習目標）', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'節慶週學生心浮氣躁時，把學習目標包進一個 20 分鐘的小活動。',
+  fields:[{key:'grade',type:'text',label:'年級與科目',ph:'例：國二英文'},{key:'goal',type:'text',label:'本週學習目標',ph:'例：能用現在完成式說出三件今年做過的事'},{key:'mins',type:'text',label:'可用時間',ph:'例：20 分鐘'}],
+  prompt:v=>`你是台灣中小學資深教師。請為「${v.grade}」設計一個節慶週課堂活動，學習目標是：${v.goal}。可用時間：${v.mins}。
+要求：1) 活動要有節慶氛圍，但每個步驟都對應學習目標；2) 列出準備物品（以教室現有物品為主）、步驟與時間分配；3) 提供一個 2 分鐘的收尾檢核，確認目標達成；4) 補一個「學生太興奮時」的備案；5) 不涉及宗教信仰立場，尊重不同家庭背景。用繁體中文台灣用語，條列呈現。` },
+{ id:'daily-20261224-peer-explain', ico:'🧑‍🏫', title:'學生互教任務設計：讓學生輪流當小老師', cat:'teach', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'設計「兩人一組互相講解」的流程與評量表，讓講的人也真的學到。',
+  fields:[{key:'topic',type:'text',label:'要互教的單元',ph:'例：國一數學 一元一次方程式移項'},{key:'size',type:'text',label:'班級人數與時間',ph:'例：28 人、15 分鐘'}],
+  prompt:v=>`請為台灣教室設計「學生互教」活動。單元：${v.topic}。班級人數與時間：${v.size}。
+請提供：1) 分組與角色輪替方式；2) 給「小老師」的三步講解架構；3) 給「聽的人」的三個必問問題；4) 一張 4 項的互評檢核表（含具體行為描述）；5) 老師巡堂時可聽的三個警訊（代表學生其實沒懂）。語氣友善，繁體中文台灣用語。` },
+{ id:'daily-20261224-xmas-promo', ico:'🎁', title:'聖誕最後衝刺貼文：三種語氣各一則（含出貨時限提醒）', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'聖誕前夕的小店貼文，誠實標示出貨截止時間，不製造焦慮。',
+  fields:[{key:'shop',type:'text',label:'店家與商品',ph:'例：手作蠟燭小店、聖誕香氛禮盒'},{key:'deadline',type:'text',label:'出貨或取貨截止時間',ph:'例：12/24 18:00 前下單、當日自取'},{key:'point',type:'textarea',label:'真實賣點與限制',ph:'例：手工小量、每款限 10 組、不提供包裝代寄'}],
+  prompt:v=>`你是台灣小店的社群文案編輯。店家與商品：${v.shop}。截止時間：${v.deadline}。真實賣點與限制：${v.point}。
+請寫三則 Threads／IG 貼文，語氣各一：溫暖型、輕鬆幽默型、簡潔資訊型。每則 80 字內，明確寫出截止時間與限制，不得編造庫存、折扣或功效，不用「最後機會」「錯過再等一年」等製造焦慮的字眼。最後附一句留言引導。繁體中文台灣用語。` },
+{ id:'daily-20261224-new-year-offer', ico:'🧧', title:'新年開工公告：營業時間、預購與訂位說明', cat:'copy', type:'ai', price:0, perUse:8, models:['chatgpt','claude','gemini'],
+  desc:'把休假與開工資訊寫得清楚，客人一看就懂，減少重複詢問。',
+  fields:[{key:'shop',type:'text',label:'店家名稱與類型',ph:'例：巷口小烘焙'},{key:'dates',type:'text',label:'休假與開工日期',ph:'例：2/14–2/20 休息，2/21 開工'},{key:'extra',type:'textarea',label:'預購或訂位規則',ph:'例：年節禮盒 1/20 前 LINE 預訂，取貨日 2/10–2/13'}],
+  prompt:v=>`請為「${v.shop}」寫一則新年營業公告。休假與開工：${v.dates}。預購或訂位規則：${v.extra}。
+格式：標題一行、重點條列（日期、規則、聯絡方式提醒）、一句溫暖的感謝。附 LINE 版（80 字內）與 Threads 版各一。日期請原樣呈現，不得自行推算或新增資訊；缺少的資訊請用【待補】標示。繁體中文台灣用語。` },
+{ id:'daily-20261224-ad-seasonal-fear', ico:'📣', title:'廣告文案：把顧客的「怕麻煩」寫成安心承諾', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'針對顧客最怕的麻煩（退換、安裝、等待）寫出具體安心做法，不誇大。',
+  fields:[{key:'product',type:'text',label:'商品或服務',ph:'例：居家清潔到府服務'},{key:'worry',type:'text',label:'顧客最怕的麻煩',ph:'例：怕約不到時間、怕清潔後不滿意'},{key:'proof',type:'textarea',label:'你實際做得到的安心做法',ph:'例：可預約週末、48 小時內不滿意可免費複查'}],
+  prompt:v=>`請為「${v.product}」寫三版廣告文案（標題＋兩行內文＋行動呼籲）。顧客最怕：${v.worry}。我們實際做得到的做法：${v.proof}。
+規則：只能使用我提供的做法，不得捏造保證、數據或評價；不用「100%」「最強」等絕對詞。三版角度：具體流程型、情境故事型、直接承諾型。繁體中文台灣用語。` },
+{ id:'daily-20261224-ad-retarget', ico:'🔁', title:'廣告文案：再行銷（看過沒買）三階段文案', cat:'copy', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'針對看過商品但沒下單的人，設計 3 天、7 天、14 天不同的提醒文案。',
+  fields:[{key:'product',type:'text',label:'商品與價格帶',ph:'例：手沖咖啡入門組 NT$980'},{key:'reason',type:'textarea',label:'客人可能猶豫的原因',ph:'例：不確定適不適合新手、運費疑慮'},{key:'channel',type:'text',label:'投放平台',ph:'例：Meta 廣告、LINE 推播'}],
+  prompt:v=>`請為「${v.product}」設計再行銷文案，平台：${v.channel}。客人可能猶豫的原因：${v.reason}。
+請分三階段：第 3 天（解答疑慮）、第 7 天（提供使用情境或評價引導，不得捏造評價）、第 14 天（誠實提醒，不假造限量或倒數）。每階段給主文 60 字內、標題 15 字內與 CTA。最後提醒我不要對同一人過度頻繁曝光。繁體中文台灣用語。` },
+{ id:'daily-20261224-journal-fit', ico:'📰', title:'Journal Scope & Policy Fit Check（投稿期刊適配與政策檢查）', cat:'acadwrite', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'比對稿件與期刊徵稿範圍、字數與 AI 使用政策，列出需要確認的項目。',
+  fields:[{key:'abstract',type:'textarea',label:'你的摘要（英文或中文）',ph:'貼上摘要'},{key:'scope',type:'textarea',label:'期刊 Aims & Scope 與投稿須知（自行貼上官網文字）',ph:'貼上官方原文'},{key:'journal',type:'text',label:'期刊名稱',ph:'例：Journal of Educational Technology'}],
+  prompt:v=>`You are a careful academic publishing advisor. Compare my manuscript abstract with the journal's official scope and author guidelines that I pasted. Journal: ${v.journal}.
+Abstract:
+${v.abstract}
+
+Official scope and guidelines (pasted by me):
+${v.scope}
+
+Tasks: 1) Rate fit (high/medium/low) with evidence quoted only from the pasted text. 2) List requirements I must verify (word limit, structure, reporting guidelines, AI-use disclosure, data availability). 3) Suggest what to adjust in framing.
+Rules: Do not invent journal policies, impact factors or acceptance rates; if something is not in the pasted text, mark it "NOT FOUND - check the journal website". Do not write the paper for me. Explanations in Traditional Chinese. Remind me to confirm with my advisor and the journal's latest policy before submitting.` },
+{ id:'daily-20261224-survey-pretest', ico:'📋', title:'問卷題目試測檢查（中文）：模糊、雙重、引導題偵測', cat:'research', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'逐題檢查問卷是否有雙重問題、引導語、選項重疊等常見問題。',
+  fields:[{key:'purpose',type:'text',label:'研究目的與受訪對象',ph:'例：了解大學生使用 AI 輔助學習的頻率與態度'},{key:'items',type:'textarea',label:'問卷題目（逐題貼上）',ph:'1. …\n2. …'}],
+  prompt:v=>`你是問卷設計顧問。研究目的與受訪對象：${v.purpose}。
+以下是我的問卷題目：
+${v.items}
+
+請逐題檢查：是否為雙重問題、引導性、用詞模糊、選項重疊或不完整、受訪者可能無法回答。輸出表格（題號／問題類型／原因／修改建議）。只針對我提供的題目給意見，不要捏造量表來源或信效度數據；若建議引用既有量表，請只說「建議查找相關量表」，不要編造文獻。提醒我：正式施測前請與指導教授或統計專家確認，涉及受試者者須依規定送倫理審查單位確認。繁體中文台灣用語。` }
 ];
