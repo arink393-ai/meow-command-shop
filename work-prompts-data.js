@@ -1683,5 +1683,47 @@ Rules: Do not invent journal policies, impact factors or acceptance rates; if so
 以下是我的問卷題目：
 ${v.items}
 
-請逐題檢查：是否為雙重問題、引導性、用詞模糊、選項重疊或不完整、受訪者可能無法回答。輸出表格（題號／問題類型／原因／修改建議）。只針對我提供的題目給意見，不要捏造量表來源或信效度數據；若建議引用既有量表，請只說「建議查找相關量表」，不要編造文獻。提醒我：正式施測前請與指導教授或統計專家確認，涉及受試者者須依規定送倫理審查單位確認。繁體中文台灣用語。` }
+請逐題檢查：是否為雙重問題、引導性、用詞模糊、選項重疊或不完整、受訪者可能無法回答。輸出表格（題號／問題類型／原因／修改建議）。只針對我提供的題目給意見，不要捏造量表來源或信效度數據；若建議引用既有量表，請只說「建議查找相關量表」，不要編造文獻。提醒我：正式施測前請與指導教授或統計專家確認，涉及受試者者須依規定送倫理審查單位確認。繁體中文台灣用語。` },
+/* ===== daily 2026-12-25 ===== */
+{ id:'daily-20261225-winter-break', ico:'🎄', title:'寒假學習計畫與作業提醒（給學生與家長，不增加壓力）', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'依年級與寒假天數，產出彈性、低壓力的每日小任務與家長提醒。',
+  fields:[{key:'grade',type:'text',label:'年級與科目',ph:'例：國小五年級 國語、數學'},{key:'days',type:'text',label:'寒假天數與必交作業',ph:'例：24 天；數學練習本 20 頁、閱讀心得 1 篇'},{key:'tone',type:'text',label:'語氣偏好',ph:'例：溫和鼓勵、簡短'}],
+  prompt:v=>`你是熟悉台灣教學現場的導師。請為「${v.grade}」設計寒假學習計畫。寒假天數與必交作業：${v.days}。語氣：${v.tone}。
+請輸出：1) 一張以週為單位的彈性計畫表（每天不超過 20 分鐘，保留休息日與過年空白日）；2) 三個可選的生活化延伸任務（不需購買材料）；3) 給家長的一段 LINE 說明（說明目標、如何陪伴、不需要逐日檢查）；4) 開學前一週的收心小提醒。不要使用恐嚇或比較的語氣，不要假設家長有時間全程陪讀。` },
+{ id:'daily-20261225-oral-check', ico:'🗣️', title:'口語表達評量：一分鐘說話任務與評分量表', cat:'assessment', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'設計一分鐘口語任務題目、簡易評分量表與給學生的回饋句。',
+  fields:[{key:'topic',type:'text',label:'單元主題',ph:'例：介紹我的社區'},{key:'level',type:'text',label:'年級／程度',ph:'例：國中七年級'},{key:'focus',type:'text',label:'評量重點',ph:'例：內容完整、聲音清楚、有條理'}],
+  prompt:v=>`請為「${v.level}」學生設計一份口語表達評量，單元主題：${v.topic}；評量重點：${v.focus}。
+輸出：1) 三個難度不同的一分鐘說話題目；2) 一份三級（待加強／達成／優秀）評分量表，每個向度用學生看得懂的行為描述；3) 每個向度各兩句可直接使用的回饋語（先肯定、再給一個具體改進方向）；4) 一個全班可同時進行的低壓力練習方式（如兩人互說）。避免評論口音或外貌，只評表達行為。` },
+{ id:'daily-20261225-newyear-promo', ico:'🧧', title:'跨年到開春檔期文案串：三階段預熱到收單', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'把跨年、小年夜、開春三個節點串成一套貼文與 LINE 訊息。',
+  fields:[{key:'shop',type:'text',label:'店家與商品',ph:'例：手作茶包小店，主打花草茶禮盒'},{key:'offer',type:'text',label:'活動內容與期限',ph:'例：1/1–1/10 禮盒第二件 9 折'},{key:'cta',type:'text',label:'下單方式',ph:'例：LINE 官方帳號私訊'}],
+  prompt:v=>`你是台灣小店的文案編輯。店家與商品：${v.shop}。活動：${v.offer}。下單方式：${v.cta}。
+請寫三階段文案：預熱（跨年前）、主打（元旦到小年夜前）、收單（截止前 48 小時）。每階段給 IG／FB 貼文一則（含 3 個 hashtag）與 LINE 訊息一則（60 字內）。條件需清楚寫出，不要誇大療效或使用「最」「第一」等無法證實的字眼，不要捏造評價或銷量。結尾列出需要我再確認的資訊。` },
+{ id:'daily-20261225-ad-objection-faq', ico:'📣', title:'廣告落地頁前的三個顧慮：用一句話化解並附證據欄', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'整理潛在顧客最常見的三個疑慮，各寫一句回應並標出需要補哪種證據。',
+  fields:[{key:'product',type:'text',label:'商品或服務',ph:'例：一對一線上英文家教'},{key:'audience',type:'text',label:'目標客群',ph:'例：30 歲上班族'},{key:'facts',type:'textarea',label:'我能提供的真實資訊',ph:'例：試上一堂免費；教師有教學證書；可隨時退費'}],
+  prompt:v=>`商品或服務：${v.product}。目標客群：${v.audience}。我能提供的真實資訊：
+${v.facts}
+
+請列出此客群購買前最可能有的三個顧慮，各寫：1) 顧慮原話（顧客口吻）；2) 一句不超過 25 字的化解文案，只能依據我提供的資訊；3) 若要更有說服力，我還需要補哪一種證據（例如試用、退費條款、學員回饋，需為真實取得）。不得捏造數字、評價或保證成效，資訊不足請直接標示「需補資料」。` },
+{ id:'daily-20261225-stats-plan', ico:'📊', title:'統計分析計畫草稿（中文）：由研究問題對應分析方法', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'依研究問題與變項類型，列出可考慮的分析方法、前提檢查與報告重點。',
+  fields:[{key:'rq',type:'textarea',label:'研究問題與假設',ph:'例：每週使用 AI 輔助學習時數是否與期末成績有關？'},{key:'vars',type:'textarea',label:'變項與測量尺度',ph:'例：自變項：時數（連續）；依變項：成績（連續）；控制：年級（類別）'},{key:'n',type:'text',label:'樣本數與抽樣方式',ph:'例：N=180，便利抽樣'}],
+  prompt:v=>`你是研究方法顧問。研究問題與假設：${v.rq}
+變項與測量尺度：${v.vars}
+樣本：${v.n}
+
+請提出統計分析計畫草稿：1) 每個研究問題對應的候選方法與選擇理由；2) 各方法的前提假設與檢查方式；3) 樣本數是否可能不足的風險（只說明考量，不要編造檢定力數值）；4) 結果報告時應呈現的項目（效果量、信賴區間等）。不得捏造文獻、數據或引文；資訊不足請標示缺漏並反問我。提醒：正式分析前請與指導教授或統計專家確認，涉及受試者資料須依規定送倫理審查單位確認。` },
+{ id:'daily-20261225-rebuttal-tone', ico:'✉️', title:'Reviewer Response Tone Check（回覆審查人語氣檢查）', cat:'acadwrite', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'檢查回覆審查意見的草稿是否過於防衛或含糊，並提供英文改寫建議。',
+  fields:[{key:'comment',type:'textarea',label:'審查人意見（原文）',ph:'Reviewer 2: The sample size is too small to support…'},{key:'draft',type:'textarea',label:'我的回覆草稿',ph:'We thank the reviewer. However, we believe…'}],
+  prompt:v=>`You are an academic writing coach. Below is a reviewer comment and my draft response.
+Reviewer comment:
+${v.comment}
+
+My draft response:
+${v.draft}
+
+Task: (1) Identify defensive, dismissive or vague phrases; (2) check whether each point of the comment is actually answered, and list anything unanswered; (3) suggest a more professional rewrite of my wording while keeping my original claims and facts unchanged. Do NOT invent new data, analyses, citations, page numbers or results; if my draft claims a revision, mark "needs author to confirm the change was made". Explanations in Traditional Chinese, rewritten sentences in English. Remind me to confirm with my advisor or co-authors before submitting.` }
 ];
