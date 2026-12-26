@@ -1725,5 +1725,61 @@ ${v.comment}
 My draft response:
 ${v.draft}
 
-Task: (1) Identify defensive, dismissive or vague phrases; (2) check whether each point of the comment is actually answered, and list anything unanswered; (3) suggest a more professional rewrite of my wording while keeping my original claims and facts unchanged. Do NOT invent new data, analyses, citations, page numbers or results; if my draft claims a revision, mark "needs author to confirm the change was made". Explanations in Traditional Chinese, rewritten sentences in English. Remind me to confirm with my advisor or co-authors before submitting.` }
+Task: (1) Identify defensive, dismissive or vague phrases; (2) check whether each point of the comment is actually answered, and list anything unanswered; (3) suggest a more professional rewrite of my wording while keeping my original claims and facts unchanged. Do NOT invent new data, analyses, citations, page numbers or results; if my draft claims a revision, mark "needs author to confirm the change was made". Explanations in Traditional Chinese, rewritten sentences in English. Remind me to confirm with my advisor or co-authors before submitting.` },
+/* ===== daily 2026-12-26 ===== */
+{ id:'daily-20261226-misconception', ico:'🧩', title:'學生迷思概念預測與前測題設計', cat:'teach', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'上課前先預測學生常見的錯誤想法，並設計幾題能把迷思抓出來的前測題。',
+  fields:[{key:'topic',type:'text',label:'單元主題',ph:'例：國中理化「浮力」'},{key:'grade',type:'text',label:'年級',ph:'例：國二'},{key:'known',type:'textarea',label:'你已觀察到的學生錯誤（可留空）',ph:'例：學生以為重的東西一定會沉'}],
+  prompt:v=>`你是有經驗的教學設計顧問。請針對「${v.topic}」（${v.grade}）：
+1. 列出 5 個學生常見的迷思概念，每個說明「學生怎麼想」「為什麼會這樣想」「正確概念一句話」。
+2. 參考我已觀察到的錯誤：${v.known}（若空白就略過）。
+3. 設計 4 題前測選擇題，每個錯誤選項要對應一個迷思，並標註對應哪一個。
+4. 最後給一個 3 分鐘的課堂小活動，讓學生自己發現原本想法有問題。
+注意：不確定的科學或學科事實請標示「需教師再確認」，不要編造研究或數據。` },
+{ id:'daily-20261226-open-class', ico:'🔎', title:'公開授課前的教案自我檢視（三個提問）', cat:'teach', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'公開授課或觀課前，用提問方式檢查教案的目標、活動與評量是否對齊。',
+  fields:[{key:'plan',type:'textarea',label:'教案重點（目標、活動、評量）',ph:'貼上你的教案摘要'},{key:'focus',type:'text',label:'希望觀課者看的重點',ph:'例：小組討論的參與度'}],
+  prompt:v=>`請當我的同儕備課夥伴，不要直接改寫，而是用提問方式檢視下列教案。
+
+教案摘要：
+${v.plan}
+
+觀課重點：${v.focus}
+
+請輸出：(1) 目標、活動、評量三者是否對齊，指出落差；(2) 針對觀課重點，建議 3 個可被觀察的具體行為指標；(3) 5 個我該先問自己的問題；(4) 可能出狀況的 3 個時間點與備案。語氣友善務實，不要誇獎式空話。` },
+{ id:'daily-20261226-lottery-rules', ico:'🎁', title:'年終抽獎活動規則公告（清楚、不踩雷）', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'小店辦抽獎時，寫出條列清楚的參加方式、期限與注意事項。',
+  fields:[{key:'shop',type:'text',label:'店名／品牌',ph:'例：森森手作'},{key:'prize',type:'text',label:'獎品與名額',ph:'例：禮盒 3 名'},{key:'how',type:'textarea',label:'參加方式',ph:'例：追蹤帳號並留言分享心得'},{key:'period',type:'text',label:'活動期間與公布方式',ph:'例：12/28–1/3，1/5 於限動公布'}],
+  prompt:v=>`請為「${v.shop}」撰寫一則抽獎活動公告，繁體中文台灣用語，語氣親切不誇張。
+獎品與名額：${v.prize}
+參加方式：${v.how}
+期間與公布：${v.period}
+格式：吸睛標題一行、活動重點條列、參加步驟編號、注意事項（得獎者聯絡期限、寄送範圍、未回覆視同放棄、主辦方保留調整權利）。
+不要寫「保證中獎」「人人有獎」等字眼；缺少的資訊請用【待補】標示，不要自行編造。提醒我：實際規則請依相關法規與平台政策確認，僅供參考，必要時洽專業人士。` },
+{ id:'daily-20261226-complaint-reply', ico:'💬', title:'年節出貨延遲客訴回覆（先接住、再給方案）', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'客人抱怨年前出貨太慢時，寫出誠懇不推責任又能收尾的回覆。',
+  fields:[{key:'msg',type:'textarea',label:'客人訊息',ph:'貼上客人原話'},{key:'fact',type:'textarea',label:'實際狀況（只寫真的）',ph:'例：物流爆量，預計 1/3 到貨'},{key:'offer',type:'text',label:'你能提供的補償',ph:'例：免運券、可免費取消'}],
+  prompt:v=>`請幫我回覆客人的抱怨，繁體中文，口吻誠懇、簡短。
+客人訊息：${v.msg}
+實際狀況：${v.fact}
+可提供補償：${v.offer}
+結構：1) 先承認感受並道歉（不找藉口）；2) 用兩句說明實際狀況；3) 具體方案與時間點；4) 結尾邀請客人回覆選擇。給我兩種版本（LINE 簡短版、Email 完整版）。不得承諾我沒列出的補償或日期，不確定處用【待確認】標示。` },
+{ id:'daily-20261226-consent-plain', ico:'📝', title:'研究知情同意書白話改寫（中文）', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'把艱澀的同意書草稿改成受試者看得懂的白話，並檢查是否漏掉必要項目。',
+  fields:[{key:'draft',type:'textarea',label:'同意書草稿',ph:'貼上草稿（勿貼真實受試者個資）'},{key:'who',type:'text',label:'受試者族群',ph:'例：國中生家長、社區長者'}],
+  prompt:v=>`請協助把以下知情同意書改成白話，讀者是：${v.who}。
+
+草稿：
+${v.draft}
+
+請輸出：(1) 白話改寫版（短句、避免術語，術語第一次出現時附簡單解釋）；(2) 檢查草稿是否缺少常見項目（研究目的、流程與時間、風險與不適、益處、自願參加與可隨時退出、資料保密與保存、聯絡窗口），缺漏處標示【缺漏】並提問，不要自行編造內容；(3) 容易被誤解的句子。
+提醒：此為語言協助，最終內容請與指導教授及倫理審查單位確認，不得取代正式審查。` },
+{ id:'daily-20261226-cover-letter', ico:'✉️', title:'Journal Cover Letter Drafter（期刊投稿信草稿）', cat:'acadwrite', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'用你提供的事實寫一封精簡的英文投稿信，不誇大貢獻。',
+  fields:[{key:'journal',type:'text',label:'投稿期刊',ph:'例：Journal of Educational Psychology'},{key:'title',type:'text',label:'論文標題',ph:'你的論文標題'},{key:'contrib',type:'textarea',label:'主要貢獻（你的實際發現）',ph:'2-3 點，只寫你有證據的'},{key:'decl',type:'textarea',label:'聲明事項',ph:'例：未重複投稿、無利益衝突、已取得倫理核准'}],
+  prompt:v=>`Draft a concise cover letter (under 250 words) to the editor of ${v.journal}.
+Manuscript title: ${v.title}
+Key contributions (use only these, do not exaggerate): ${v.contrib}
+Declarations: ${v.decl}
+Requirements: professional and modest tone; explain fit with the journal in one sentence using only what I provided, and mark [needs author to add journal-specific detail] if unsure; do NOT invent citations, data, reviewer names, or claims of novelty I did not state. Then give a Traditional Chinese checklist of items to confirm with co-authors and the journal's submission guidelines before sending.` }
 ];
