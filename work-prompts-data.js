@@ -1781,5 +1781,83 @@ ${v.draft}
 Manuscript title: ${v.title}
 Key contributions (use only these, do not exaggerate): ${v.contrib}
 Declarations: ${v.decl}
-Requirements: professional and modest tone; explain fit with the journal in one sentence using only what I provided, and mark [needs author to add journal-specific detail] if unsure; do NOT invent citations, data, reviewer names, or claims of novelty I did not state. Then give a Traditional Chinese checklist of items to confirm with co-authors and the journal's submission guidelines before sending.` }
+Requirements: professional and modest tone; explain fit with the journal in one sentence using only what I provided, and mark [needs author to add journal-specific detail] if unsure; do NOT invent citations, data, reviewer names, or claims of novelty I did not state. Then give a Traditional Chinese checklist of items to confirm with co-authors and the journal's submission guidelines before sending.` },
+/* ===== daily 2026-12-27 ===== */
+{ id:'daily-20261227-new-term-goals', ico:'🎯', title:'新學期班級目標共訂：把口號變成可觀察的行為', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'帶學生一起訂 3 個班級目標，並轉成「看得到的行為」與每週一句檢核語。',
+  fields:[{key:'grade',type:'text',label:'年級與班級特色',ph:'例：國小五年級，班上活潑、愛聊天'},{key:'issue',type:'textarea',label:'上學期最想改善的班級狀況',ph:'例：上課說話多、作業常遲交'},{key:'mins',type:'text',label:'討論可用時間',ph:'例：一節課 40 分鐘'}],
+  prompt:v=>`你是資深導師，請協助我設計「新學期班級目標共訂」活動。
+班級：${v.grade}
+想改善的狀況：${v.issue}
+可用時間：${v.mins}
+請輸出：
+1. 活動流程（含分鐘數）：讓學生先個人想、再小組討論、最後全班投票收斂成 3 個目標。
+2. 把常見的空泛口號（例如「要有禮貌」）示範改寫成「看得到的行為」，並針對上述狀況各給 2 個例子。
+3. 每個目標配一句每週可用的檢核語（學生自評用，口吻正向，不貼標籤）。
+4. 老師引導語與可能的學生反應提醒。
+語氣溫和，使用台灣教學現場用語。` },
+{ id:'daily-20261227-rubric-student', ico:'🧾', title:'評分規準學生版：把老師的規準翻成學生看得懂的話', cat:'assessment', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'把專業的評分規準改寫成學生友善版，附「我做到了嗎」自我檢核表。',
+  fields:[{key:'task',type:'text',label:'作業或任務名稱',ph:'例：國中自然科專題報告'},{key:'rubric',type:'textarea',label:'現有評分規準（貼上）',ph:'例：內容正確性 40%、條理 30%、圖表 20%、口語 10%'},{key:'level',type:'text',label:'學生程度',ph:'例：國中七年級'}],
+  prompt:v=>`請把以下評分規準改寫成學生看得懂的版本。
+任務：${v.task}
+學生程度：${v.level}
+原規準：
+${v.rubric}
+請輸出：
+1. 每個向度用一句「我要做到…」的白話說明，並附一個好與不夠好的對照例子。
+2. 一份「我做到了嗎」自我檢核表（勾選式，8 項以內）。
+3. 三個學生最常見的誤解與提醒。
+不要改變原規準的配分與標準，只改語言；如原規準有模糊處請列出供我確認。` },
+{ id:'daily-20261227-brand-voice', ico:'🗣️', title:'品牌語氣說明書：從三則舊貼文歸納出你的說話方式', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'貼上過去三則貼文，歸納語氣特徵、常用與禁用詞，之後寫文案可直接套用。',
+  fields:[{key:'brand',type:'text',label:'品牌或店名與產業',ph:'例：巷口手作烘焙坊'},{key:'posts',type:'textarea',label:'三則過去貼文（貼上）',ph:'貼上你覺得最像自己的貼文'},{key:'avoid',type:'text',label:'不想要的感覺',ph:'例：太油腔滑調、太制式'}],
+  prompt:v=>`請擔任品牌文案顧問，為「${v.brand}」整理一份品牌語氣說明書。
+以下是我覺得最像自己的貼文：
+${v.posts}
+我不想要的感覺：${v.avoid}
+請輸出：
+1. 語氣特徵 5 點（每點附從貼文中引用的短句佐證）。
+2. 常用詞與句型、建議避免的詞。
+3. 一段 80 字內的「語氣設定」可貼進任何 AI 對話開頭。
+4. 用此語氣改寫一則「新品上市」範例貼文，請用 [品名] 等括號留給我替換。
+只能依據我提供的貼文歸納，不要編造品牌故事或數據。` },
+{ id:'daily-20261227-ad-ab', ico:'🧪', title:'廣告文案：A/B 測試的兩組假設與文案成對產出', cat:'copy', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'每組文案先寫清楚「這組在測什麼」，方便廣告跑完後真的學到東西。',
+  fields:[{key:'product',type:'text',label:'商品與目標客群',ph:'例：露營折疊椅，25–40 歲新手露營族'},{key:'platform',type:'text',label:'投放版位',ph:'例：Facebook／Instagram 動態廣告'},{key:'goal',type:'text',label:'要測的目標',ph:'例：點擊率、加入購物車'}],
+  prompt:v=>`請為廣告 A/B 測試設計 3 組成對文案。
+商品與客群：${v.product}
+版位：${v.platform}
+測試目標：${v.goal}
+每一組請包含：
+- 假設（例如「強調輕量」比「強調價格」更能吸引新手）。
+- A 版與 B 版文案（只改一個變數，並標出改了什麼）。
+- 建議觀察的指標與大約要跑多久才有參考價值。
+禁止誇大保證與不實比較；不要編造數據或客戶評價。最後提醒我：實際成效以平台後台數據為準。` },
+{ id:'daily-20261227-lit-gap', ico:'🕳️', title:'文獻缺口驗證提問清單（中文）：我說的缺口真的存在嗎？', cat:'research', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'針對你自認的研究缺口，產出可自行查證的檢索策略與反證問題，不由 AI 斷言有沒有人做過。',
+  fields:[{key:'topic',type:'text',label:'研究主題',ph:'例：高中生使用生成式 AI 與寫作自我效能'},{key:'gap',type:'textarea',label:'你認為的缺口',ph:'例：缺少台灣高中生的縱貫性研究'},{key:'db',type:'text',label:'可使用的資料庫',ph:'例：Google Scholar、臺灣博碩士論文網、ERIC'}],
+  prompt:v=>`請協助我檢驗研究缺口的說法是否站得住腳。
+主題：${v.topic}
+我認為的缺口：${v.gap}
+可用資料庫：${v.db}
+請輸出：
+1. 把缺口拆成可查證的小命題。
+2. 每個資料庫的中英文檢索關鍵字組合（含同義詞與布林運算）。
+3. 「反證」清單：哪些類型的既有研究如果存在，會讓我的缺口不成立。
+4. 缺口的替代說法（例如樣本、方法、情境不同）。
+重要：不得捏造任何文獻、作者、DOI 或「已有人研究過」的斷言；你無法查資料庫，所以只提供檢索策略，資訊不足請反問。結果請與指導教授或館員確認。` },
+{ id:'daily-20261227-revision-map', ico:'🗺️', title:'Revision Map Builder（修改地圖：把審查意見轉成修改優先順序）', cat:'acadwrite', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'把審查意見分成必改、可辯護、需補資料三類，排出修改順序與工時。',
+  fields:[{key:'comments',type:'textarea',label:'審查意見（貼上）',ph:'貼上 Reviewer 1、2 的意見'},{key:'deadline',type:'text',label:'修改截止日與可用時間',ph:'例：三週後，每週約 6 小時'},{key:'ms',type:'text',label:'稿件簡述',ph:'例：混合方法研究，投稿教育心理期刊'}],
+  prompt:v=>`You are an academic editing coach. Build a revision map from the reviewer comments below.
+Manuscript: ${v.ms}
+Time available: ${v.deadline}
+Reviewer comments:
+${v.comments}
+Output (in Traditional Chinese labels, English where quoting comments):
+1. A table classifying each comment: must-fix / can respectfully rebut / needs new data or analysis / unclear (ask editor).
+2. Suggested order of work and estimated hours per item.
+3. Risks: comments that conflict with each other.
+Rules: do NOT invent data, citations or analysis results; if a comment is ambiguous, say so instead of guessing. Remind me to confirm statistical changes with a statistician or co-authors.` }
 ];
