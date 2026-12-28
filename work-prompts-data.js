@@ -1859,5 +1859,64 @@ Output (in Traditional Chinese labels, English where quoting comments):
 1. A table classifying each comment: must-fix / can respectfully rebut / needs new data or analysis / unclear (ask editor).
 2. Suggested order of work and estimated hours per item.
 3. Risks: comments that conflict with each other.
-Rules: do NOT invent data, citations or analysis results; if a comment is ambiguous, say so instead of guessing. Remind me to confirm statistical changes with a statistician or co-authors.` }
+Rules: do NOT invent data, citations or analysis results; if a comment is ambiguous, say so instead of guessing. Remind me to confirm statistical changes with a statistician or co-authors.` },
+/* ===== daily 2026-12-28 ===== */
+{ id:'daily-20261228-year-reflect', ico:'🪞', title:'學期末學生自我回顧單：從作品看見成長', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'依學期中的作品與學習目標，設計學生可自填的回顧單與三個引導提問。',
+  fields:[{key:'grade',type:'text',label:'年級與科目',ph:'例：國中二年級 國文'},{key:'goals',type:'textarea',label:'本學期學習目標',ph:'例：能寫出有證據的論點；能與同學討論並修正想法'},{key:'works',type:'textarea',label:'可用來回顧的作品',ph:'例：週記、讀書心得、小組報告、段考作文'}],
+  prompt:v=>`你是熟悉台灣教學現場的導師。請為「${v.grade}」設計一份學期末學生自我回顧單。
+本學期學習目標：
+${v.goals}
+學生可回顧的作品：
+${v.works}
+請輸出：
+1. 回顧單（一頁以內）：每個學習目標配一題「我做到什麼？證據是哪一件作品？」的填寫格。
+2. 三個引導提問：一題看見進步、一題承認困難、一題寫下下學期的一個具體小目標。
+3. 給老師的小提醒：如何避免學生只寫空泛的話，並給兩句可用的回饋示範。
+語氣溫和、不比較同學、不貼標籤。` },
+{ id:'daily-20261228-flipped-video', ico:'🎬', title:'翻轉教學短影片腳本：三分鐘講清楚一個概念', cat:'lessonprep', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'把一個單元概念改寫成三分鐘課前影片腳本，附暫停提問與課堂接續活動。',
+  fields:[{key:'topic',type:'text',label:'概念名稱',ph:'例：分數的加法（異分母）'},{key:'level',type:'text',label:'學生程度與年級',ph:'例：國小五年級，剛學過通分'},{key:'inclass',type:'text',label:'隔天課堂想做什麼',ph:'例：兩人一組解生活應用題'}],
+  prompt:v=>`請為「${v.topic}」寫一支約三分鐘的課前教學影片腳本，對象是${v.level}。
+格式：開場鉤子（15 秒，用台灣學生熟悉的生活情境）→ 概念講解（兩個例子，由簡入繁）→ 兩個「請按暫停，先想一想」的提問（附參考答案）→ 30 秒小結。
+再附：看完影片後的三題自我檢核，以及隔天課堂「${v.inclass}」如何接續。
+口語、短句，旁白與畫面提示分欄標示。不要出現過度誇張的稱讚語。` },
+{ id:'daily-20261228-newyear-gift-copy', ico:'🧧', title:'新年送禮提案文案：給不知道買什麼的人一個決定', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'把商品整理成「送誰、預算、一句話理由」的選購指南貼文。',
+  fields:[{key:'shop',type:'text',label:'店家與商品類型',ph:'例：台南手工餅乾小店'},{key:'items',type:'textarea',label:'商品與價格',ph:'例：蛋捲禮盒 380、綜合餅乾 520、單包 120'},{key:'deadline',type:'text',label:'訂購與出貨時限',ph:'例：1/10 前下單，1/15 前出貨'}],
+  prompt:v=>`你是「${v.shop}」的文案編輯。請用台灣口語寫一則新年送禮選購指南貼文。
+商品與價格：
+${v.items}
+訂購與出貨時限：${v.deadline}
+結構：開頭一句點出「年節送禮最難是不知道送什麼」→ 依對象分三段（長輩／同事／朋友）各給一個建議品項、預算與一句話理由 → 結尾清楚列出時限與下單方式。
+不使用「最好」「保證」等誇大字眼，不編造評價或銷量；若資訊不足請標示【待補】。附兩個不同風格的標題備選。` },
+{ id:'daily-20261228-ad-headline-ladder', ico:'🪜', title:'廣告標題階梯：同一賣點寫五種強度', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'同一個賣點由平實到強烈寫五個標題，方便挑選並評估是否誇大。',
+  fields:[{key:'product',type:'text',label:'商品或服務',ph:'例：社區兒童英語班'},{key:'point',type:'text',label:'單一賣點',ph:'例：每班最多六人，老師逐一糾正發音'},{key:'platform',type:'text',label:'投放平台與字數限制',ph:'例：Facebook 廣告，標題 25 字內'}],
+  prompt:v=>`請為「${v.product}」寫廣告標題。唯一賣點：${v.point}。平台與限制：${v.platform}。
+請寫五個標題，由第一級（平實陳述）到第五級（強烈情緒訴求）逐步加強，每個標註：使用的手法、可能的風險（例如是否可能被認為誇大、是否需要佐證）。
+最後推薦一個最適合新客戶的標題並說明原因。不得出現無法證明的保證、療效或排名宣稱，台灣廣告法規相關疑慮請標註「請洽專業人士確認」。` },
+{ id:'daily-20261228-ref-check-zh', ico:'🔎', title:'文獻引用核對清單（中文）：我引的和我寫的對得上嗎？', cat:'acadwrite', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'核對自己的段落與所引文獻摘要是否一致，找出過度推論；不讓 AI 補文獻。',
+  fields:[{key:'para',type:'textarea',label:'你寫的段落（含引用處）',ph:'貼上含（作者，年份）的段落'},{key:'abs',type:'textarea',label:'被引文獻的摘要或你的閱讀筆記',ph:'貼上你實際讀過的內容'},{key:'style',type:'text',label:'引用格式',ph:'例：APA 第七版'}],
+  prompt:v=>`你是嚴謹的學術寫作檢查員。請只根據我提供的材料核對，不得捏造文獻、作者、DOI、數據或引文；資訊不足時請標示「缺漏」並反問我。
+我的段落：
+${v.para}
+被引文獻的摘要／筆記：
+${v.abs}
+引用格式：${v.style}
+請輸出：
+1. 逐句對照表：我的敘述／文獻材料中對應內容／判定（一致、過度推論、材料中找不到）。
+2. 建議修改的句子（只改措辭，保留我的原意與證據範圍）。
+3. 格式上可能的問題（僅指出，細節請以學校或期刊規範為準）。
+提醒：最後請我自行回到原文確認每一處。` },
+{ id:'daily-20261228-ethics-checklist', ico:'🛡️', title:'研究倫理自我檢核清單（中文）：送審前先想一遍', cat:'research', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'依研究對象與資料類型，列出送倫理審查前應自行準備與思考的項目。',
+  fields:[{key:'design',type:'textarea',label:'研究簡述',ph:'例：訪談十位國中導師，了解班級經營困難'},{key:'subjects',type:'text',label:'受試者與是否涉及弱勢族群',ph:'例：成年教師，不涉及學生資料'},{key:'data',type:'text',label:'蒐集與保存的資料',ph:'例：錄音檔、逐字稿，存於加密硬碟三年'}],
+  prompt:v=>`請協助我在送研究倫理審查前做自我檢核，不得替我下「通過與否」的結論，也不得捏造法規條文。
+研究簡述：${v.design}
+受試者：${v.subjects}
+資料與保存方式：${v.data}
+請輸出：1. 我應準備的文件清單（知情同意、招募說明等）。2. 可能的風險與保護措施（隱私、匿名化、退出權、利益衝突）。3. 我描述中不清楚、需要補充的地方（請反問）。4. 可向審查單位詢問的問題清單。
+最後提醒：本清單僅供自我準備，請與指導教授及所屬機構的倫理審查單位確認。` }
 ];
