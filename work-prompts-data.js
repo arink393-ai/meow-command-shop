@@ -1918,5 +1918,56 @@ ${v.abs}
 受試者：${v.subjects}
 資料與保存方式：${v.data}
 請輸出：1. 我應準備的文件清單（知情同意、招募說明等）。2. 可能的風險與保護措施（隱私、匿名化、退出權、利益衝突）。3. 我描述中不清楚、需要補充的地方（請反問）。4. 可向審查單位詢問的問題清單。
-最後提醒：本清單僅供自我準備，請與指導教授及所屬機構的倫理審查單位確認。` }
+最後提醒：本清單僅供自我準備，請與指導教授及所屬機構的倫理審查單位確認。` },
+
+/* ===== daily 2026-12-29 ===== */
+{ id:'daily-20261229-ctx-brief', ico:'🗂️', title:'班級 AI 助理脈絡簡介：一次寫好，之後每次備課直接貼', cat:'teach', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'把任教年級、學生特質、教學風格與禁忌整理成一份可重複貼用的脈絡檔，讓 AI 後續回答更貼近你的班級。',
+  fields:[{key:'grade',type:'text',label:'任教年級與科目',ph:'例：國中二年級數學'},{key:'students',type:'textarea',label:'學生特質與班級狀況',ph:'例：28 人，程度落差大，約 5 位需要課後補強'},{key:'style',type:'textarea',label:'你的教學風格與偏好',ph:'例：重視小組討論、不喜歡過度華麗的簡報'},{key:'avoid',type:'text',label:'請 AI 避免的事',ph:'例：不要出超出課綱的題目、不要用難懂的詞'}],
+  prompt:v=>`請幫我把下列資訊整理成一份「教學脈絡簡介」，長度約 300 字，之後我會在每次備課前貼給 AI 使用。
+任教年級與科目：${v.grade}
+學生特質與班級狀況：${v.students}
+我的教學風格與偏好：${v.style}
+請 AI 避免的事：${v.avoid}
+請輸出：1. 可直接貼用的簡介（第二人稱寫給 AI，條列清楚）。2. 我資訊中尚缺、補上後會更準的三個問題。3. 提醒：不要放學生姓名、成績或其他可識別個資。不確定的地方請標示「待補」，不要自行猜測。` },
+{ id:'daily-20261229-cooldown', ico:'🧘', title:'課堂收心活動設計：下課回來五分鐘靜下來', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'針對下課後情緒浮動的班級，設計不需道具、五分鐘內能完成的收心活動。',
+  fields:[{key:'grade',type:'text',label:'年級與人數',ph:'例：小學四年級 26 人'},{key:'time',type:'text',label:'發生的時段',ph:'例：午休後第一節'},{key:'space',type:'text',label:'教室條件',ph:'例：座位固定、無法移動桌椅'}],
+  prompt:v=>`請為${v.grade}設計三個「課堂收心活動」，使用時段：${v.time}；教室條件：${v.space}。
+每個活動請提供：名稱、所需時間（五分鐘內）、老師口令（可直接念）、操作步驟、適合與不適合的情境。
+限制：不需特殊道具、不涉及身體接觸、不要求學生分享私人情緒。最後附一句如何判斷活動有沒有效的觀察重點。` },
+{ id:'daily-20261229-ai-search-report', ico:'📊', title:'廣告與 AI 搜尋成效報表解讀：下週只做三個文案實驗', cat:'copy', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'貼上點擊、曝光、轉換等數字，請 AI 解讀並提出下週最多三個文案實驗，不亂下結論。',
+  fields:[{key:'data',type:'textarea',label:'成效數字',ph:'例：貼文 A 曝光 5000 點擊 120 詢問 6；貼文 B 曝光 3000 點擊 30 詢問 1'},{key:'goal',type:'text',label:'本期目標',ph:'例：增加 LINE 詢問量'},{key:'product',type:'text',label:'商品或服務',ph:'例：手工皂禮盒'}],
+  prompt:v=>`你是謹慎的行銷分析助手。商品：${v.product}；本期目標：${v.goal}。
+成效數字：
+${v.data}
+請輸出：1. 數字白話解讀（算出點擊率與詢問率，標示樣本太小、不宜下結論之處）。2. 可能原因的三個假設，註明各需要什麼資料才能驗證。3. 下週最多三個文案實驗（每個含：改哪一處、新文案示範、判斷成功的標準）。不得捏造我沒提供的數字；資料不足請直接反問。` },
+{ id:'daily-20261229-ad-proof', ico:'🧾', title:'廣告文案證據對照表：每句主張都找得到依據', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'把廣告文案逐句拆成主張，標出需要證據的句子與較安全的改寫，避免誇大。',
+  fields:[{key:'copy',type:'textarea',label:'廣告文案',ph:'貼上你想檢查的文案'},{key:'facts',type:'textarea',label:'你手上的真實依據',ph:'例：成分標示、檢驗報告字號、顧客同意刊登的評價'}],
+  prompt:v=>`請把下列廣告文案逐句拆解，做成對照表。
+文案：
+${v.copy}
+我手上的真實依據：
+${v.facts}
+表格欄位：原句｜主張類型（事實／感受／比較／功效）｜是否有我提供的依據｜風險（誇大、絕對用語、功效宣稱）｜較安全的改寫。
+規則：沒有依據的主張不得自行補證據；涉及醫療、食品功效或法規者請標示「僅供參考，請洽專業人士或主管機關確認」。` },
+{ id:'daily-20261229-extract-schema', ico:'🧩', title:'論文資訊抽取欄位設計（中文）：讓 AI 照表填、缺的就空著', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'先設計結構化抽取欄位與填寫規則，再用於多篇文獻摘要，缺漏的欄位標示「未報告」。',
+  fields:[{key:'topic',type:'text',label:'研究主題',ph:'例：國中生數位學習動機'},{key:'cols',type:'textarea',label:'你想比較的面向',ph:'例：樣本、方法、測量工具、主要發現、限制'},{key:'abs',type:'textarea',label:'一篇文獻的摘要（試填用）',ph:'貼上你實際取得的摘要'}],
+  prompt:v=>`請協助我設計「文獻資訊抽取表」。研究主題：${v.topic}
+我想比較的面向：${v.cols}
+步驟一：為每個面向定義欄位名稱、填寫規則與可接受值（例如：未報告／不明確）。
+步驟二：用我貼的摘要試填一次：
+${v.abs}
+規則：只能依摘要內文填寫，不得捏造文獻、作者、DOI、數據或引文；摘要未提及的欄位填「未報告」，並列出需要回到全文確認的欄位。結尾提醒：抽取結果須由我人工核對原文。` },
+{ id:'daily-20261229-null-results', ico:'📉', title:'Writing Up Null or Negative Results（不顯著結果的誠實寫法）', cat:'acadwrite', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'協助把未達顯著的結果寫成清楚、不誇大也不過度道歉的英文段落，並標出可討論的原因。',
+  fields:[{key:'q',type:'text',label:'研究問題或假設',ph:'例：Peer tutoring improves quiz scores'},{key:'res',type:'textarea',label:'結果數字（請填你的真實數據）',ph:'例：t(58)=1.12, p=.27, d=0.29, 95% CI [-0.22, 0.80]'},{key:'design',type:'textarea',label:'設計與樣本簡述',ph:'例：N=60, 8 weeks, two classes'}],
+  prompt:v=>`You are an academic writing coach. Draft a concise Results and Interpretation paragraph for a null result.
+Hypothesis: ${v.q}
+Reported statistics (use only these): ${v.res}
+Design and sample: ${v.design}
+Requirements: report effect size and confidence interval neutrally; do not claim "no effect" when the data only show insufficient evidence; list 3 possible reasons (power, measurement, design) as hypotheses, not facts. Do not fabricate citations, numbers or data; if information is missing, ask me. 請另用繁體中文列出提醒：統計解讀請與指導教授或統計專家確認。` },
 ];
