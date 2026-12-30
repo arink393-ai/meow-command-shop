@@ -1970,4 +1970,67 @@ Hypothesis: ${v.q}
 Reported statistics (use only these): ${v.res}
 Design and sample: ${v.design}
 Requirements: report effect size and confidence interval neutrally; do not claim "no effect" when the data only show insufficient evidence; list 3 possible reasons (power, measurement, design) as hypotheses, not facts. Do not fabricate citations, numbers or data; if information is missing, ask me. 請另用繁體中文列出提醒：統計解讀請與指導教授或統計專家確認。` },
+/* ===== daily 2026-12-30 ===== */
+{ id:'daily-20261230-new-year-lesson', ico:'🎍', title:'新年第一堂課：用「去年的一件小事」破冰並連結學習', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'設計開學第一堂十五分鐘的暖身活動，讓學生回顧、設定小目標，並自然銜接本學期主題。',
+  fields:[{key:'grade',type:'text',label:'年級與科目',ph:'例：國小五年級社會'},{key:'topic',type:'text',label:'本學期第一單元',ph:'例：台灣的地形與產業'},{key:'size',type:'text',label:'班級人數與空間限制',ph:'例：26 人，座位固定，不方便走動'}],
+  prompt:v=>`你是一位熟悉台灣教學現場的老師夥伴。請為「${v.grade}」設計一個十五分鐘的新年第一堂課暖身活動。
+本學期第一單元：${v.topic}
+班級條件：${v.size}
+請輸出：1. 活動流程（每個步驟含分鐘數與老師說的話）。2. 一個讓學生回顧「去年學到的一件小事」並連到第一單元的引導問題。3. 學生寫下的小目標範例（要具體、可觀察，不超過兩句）。4. 給害羞學生的低壓力參與方式。不要使用需要額外購買的教具。` },
+{ id:'daily-20261230-exit-ticket-ai', ico:'🎟️', title:'出口票設計：下課前三分鐘看出誰還沒懂', cat:'assessment', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'針對今天的學習目標，設計三題出口票與快速判讀方式，隔天馬上調整教學。',
+  fields:[{key:'goal',type:'text',label:'今日學習目標',ph:'例：能用公式計算長方形面積'},{key:'level',type:'text',label:'年級',ph:'例：國小四年級'},{key:'time',type:'text',label:'可用時間',ph:'例：3 分鐘，紙本作答'}],
+  prompt:v=>`請為「${v.level}」設計出口票（exit ticket）。
+今日學習目標：${v.goal}
+可用時間與形式：${v.time}
+請輸出：1. 三題由易到難的題目（含標準答案）。2. 判讀表：答對幾題代表「已掌握／需提醒／需補救」。3. 針對最常見的兩種錯誤，各給一句隔天開場可用的澄清話語。4. 若只剩一分鐘，該保留哪一題並說明原因。` },
+{ id:'daily-20261230-year-start-post', ico:'🧧', title:'開春第一週貼文：三天預告、一則收單（小店版）', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'替小店規劃新年開工第一週的社群貼文節奏，語氣溫暖，不製造焦慮。',
+  fields:[{key:'shop',type:'text',label:'店型與主力商品',ph:'例：手作烘焙工作室，主打年節禮盒'},{key:'open',type:'text',label:'開工日與營業資訊',ph:'例：1/3 開工，週一公休，LINE 預訂'},{key:'tone',type:'text',label:'品牌語氣',ph:'例：親切、像鄰居聊天'}],
+  prompt:v=>`請替「${v.shop}」寫開春第一週的社群貼文，共 4 則（預告 3 天＋收單 1 天）。
+開工與營業資訊：${v.open}
+品牌語氣：${v.tone}
+每則請含：標題一句、內文 80～120 字、行動呼籲一句、建議貼文時段。規則：不誇大、不使用「最後機會」等製造焦慮的詞；日期與營業資訊必須與我提供的一致，缺資料請標示「待補」，不要自行編造。` },
+{ id:'daily-20261230-ad-persona-3', ico:'🎯', title:'廣告文案：同一商品寫給三種不同顧客', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'同一個商品，依三種顧客處境各寫一組標題＋內文，方便拿去做廣告受眾測試。',
+  fields:[{key:'product',type:'text',label:'商品與價格',ph:'例：護手霜 350 元，無香料'},{key:'p1',type:'text',label:'顧客一（處境）',ph:'例：常洗手的護理師'},{key:'p2',type:'text',label:'顧客二（處境）',ph:'例：想送禮的上班族'},{key:'p3',type:'text',label:'顧客三（處境）',ph:'例：敏感肌的學生'}],
+  prompt:v=>`請為商品「${v.product}」針對三種顧客各寫一組廣告文案：
+顧客一：${v.p1}
+顧客二：${v.p2}
+顧客三：${v.p3}
+每組包含：主標題（20 字內）、內文（60 字內）、按鈕文字。每組必須切入該顧客的真實處境，而不是只換稱呼。不得捏造功效、認證或數據；涉及功效請用保守說法，缺資料請標示待補。最後請建議該用哪個指標比較三組成效。` },
+{ id:'daily-20261230-ad-video-script', ico:'🎬', title:'15 秒短影音廣告腳本：黃金三秒＋分鏡＋字幕', cat:'copy', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'產出 15 秒直式短影音廣告腳本，含開頭鉤子、分鏡、旁白字幕與結尾行動呼籲。',
+  fields:[{key:'product',type:'text',label:'商品與賣點',ph:'例：可機洗帆布托特包，容量大'},{key:'scene',type:'text',label:'拍攝場景與人力',ph:'例：自家工作室，一人拍攝，手機'},{key:'cta',type:'text',label:'希望觀眾做什麼',ph:'例：點連結看新年款'}],
+  prompt:v=>`請寫一支 15 秒直式短影音廣告腳本。
+商品與賣點：${v.product}
+拍攝條件：${v.scene}
+結尾行動：${v.cta}
+請用表格輸出：秒數、畫面、字幕、旁白。前 3 秒必須有吸引停留的鉤子，且鉤子要與商品真實相關，不可標題騙點擊。只使用我提供的賣點，不新增未經證實的功效。最後附一個可替換的備用開頭。` },
+{ id:'daily-20261230-lit-matrix', ico:'🧮', title:'文獻比較矩陣建置（中文）：讓 AI 只整理我貼的內容', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'把你已閱讀的文獻摘要貼入，產出方法、樣本、結果、限制的比較矩陣，不補充任何你沒提供的資訊。',
+  fields:[{key:'rq',type:'text',label:'我的研究問題',ph:'例：數位閱讀對國小生理解力的影響'},{key:'notes',type:'textarea',label:'文獻筆記（每篇含作者、年份與重點）',ph:'例：王（2022）：n=120，準實驗，閱讀理解提升…'},{key:'cols',type:'text',label:'希望比較的欄位',ph:'例：樣本、方法、主要結果、限制'}],
+  prompt:v=>`你是研究助理。請只根據我貼的文獻筆記，建立比較矩陣。
+研究問題：${v.rq}
+欄位：${v.cols}
+文獻筆記：
+${v.notes}
+規則：1. 不得捏造文獻、作者、DOI、數據或引文；筆記沒有的欄位請填「未提供」，不要猜測。2. 矩陣後請列出各篇之間的一致與矛盾之處，並標明依據是哪一篇。3. 最後列出三個我還需要回原文確認的地方。提醒：矩陣僅為整理工具，引用前請回到原文核對。` },
+{ id:'daily-20261230-limitations', ico:'🧱', title:'Limitations Paragraph Builder（研究限制段落撰寫）', cat:'acadwrite', type:'ai', price:0, perUse:11, models:['chatgpt','claude','gemini'],
+  desc:'把研究設計上的真實限制，寫成誠實、具體、不自我貶低的英文限制段落。',
+  fields:[{key:'design',type:'textarea',label:'研究設計與樣本',ph:'例：cross-sectional survey, n=210, convenience sampling, two universities in Taiwan'},{key:'weak',type:'textarea',label:'我已知的限制',ph:'例：self-report bias, no causal inference, single time point'},{key:'future',type:'text',label:'可能的後續研究方向',ph:'例：longitudinal design, multi-site sampling'}],
+  prompt:v=>`You are an academic writing coach. Draft a Limitations paragraph (150-200 words) for a journal article.
+Study design and sample: ${v.design}
+Limitations I have identified: ${v.weak}
+Possible future directions: ${v.future}
+Requirements: state each limitation specifically and explain how it may affect interpretation; avoid both over-apologizing and downplaying; link each limitation to a future direction where reasonable. Use only the information above. Do not fabricate citations, numbers or methods; if information is missing, ask me. 請另用繁體中文列出三個我可能漏掉的限制類型，並提醒：最終限制內容請與指導教授或共同作者確認。` },
+{ id:'daily-20261230-method-justify', ico:'⚖️', title:'研究方法選擇理由自我質疑（中文）：口試前先被問一輪', cat:'thesis', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'針對你選的研究方法，模擬口委提出的追問，幫你補強選擇理由與替代方案說明。',
+  fields:[{key:'method',type:'text',label:'我選擇的研究方法',ph:'例：半結構式訪談，8 位國中導師'},{key:'why',type:'textarea',label:'我目前的選擇理由',ph:'例：想了解教師經驗與脈絡'},{key:'rq',type:'text',label:'研究問題',ph:'例：導師如何因應親師溝通壓力？'}],
+  prompt:v=>`請扮演嚴謹但友善的論文口試委員，針對我的方法選擇提問。
+研究問題：${v.rq}
+選擇的方法：${v.method}
+目前的理由：${v.why}
+請輸出：1. 五個最可能被追問的問題（由淺入深）。2. 每題附「回答時應包含的要點」，但不要替我寫完整答案。3. 兩種可能被提及的替代方法，及我該如何說明為何不採用。規則：不要捏造文獻或統計數據；資訊不足時請反問我。提醒：方法與樣本設計請與指導教授確認，涉及受試者請依所屬單位倫理審查規定辦理。` },
 ];
