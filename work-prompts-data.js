@@ -2033,4 +2033,46 @@ Requirements: state each limitation specifically and explain how it may affect i
 選擇的方法：${v.method}
 目前的理由：${v.why}
 請輸出：1. 五個最可能被追問的問題（由淺入深）。2. 每題附「回答時應包含的要點」，但不要替我寫完整答案。3. 兩種可能被提及的替代方法，及我該如何說明為何不採用。規則：不要捏造文獻或統計數據；資訊不足時請反問我。提醒：方法與樣本設計請與指導教授確認，涉及受試者請依所屬單位倫理審查規定辦理。` },
+/* ===== daily 2026-12-31 ===== */
+{ id:'daily-20261231-poll-q', ico:'🗳️', title:'課堂即時投票題設計：用一題看出全班想法分布', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'為即時投票工具（如 Slido、Mentimeter 或各式課堂答題工具）設計單題投票，附選項、預期分布與追問。',
+  fields:[{key:'topic',type:'text',label:'本節主題',ph:'例：國二 光合作用的原料'},{key:'goal',type:'text',label:'想了解什麼',ph:'例：看學生有沒有「植物吸收土壤當食物」的迷思'},{key:'mins',type:'text',label:'可用時間（分鐘）',ph:'例：5'}],
+  prompt:v=>`請扮演熟悉課堂即時回饋的教學設計師，為台灣學校課堂設計「單題投票」。
+本節主題：${v.topic}
+想了解的事：${v.goal}
+可用時間：${v.mins} 分鐘
+請輸出：1. 一題投票題（題幹簡短，四個選項，其中兩個是常見迷思，選項不要出現明顯暗示）。2. 每個選項背後代表的想法。3. 投票結果出來後，老師可以用的三種分布判讀（多數答對／各半／多數選迷思）及對應下一步。4. 兩個追問，請學生說明理由。規則：不要出太難或有爭議的題目；不要假裝知道我班學生實際答案；資訊不足請先反問我。` },
+{ id:'daily-20261231-survey-invite', ico:'📮', title:'顧客問卷邀請訊息：LINE／Email 兩版（簡短、不打擾）', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'邀請顧客填寫回饋問卷，說明用途與所需時間，語氣自然、不強迫。',
+  fields:[{key:'biz',type:'text',label:'店家／品牌與業別',ph:'例：台中手沖咖啡小店'},{key:'purpose',type:'text',label:'問卷用途',ph:'例：想了解 2027 年想新增哪些口味'},{key:'gift',type:'text',label:'答謝方式（沒有就寫無）',ph:'例：抽三位送濾掛咖啡一包'},{key:'mins',type:'text',label:'填寫時間',ph:'例：約 2 分鐘'}],
+  prompt:v=>`請用繁體中文台灣用語，為「${v.biz}」寫顧客問卷邀請訊息。
+問卷用途：${v.purpose}
+答謝方式：${v.gift}
+預計填寫時間：${v.mins}
+請輸出：1. LINE 版（80 字內，口語親切）。2. Email 版（含主旨三個備選，內文 150 字內）。3. 問卷連結前的一句說明（誠實告知資料用途與不會外流）。規則：不要強迫或製造愧疚感；不要誇大抽獎機率；答謝若寫無就不要編造；最後附一則兩天後的溫和提醒（一句話）。` },
+{ id:'daily-20261231-closure-notice', ico:'🪧', title:'營業時間異動／臨時公休公告（清楚、不讓客人白跑）', cat:'copy', type:'ai', price:0, perUse:8, models:['chatgpt','claude','gemini'],
+  desc:'產出可貼在門口、Google 商家、LINE 與 IG 的異動公告，重點資訊一眼看懂。',
+  fields:[{key:'biz',type:'text',label:'店名',ph:'例：小巷口早午餐'},{key:'change',type:'textarea',label:'異動內容與日期',ph:'例：1/1 元旦公休；1/2 起恢復 07:00–14:00'},{key:'alt',type:'text',label:'替代方案',ph:'例：可 LINE 預訂 1/2 取餐；外送照常'}],
+  prompt:v=>`請用繁體中文台灣用語，為「${v.biz}」寫營業異動公告。
+異動內容：${v.change}
+替代方案：${v.alt}
+請輸出四個版本：1. 門口告示（30 字內，日期放最前面）。2. Google 商家動態貼文。3. LINE 官方帳號訊息。4. IG 限時動態文字（兩行內）。規則：日期與時間必須與我提供的完全一致，不要自行推算星期；不要編造原因；語氣有禮貌但直接；資訊不足請先反問。` },
+{ id:'daily-20261231-gantt-zh', ico:'📆', title:'研究時程表草稿（中文）：把計畫拆成可檢核的里程碑', cat:'research', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'依研究步驟與截止日，產出時程表、里程碑與風險緩衝，方便與指導教授討論。',
+  fields:[{key:'topic',type:'text',label:'研究主題',ph:'例：國中生使用 AI 輔助寫作的自我調整學習'},{key:'steps',type:'textarea',label:'已知步驟與工具',ph:'例：文獻回顧、問卷預試、正式施測、SPSS 分析、撰寫'},{key:'deadline',type:'text',label:'起訖時間與關鍵截止日',ph:'例：2027/2 開始，2027/12 口試'},{key:'limit',type:'text',label:'限制條件',ph:'例：寒暑假才能入班、倫理審查約需 6 週'}],
+  prompt:v=>`請協助我草擬研究時程表（中文）。
+研究主題：${v.topic}
+已知步驟與工具：${v.steps}
+起訖與關鍵截止日：${v.deadline}
+限制條件：${v.limit}
+請輸出：1. 以月為單位的時程表（表格：階段、工作內容、產出、完成檢核標準）。2. 三到五個里程碑。3. 最容易延誤的三個環節與緩衝建議。4. 需要提早向他人確認的事項清單。規則：不要捏造審查時程或機構規定，不確定的標示「待確認」；時間不夠時請直說並提出取捨方案。提醒：時程與倫理審查安排請與指導教授及所屬單位確認。` },
+{ id:'daily-20261231-extension-email', ico:'✉️', title:'Deadline Extension Request Email（延長修改期限請求信）', cat:'acadwrite', type:'ai', price:0, perUse:10, models:['chatgpt','claude','gemini'],
+  desc:'向期刊編輯或研討會主辦方禮貌請求延長修改或繳交期限，英文信件，說明具體進度與新日期。',
+  fields:[{key:'ctx',type:'text',label:'稿件與編輯脈絡',ph:'例：Manuscript ID 1234，revision due Jan 15，Editor Dr. Lee'},{key:'reason',type:'textarea',label:'真實原因',ph:'例：additional survey wave needs two more weeks; co-author on medical leave'},{key:'done',type:'textarea',label:'目前已完成的部分',ph:'例：Reviewer 1 and 2 comments addressed; Reviewer 3 analysis in progress'},{key:'newdate',type:'text',label:'希望的新期限',ph:'例：Jan 29'}],
+  prompt:v=>`Please write a concise, polite email in English asking a journal editor for a deadline extension.
+Context: ${v.ctx}
+Real reason (use only what I state): ${v.reason}
+Work already completed: ${v.done}
+Requested new deadline: ${v.newdate}
+Output: 1. Three subject line options. 2. The email body (under 150 words): thanks, specific progress, the request, a firm new date, appreciation. 3. A one-sentence shorter version for a submission system comment box. Rules: do not invent reasons, medical details or results; keep private details minimal; do not promise anything I did not state; if information is missing, ask me first. Add a note in Traditional Chinese at the end reminding me to confirm the journal's policy and my co-authors' agreement before sending.` },
 ];
