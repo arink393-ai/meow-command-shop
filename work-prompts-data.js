@@ -2075,4 +2075,54 @@ Real reason (use only what I state): ${v.reason}
 Work already completed: ${v.done}
 Requested new deadline: ${v.newdate}
 Output: 1. Three subject line options. 2. The email body (under 150 words): thanks, specific progress, the request, a firm new date, appreciation. 3. A one-sentence shorter version for a submission system comment box. Rules: do not invent reasons, medical details or results; keep private details minimal; do not promise anything I did not state; if information is missing, ask me first. Add a note in Traditional Chinese at the end reminding me to confirm the journal's policy and my co-authors' agreement before sending.` },
+/* ===== daily 2027-01-01 ===== */
+{ id:'daily-20270101-resolution-class', ico:'🎯', title:'新年學習目標微調：把大目標拆成兩週可檢核的小步驟', cat:'teach', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'學生寫下「今年要進步」太空泛時，請 AI 協助老師設計引導單，把目標拆成兩週內看得到的行動。',
+  fields:[{key:'grade',type:'text',label:'年級／科目',ph:'例：國二數學'},{key:'goal',type:'textarea',label:'學生常見的大目標',ph:'例：我要把數學變好、我要更專心'},{key:'mins',type:'text',label:'可用課堂分鐘數',ph:'例：10'}],
+  prompt:v=>`你是熟悉台灣課堂的導師助理。請為「${v.grade}」設計一份約 ${v.mins} 分鐘可完成的「新年學習目標微調單」。
+學生常見的大目標：${v.goal}
+請輸出：1. 三個引導問題，幫學生把大目標縮成「兩週內能看見的一個行為」；2. 一個範例（把大目標改寫成具體、可檢核的小步驟）；3. 兩週後的自我檢核欄位（做到／部分做到／還沒，各配一句下一步）；4. 給老師的一段提醒，避免把目標變成比較或排名。
+規則：語氣溫和、不貼標籤；不要替學生決定目標；資訊不足時先反問我。` },
+{ id:'daily-20270101-group-reflect', ico:'🤝', title:'分組作業後的貢獻回顧：讓每位學生說出自己與組員的具體貢獻', cat:'assessment', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'分組報告結束後，設計一份不流於互相指責的回顧單，聚焦可觀察的行為。',
+  fields:[{key:'task',type:'text',label:'小組任務',ph:'例：社會科專題海報'},{key:'roles',type:'text',label:'組內角色',ph:'例：組長、資料蒐集、版面、報告'},{key:'focus',type:'text',label:'希望學生反思的重點',ph:'例：溝通、準時、願意幫忙'}],
+  prompt:v=>`請為以下小組任務設計一份學生用的「貢獻回顧單」。
+任務：${v.task}
+組內角色：${v.roles}
+反思重點：${v.focus}
+輸出：1. 五題以「我做了什麼、我看到組員做了什麼」為主的問題（要求舉出具體事例，不評論人格）；2. 一個「謝謝你」欄位；3. 一個「下次我會調整」欄位；4. 老師如何閱讀這份單、避免造成同儕壓力的三點建議。
+規則：不要使用排名或分數比較；不得要求學生揭露隱私；若資訊不足請先問我。` },
+{ id:'daily-20270101-newyear-greeting', ico:'🧧', title:'新年問候訊息：給舊客人的三種溫度（不硬銷）', cat:'copy', type:'ai', price:0, perUse:8, models:['chatgpt','claude','gemini'],
+  desc:'為店家或工作室寫給舊客人的新年問候，附一句自然的開工資訊，不強迫下單。',
+  fields:[{key:'biz',type:'text',label:'店家／品牌與服務',ph:'例：手作烘焙工作室'},{key:'open',type:'text',label:'開工日與預約資訊',ph:'例：1/6 開工，預約可私訊'},{key:'tone',type:'text',label:'品牌語氣',ph:'例：親切、不油'}],
+  prompt:v=>`你是台灣小店的文案編輯。請為「${v.biz}」寫三則新年問候訊息，適合 LINE 或 IG 私訊給舊客人。
+開工資訊：${v.open}
+語氣：${v.tone}
+三則分別為：A. 純感謝型（不提任何優惠）；B. 輕提開工資訊型；C. 一句回憶舊客人體驗的個人化型（留 [客人暱稱] 與 [上次購買] 供我替換）。每則 60 字內。
+規則：不誇大、不使用「限時搶購」類字眼、不編造優惠或數字；資訊不足請先問我。` },
+{ id:'daily-20270101-ad-first-time', ico:'🔰', title:'廣告文案：寫給第一次買的人，降低「不知道怎麼選」的猶豫', cat:'copy', type:'ai', price:0, perUse:9, models:['chatgpt','claude','gemini'],
+  desc:'針對新客常見的選擇困難，產出入門款推薦與三句安心說明的廣告文案。',
+  fields:[{key:'product',type:'text',label:'商品或服務',ph:'例：居家香氛蠟燭'},{key:'worry',type:'textarea',label:'新客常問的疑慮',ph:'例：不知道哪種味道適合我、怕太濃'},{key:'facts',type:'textarea',label:'可確認的事實',ph:'例：有 30ml 試用組、可換味道'}],
+  prompt:v=>`請為「${v.product}」寫給「第一次購買的人」的廣告文案，共三組，每組含標題（16 字內）與內文（60 字內）。
+新客疑慮：${v.worry}
+只能使用以下事實：${v.facts}
+每組切角不同：1. 入門推薦；2. 怎麼選的一個簡單判斷法；3. 買了不滿意怎麼辦的安心說明。
+規則：不得編造功效、評價、庫存或優惠；事實不足的地方以 [待補] 標示並列出需我確認的項目。` },
+{ id:'daily-20270101-lit-synth-zh', ico:'🧩', title:'文獻綜整段落草稿（中文）：只用我貼的摘要，標出每句出處', cat:'research', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'把你已閱讀的文獻摘要貼進來，請 AI 依主題整理成綜整段落，每句標註來源，找不到依據就不寫。',
+  fields:[{key:'topic',type:'text',label:'綜整主題',ph:'例：大學生使用生成式 AI 的學習成效'},{key:'notes',type:'textarea',label:'你的文獻筆記（作者、年份、摘要重點）',ph:'例：王（2024）：問卷 n=312，發現…'}],
+  prompt:v=>`請協助我撰寫「${v.topic}」的文獻綜整段落草稿（繁體中文、學術語氣）。
+我提供的文獻筆記如下，這是你唯一可使用的資料：
+${v.notes}
+規則：1. 不得捏造文獻、作者、年份、DOI、數據或引文，只能使用上述筆記；2. 每一句後面標註對應的作者與年份；3. 筆記之間彼此矛盾或資訊不足時，明確標示「資料不足」並反問我，不要猜測；4. 最後列出「目前綜整仍缺少哪些證據」。
+這是寫作輔助草稿，最終內容請自行核對原文，並與指導教授確認。` },
+{ id:'daily-20270101-resp-letter-en', ico:'📬', title:'Point-by-Point Response Table（審查意見逐點回覆表格）', cat:'acadwrite', type:'ai', price:0, perUse:12, models:['chatgpt','claude','gemini'],
+  desc:'把審查意見與你已做的修改填進表格，請 AI 整理成英文逐點回覆，不替你編造修改內容。',
+  fields:[{key:'comments',type:'textarea',label:'審查意見（原文貼上）',ph:'例：Reviewer 1, Comment 2: The sample size is not justified.'},{key:'changes',type:'textarea',label:'你實際做了哪些修改（含頁碼或段落）',ph:'例：新增樣本數說明於 Methods 第 2 段'}],
+  prompt:v=>`You are an academic editor. Build a point-by-point response table in English.
+Reviewer comments:
+${v.comments}
+Changes I actually made:
+${v.changes}
+Output a table with columns: Comment / Our response / Location of change. Keep a courteous, concise tone. Rules: describe only changes I listed; do not invent analyses, data, citations or page numbers; if a comment has no matching change, write "[Author to address]" and ask me what I did or plan to do; do not argue defensively. After the table, add a short note in Traditional Chinese reminding me to check every response against the revised manuscript and confirm with my co-authors before submitting.` },
 ];
